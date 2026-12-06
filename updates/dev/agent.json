@@ -1,0 +1,31 @@
+{
+  "channel": "dev",
+  "expires_at": "2027-03-06T18:39:18Z",
+  "minimum_updater_version": "1.0.0",
+  "platforms": {
+    "linux-amd64": {
+      "filename": "epicpanel-agent-v1.0.3-dev.1-linux-amd64",
+      "sha256": "3aae4cf46c243ca926efb0ea1e6122bb36adc0c5884b392431b37ebcb21a74d2",
+      "size": 11387042,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.0.3-dev.1/epicpanel-agent-v1.0.3-dev.1-linux-amd64"
+    },
+    "linux-arm64": {
+      "filename": "epicpanel-agent-v1.0.3-dev.1-linux-arm64",
+      "sha256": "113cb1f75b254ea5bd4189115980d556398b7c831487dbc4846dc9aed417b9b7",
+      "size": 10551458,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.0.3-dev.1/epicpanel-agent-v1.0.3-dev.1-linux-arm64"
+    }
+  },
+  "product": "epicpanel-agent",
+  "provider": "github-releases",
+  "published_at": "2026-12-06T18:39:18Z",
+  "revision": 1796582358,
+  "schema_version": 1,
+  "signature": {
+    "key_id": "ep-release-2026",
+    "algorithm": "ed25519",
+    "signed_at": "2026-12-06T18:39:18Z",
+    "value": "pg9+DYDwKePyS7gRkzVf3YONfOXafXkCsNJxr8H4MhYfQicGQ3mrgZCpqgqIrvIOQsD4meZ0ScQDla2TDQKhAg=="
+  },
+  "version": "1.0.3-dev.1"
+}
