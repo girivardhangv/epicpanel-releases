@@ -104,7 +104,7 @@ jobs:
 
           def canonical_without_sig(obj: dict) -> bytes:
               cloned = {k: v for k, v in obj.items() if k != "signature"}
-              return json.dumps(cloned, sort_keys=True, separators=(",", ":")).encode("utf-8")
+              return json.dumps(cloned, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 
           for p in sorted(updates.rglob("*.json")):
               raw = p.read_bytes()
