@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # EpicPanel Control Plane Bootstrap Installer
-# Official URL: https://get.epicutils.app/install.sh
+# Official URL: https://get.epicutils.app/get/install.sh
 #
 # Usage:
-#   curl -fsSL https://get.epicutils.app/install.sh | sudo bash
-#   curl -fsSL https://get.epicutils.app/install.sh | sudo bash -s -- --channel beta --domain panel.example.com
+#   curl -fsSL https://get.epicutils.app/get/install.sh | sudo bash
+#   curl -fsSL https://get.epicutils.app/get/install.sh | sudo bash -s -- --channel beta --domain panel.example.com
 #
 # Security guarantees:
-#   - HTTPS-only transport (TLS 1.2+) unless explicit --allow-insecure-http test flag.
-#   - Cryptographic Ed25519 signature verification over release manifests via embedded root keys.
+#   - HTTPS-only transport (TLS 1.2+, HTTPS-only redirects) unless explicit --allow-insecure-http test flag.
+#   - Cryptographic Ed25519 signature verification over release manifests via embedded root keys BEFORE trusting URLs.
+#   - Allowed binary URL prefix enforcement restricting downloads to GitHub Releases.
 #   - Pre-extraction SHA-256, exact byte length, and tar path/symlink/hardlink safety checks.
 #   - Never accepts admin password, admin email, or panel name as CLI arguments;
 #     initial setup uses EpicPanel's browser one-time setup token flow.
@@ -17,7 +18,9 @@
 set -euo pipefail
 
 readonly EP_GET_VERSION="1.0.0"
-readonly DEFAULT_UPDATES_URL="https://updates.epicutils.app"
+readonly DEFAULT_INSTALL_BASE="https://get.epicutils.app/get"
+readonly DEFAULT_UPDATES_URL="https://get.epicutils.app/updates"
+readonly DEFAULT_RELEASE_BASE="https://github.com/girivardhangv/epicpanel-releases/releases/download"
 readonly DEFAULT_CHANNEL="stable"
 
 # Public Ed25519 root keyset matching deploy/keys/release-keys.json (no private keys).
@@ -49,7 +52,15 @@ __EPICPANEL_KEYS__
 
 ROOT_PREFIX="${EPICPANEL_TEST_ROOT:-}"
 CHANNEL="${EPICPANEL_CHANNEL:-${DEFAULT_CHANNEL}}"
-UPDATES_URL="${EPICPANEL_UPDATES_URL:-${DEFAULT_UPDATES_URL}}"
+INSTALL_BASE="${EPICPANEL_INSTALL_BASE:-${DEFAULT_INSTALL_BASE}}"
+UPDATES_URL="${EPICPANEL_UPDATE_BASE:-${EPICPANEL_UPDATES_URL:-${DEFAULT_UPDATES_URL}}}"
+RELEASE_BASE="${EPICPANEL_RELEASE_BASE:-${DEFAULT_RELEASE_BASE}}"
+if [[ "${UPDATES_URL}" == *"updates.epicutils.app"* || "${UPDATES_URL}" == *"downloads.epicutils.app"* ]]; then
+    UPDATES_URL="${DEFAULT_UPDATES_URL}"
+fi
+if [[ "${RELEASE_BASE}" == *"downloads.epicutils.app"* ]]; then
+    RELEASE_BASE="${DEFAULT_RELEASE_BASE}"
+fi
 DOMAIN=""
 TARGET_VERSION=""
 BUNDLE_PATH=""
@@ -76,16 +87,17 @@ trap cleanup EXIT
 
 usage() {
     cat <<'EOF'
-EpicPanel Control Plane Installer (https://get.epicutils.app/install.sh)
+EpicPanel Control Plane Installer (${INSTALL_BASE}/install.sh)
 
 Usage:
-  curl -fsSL https://get.epicutils.app/install.sh | sudo bash
-  curl -fsSL https://get.epicutils.app/install.sh | sudo bash -s -- [OPTIONS]
+  curl -fsSL ${INSTALL_BASE}/install.sh | sudo bash
+  curl -fsSL ${INSTALL_BASE}/install.sh | sudo bash -s -- [OPTIONS]
 
 Options:
   --channel <stable|beta|dev>   Release channel to install (default: stable)
   --domain <fqdn|ip>            Panel domain or IP address
   --updates-url <url>           Override updates metadata base URL (HTTPS required)
+  --release-base <url>          Override allowed binary release base URL (HTTPS required)
   --version <semver>            Verify manifest matches exact expected version (e.g. 1.0.0)
   --bundle <path>               Use a pre-downloaded verified release tarball
   --skip-port-check             Skip port 80/443/8080/8082 conflict check
@@ -107,6 +119,9 @@ parse_args() {
             --updates-url)
                 [[ $# -lt 2 ]] && { log_error "--updates-url requires a value"; exit 1; }
                 UPDATES_URL="$2"; shift 2 ;;
+            --release-base)
+                [[ $# -lt 2 ]] && { log_error "--release-base requires a value"; exit 1; }
+                RELEASE_BASE="$2"; shift 2 ;;
             --version)
                 [[ $# -lt 2 ]] && { log_error "--version requires a value"; exit 1; }
                 TARGET_VERSION="${2#v}"; shift 2 ;;
@@ -137,7 +152,19 @@ parse_args() {
             log_error "Unsupported channel '${CHANNEL}'. Expected stable, beta, or dev."
             exit 1 ;;
     esac
+    INSTALL_BASE="${INSTALL_BASE%/}"
     UPDATES_URL="${UPDATES_URL%/}"
+    RELEASE_BASE="${RELEASE_BASE%/}"
+}
+
+validate_allowed_download_url() {
+    local url="$1"
+    require_https_url "${url}"
+    local allowed_prefix="${RELEASE_BASE%/}/"
+    if [[ "${url}" != "${allowed_prefix}"* ]]; then
+        log_error "Refusing untrusted download URL '${url}' outside allowed prefix '${allowed_prefix}'."
+        return 1
+    fi
 }
 
 require_https_url() {
@@ -158,7 +185,7 @@ check_root() {
         return 0
     fi
     if [[ "${EUID}" -ne 0 ]]; then
-        log_error "This installer must be run as root. Re-run with: curl -fsSL https://get.epicutils.app/install.sh | sudo bash"
+        log_error "This installer must be run as root. Re-run with: curl -fsSL ${INSTALL_BASE}/install.sh | sudo bash"
         exit 1
     fi
 }
@@ -304,7 +331,7 @@ curl_fetch() {
 
     local proto_flag=()
     if [[ "${ALLOW_INSECURE_HTTP}" != true ]]; then
-        proto_flag=(--proto '=https' --tlsv1.2)
+        proto_flag=(--proto '=https' --proto-redir '=https' --tlsv1.2 --max-redirs 5)
     fi
 
     local attempt=1 max_attempts=4 delay=1
@@ -412,6 +439,21 @@ verify_detached_ed25519() {
         return 1
     fi
     return 0
+}
+
+extract_manifest_key_id() {
+    local manifest_file="$1"
+    if command -v python3 >/dev/null 2>&1; then
+        python3 - "${manifest_file}" <<'PY'
+import json, sys
+with open(sys.argv[1], "r", encoding="utf-8") as fh:
+    m = json.load(fh)
+sig = m.get("signature") if isinstance(m.get("signature"), dict) else {}
+print(sig.get("key_id") or m.get("key_id") or "")
+PY
+        return $?
+    fi
+    return 1
 }
 
 parse_channel_manifest() {
@@ -529,6 +571,13 @@ main() {
         curl_fetch "${manifest_url}" "${manifest_file}" || { log_error "Failed to fetch ${manifest_url}"; exit 1; }
         curl_fetch "${manifest_sig_url}" "${manifest_sig_file}" || { log_error "Failed to fetch ${manifest_sig_url}"; exit 1; }
 
+        local art_key_id
+        art_key_id="$(extract_manifest_key_id "${manifest_file}")" || {
+            log_error "Failed to read manifest signing key_id."
+            exit 1
+        }
+        verify_detached_ed25519 "${manifest_file}" "${manifest_sig_file}" "${keyset_file}" "${art_key_id}"
+
         local parsed_lines=()
         if ! mapfile -t parsed_lines < <(parse_channel_manifest "${manifest_file}" "${CHANNEL}" "${PLATFORM}"); then
             log_error "Release manifest validation failed."
@@ -540,16 +589,13 @@ main() {
         local art_url="${parsed_lines[2]}"
         local art_sha256="${parsed_lines[3]}"
         local art_size="${parsed_lines[4]}"
-        local art_key_id="${parsed_lines[5]}"
-
-        verify_detached_ed25519 "${manifest_file}" "${manifest_sig_file}" "${keyset_file}" "${art_key_id}"
 
         if [[ -n "${TARGET_VERSION}" && "${resolved_version}" != "${TARGET_VERSION}" ]]; then
             log_error "Channel ${CHANNEL} serves version ${resolved_version}, expected ${TARGET_VERSION}."
             exit 1
         fi
 
-        require_https_url "${art_url}"
+        validate_allowed_download_url "${art_url}"
         release_tarball="${WORK_TMPDIR}/${art_filename}"
         log_info "Downloading EpicPanel v${resolved_version} (${PLATFORM}) from ${art_url}..."
         curl_fetch "${art_url}" "${release_tarball}" || { log_error "Failed to download ${art_url}"; exit 1; }
@@ -613,6 +659,8 @@ main() {
         "--extracted-release" "${release_dir}"
         "--channel" "${CHANNEL}"
         "--updates-url" "${UPDATES_URL}"
+        "--release-base" "${RELEASE_BASE}"
+        "--install-base" "${INSTALL_BASE}"
     )
     [[ -n "${DOMAIN}" ]] && install_args+=("--domain" "${DOMAIN}")
     [[ "${YES_MODE}" == true ]] && install_args+=("--yes")

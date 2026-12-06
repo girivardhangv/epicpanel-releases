@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # EpicPanel Node Agent Installer
-# Official URL: https://get.epicutils.app/agent.sh
+# Official URL: https://get.epicutils.app/get/agent.sh
 #
 # Usage:
-#   curl -fsSL https://get.epicutils.app/agent.sh | sudo bash -s -- \
+#   curl -fsSL https://get.epicutils.app/get/agent.sh | sudo bash -s -- \
 #     --url https://panel.example.com --token <registration-token> --yes
 #
 # Installs into /opt/epicpanel/agent/releases/<version>/epicpanel-agent with
@@ -14,9 +14,10 @@
 set -euo pipefail
 
 readonly EP_AGENT_INSTALLER_VERSION="1.0.0"
-readonly DEFAULT_UPDATES_URL="https://updates.epicutils.app"
+readonly DEFAULT_INSTALL_BASE="https://get.epicutils.app/get"
+readonly DEFAULT_UPDATES_URL="https://get.epicutils.app/updates"
+readonly DEFAULT_RELEASE_BASE="https://github.com/girivardhangv/epicpanel-releases/releases/download"
 readonly DEFAULT_CHANNEL="stable"
-readonly DEFAULT_RUNTIME_MIRROR_URL="https://updates.epicutils.app/stable"
 
 read -r -d '' EMBEDDED_RELEASE_KEYS_JSON <<'__EPICPANEL_KEYS__' || true
 {
@@ -48,9 +49,20 @@ ROOT_PREFIX="${EPICPANEL_TEST_ROOT:-}"
 CORE_URL="${EPICPANEL_CORE_URL:-}"
 TOKEN="${EPICPANEL_AGENT_TOKEN:-}"
 CHANNEL="${EPICPANEL_CHANNEL:-${DEFAULT_CHANNEL}}"
-UPDATES_URL="${EPICPANEL_UPDATES_URL:-${DEFAULT_UPDATES_URL}}"
+INSTALL_BASE="${EPICPANEL_INSTALL_BASE:-${DEFAULT_INSTALL_BASE}}"
+UPDATES_URL="${EPICPANEL_UPDATE_BASE:-${EPICPANEL_UPDATES_URL:-${DEFAULT_UPDATES_URL}}}"
+RELEASE_BASE="${EPICPANEL_RELEASE_BASE:-${DEFAULT_RELEASE_BASE}}"
+if [[ "${UPDATES_URL}" == *"updates.epicutils.app"* || "${UPDATES_URL}" == *"downloads.epicutils.app"* ]]; then
+    UPDATES_URL="${DEFAULT_UPDATES_URL}"
+fi
+if [[ "${RELEASE_BASE}" == *"downloads.epicutils.app"* ]]; then
+    RELEASE_BASE="${DEFAULT_RELEASE_BASE}"
+fi
 SELF_HOSTED_DOWNLOADS_URL="${EPICPANEL_DOWNLOADS_URL:-}"
-RUNTIME_MIRROR_URL="${EPICPANEL_RUNTIME_MIRROR_URL:-${DEFAULT_RUNTIME_MIRROR_URL}}"
+RUNTIME_MIRROR_URL="${EPICPANEL_RUNTIME_MIRROR_URL:-}"
+if [[ "${RUNTIME_MIRROR_URL}" == *"updates.epicutils.app"* || "${RUNTIME_MIRROR_URL}" == *"downloads.epicutils.app"* ]]; then
+    RUNTIME_MIRROR_URL=""
+fi
 LISTEN_ADDR="0.0.0.0:8081"
 LOCAL_BINARY=""
 TARGET_VERSION=""
@@ -73,19 +85,20 @@ trap cleanup EXIT
 
 usage() {
     cat <<'EOF'
-EpicPanel Node Agent Installer (https://get.epicutils.app/agent.sh)
+EpicPanel Node Agent Installer (${INSTALL_BASE}/agent.sh)
 
 Usage:
-  curl -fsSL https://get.epicutils.app/agent.sh | sudo bash -s -- --url https://panel.example.com --token <token> --yes
+  curl -fsSL ${INSTALL_BASE}/agent.sh | sudo bash -s -- --url https://panel.example.com --token <token> --yes
 
 Options:
   --url <panel-url>             Control Plane API URL (HTTPS required in production)
   --token <token>               One-time server registration token
   --channel <stable|beta|dev>   Release channel (default: stable)
   --updates-url <url>           Override agent updates manifest base URL
+  --release-base <url>          Override allowed binary release base URL
   --downloads-url <url>         Use self-hosted /downloads mirror (with --self-hosted)
-  --self-hosted                 Prefer self-hosted panel /downloads metadata instead of updates.epicutils.app
-  --runtime-mirror-url <url>    PHP runtime catalog URL (default: https://updates.epicutils.app/stable)
+  --self-hosted                 Prefer self-hosted panel /downloads metadata instead of get.epicutils.app/updates
+  --runtime-mirror-url <url>    PHP runtime catalog URL (default: <updates-url>/<channel>)
   --listen <addr>               Agent HTTP listen address (default: 0.0.0.0:8081)
   --local-binary <path>         Install pre-staged agent ELF binary (offline/test use)
   --version <semver>            Verify manifest matches exact expected version
@@ -112,6 +125,9 @@ parse_args() {
             --updates-url)
                 [[ $# -lt 2 ]] && { log_error "--updates-url requires a value"; exit 1; }
                 UPDATES_URL="$2"; shift 2 ;;
+            --release-base)
+                [[ $# -lt 2 ]] && { log_error "--release-base requires a value"; exit 1; }
+                RELEASE_BASE="$2"; shift 2 ;;
             --downloads-url)
                 [[ $# -lt 2 ]] && { log_error "--downloads-url requires a value"; exit 1; }
                 SELF_HOSTED_DOWNLOADS_URL="$2"; shift 2 ;;
@@ -149,10 +165,26 @@ parse_args() {
         *) log_error "Unsupported channel '${CHANNEL}'. Expected stable, beta, or dev."; exit 1 ;;
     esac
     CORE_URL="${CORE_URL%/}"
+    INSTALL_BASE="${INSTALL_BASE%/}"
     UPDATES_URL="${UPDATES_URL%/}"
+    RELEASE_BASE="${RELEASE_BASE%/}"
     SELF_HOSTED_DOWNLOADS_URL="${SELF_HOSTED_DOWNLOADS_URL%/}"
     if [[ "${self_hosted}" == true && -z "${SELF_HOSTED_DOWNLOADS_URL}" && -n "${CORE_URL}" ]]; then
         SELF_HOSTED_DOWNLOADS_URL="${CORE_URL}/downloads"
+    fi
+    if [[ -z "${RUNTIME_MIRROR_URL}" ]]; then
+        RUNTIME_MIRROR_URL="${UPDATES_URL}/${CHANNEL}"
+    fi
+}
+
+validate_allowed_download_url() {
+    local url="$1"
+    local allowed_prefix="$2"
+    require_https_url "${url}"
+    allowed_prefix="${allowed_prefix%/}/"
+    if [[ "${url}" != "${allowed_prefix}"* ]]; then
+        log_error "Refusing untrusted download URL '${url}' outside allowed prefix '${allowed_prefix}'."
+        return 1
     fi
 }
 
@@ -232,7 +264,7 @@ curl_fetch() {
     local url="$1" out_path="$2"
     require_https_url "${url}"
     local proto_flag=()
-    [[ "${ALLOW_INSECURE_HTTP}" == true ]] || proto_flag=(--proto '=https' --tlsv1.2)
+    [[ "${ALLOW_INSECURE_HTTP}" == true ]] || proto_flag=(--proto '=https' --proto-redir '=https' --tlsv1.2 --max-redirs 5)
     local attempt=1 max_attempts=4 delay=1 part="${out_path}.part"
     rm -f "${part}"
     while [[ ${attempt} -le ${max_attempts} ]]; do
@@ -346,7 +378,10 @@ EPICPANEL_AGENT_HOST=0.0.0.0
 EPICPANEL_AGENT_PORT=${LISTEN_ADDR##*:}
 EPICPANEL_AGENT_VERSION=${version}
 EPICPANEL_AGENT_CHANNEL=${CHANNEL}
+EPICPANEL_INSTALL_BASE=${INSTALL_BASE}
+EPICPANEL_UPDATE_BASE=${UPDATES_URL}
 EPICPANEL_UPDATES_URL=${UPDATES_URL}
+EPICPANEL_RELEASE_BASE=${RELEASE_BASE}
 EPICPANEL_CORE_URL=${CORE_URL}
 EPICPANEL_REGISTRATION_TOKEN=${TOKEN}
 EPICPANEL_CONFIG_DIR=/etc/epicpanel
@@ -451,6 +486,16 @@ main() {
         curl_fetch "${man_url}" "${man_file}" || { log_error "Failed to fetch ${man_url}"; exit 1; }
         curl_fetch "${man_url}.sig" "${man_sig}" || { log_error "Failed to fetch ${man_url}.sig"; exit 1; }
 
+        local kid
+        kid="$(python3 - "${man_file}" <<'PY'
+import json, sys
+m = json.load(open(sys.argv[1]))
+sig = m.get("signature") if isinstance(m.get("signature"), dict) else {}
+print(sig.get("key_id") or m.get("key_id") or "")
+PY
+)"
+        verify_detached_ed25519 "${man_file}" "${man_sig}" "${keyset_file}" "${kid}"
+
         local parsed=()
         mapfile -t parsed < <(python3 - "${man_file}" "${CHANNEL}" "${PLATFORM}" <<'PY'
 import json, re, sys
@@ -469,17 +514,19 @@ print(m["version"])
 print(plat["url"])
 print(sha)
 print(int(plat["size"]))
-print((m.get("signature") or {}).get("key_id", ""))
 PY
 )
         resolved_version="${parsed[0]}"
-        local bin_url="${parsed[1]}" bin_sha="${parsed[2]}" bin_size="${parsed[3]}" kid="${parsed[4]}"
-        verify_detached_ed25519 "${man_file}" "${man_sig}" "${keyset_file}" "${kid}"
+        local bin_url="${parsed[1]}" bin_sha="${parsed[2]}" bin_size="${parsed[3]}"
         if [[ -n "${TARGET_VERSION}" && "${resolved_version}" != "${TARGET_VERSION}" ]]; then
             log_error "Expected agent v${TARGET_VERSION}, got v${resolved_version}."
             exit 1
         fi
-        require_https_url "${bin_url}"
+        if [[ -n "${SELF_HOSTED_DOWNLOADS_URL}" ]]; then
+            validate_allowed_download_url "${bin_url}" "${SELF_HOSTED_DOWNLOADS_URL}"
+        else
+            validate_allowed_download_url "${bin_url}" "${RELEASE_BASE}"
+        fi
         staged_bin="${WORK_TMPDIR}/epicpanel-agent"
         log_info "Downloading epicpanel-agent v${resolved_version} (${PLATFORM})..."
         curl_fetch "${bin_url}" "${staged_bin}" || { log_error "Download failed for ${bin_url}"; exit 1; }

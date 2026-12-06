@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # EpicPanel Safe Uninstaller
-# Official URL: https://get.epicutils.app/uninstall.sh
+# Official URL: https://get.epicutils.app/get/uninstall.sh
 #
 # Usage:
-#   curl -fsSL https://get.epicutils.app/uninstall.sh | sudo bash -s -- --component panel
-#   curl -fsSL https://get.epicutils.app/uninstall.sh | sudo bash -s -- --component agent
-#   curl -fsSL https://get.epicutils.app/uninstall.sh | sudo bash -s -- --component all --purge-data
+#   curl -fsSL https://get.epicutils.app/get/uninstall.sh | sudo bash -s -- --component panel
+#   curl -fsSL https://get.epicutils.app/get/uninstall.sh | sudo bash -s -- --component agent
+#   curl -fsSL https://get.epicutils.app/get/uninstall.sh | sudo bash -s -- --component all --purge-data
 # ==============================================================================
 set -euo pipefail
 
@@ -21,7 +21,7 @@ log_error() { printf "\033[1;31m[epicpanel-uninstall] ERROR:\033[0m %s\n" "$*" >
 
 usage() {
     cat <<'EOF'
-EpicPanel Uninstaller (https://get.epicutils.app/uninstall.sh)
+EpicPanel Uninstaller (https://get.epicutils.app/get/uninstall.sh)
 
 Options:
   --component <panel|agent|all>  Component to remove (auto-detected if omitted)
