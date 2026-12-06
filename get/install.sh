@@ -1,0 +1,626 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# EpicPanel Control Plane Bootstrap Installer
+# Official URL: https://get.epicutils.app/install.sh
+#
+# Usage:
+#   curl -fsSL https://get.epicutils.app/install.sh | sudo bash
+#   curl -fsSL https://get.epicutils.app/install.sh | sudo bash -s -- --channel beta --domain panel.example.com
+#
+# Security guarantees:
+#   - HTTPS-only transport (TLS 1.2+) unless explicit --allow-insecure-http test flag.
+#   - Cryptographic Ed25519 signature verification over release manifests via embedded root keys.
+#   - Pre-extraction SHA-256, exact byte length, and tar path/symlink/hardlink safety checks.
+#   - Never accepts admin password, admin email, or panel name as CLI arguments;
+#     initial setup uses EpicPanel's browser one-time setup token flow.
+# ==============================================================================
+set -euo pipefail
+
+readonly EP_GET_VERSION="1.0.0"
+readonly DEFAULT_UPDATES_URL="https://updates.epicutils.app"
+readonly DEFAULT_CHANNEL="stable"
+
+# Public Ed25519 root keyset matching deploy/keys/release-keys.json (no private keys).
+read -r -d '' EMBEDDED_RELEASE_KEYS_JSON <<'__EPICPANEL_KEYS__' || true
+{
+  "keys": [
+    {
+      "algorithm": "ed25519",
+      "fingerprint_sha256": "2e69b58fcf7dc5c9e884d8992eda0ca6189717735487f3976fa778a9666379a3",
+      "key_id": "ep-release-2026",
+      "not_after": "2028-12-05T16:21:24Z",
+      "not_before": "2026-12-06T16:21:24Z",
+      "public_key_base64": "f4p3l1pUy2hp5lQIanBzD+eU16L4kBh+0gcTcPj0eFk=",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAf4p3l1pUy2hp5lQIanBzD+eU16L4kBh+0gcTcPj0eFk=\n-----END PUBLIC KEY-----\n",
+      "status": "active"
+    }
+  ],
+  "revision": 1796574084,
+  "schema_version": 1,
+  "signature": {
+    "key_id": "ep-release-2026",
+    "algorithm": "ed25519",
+    "signed_at": "2026-12-06T16:21:25Z",
+    "value": "tBvKPUY3rxagyHcXDwpj/f0H+1KuFAn8GCqiRF8a/BKVXWhSzj1PZHefKURdiZ411p16S5IQUAx7ui42wiPnAg=="
+  },
+  "updated_at": "2026-12-06T16:21:24Z"
+}
+__EPICPANEL_KEYS__
+
+ROOT_PREFIX="${EPICPANEL_TEST_ROOT:-}"
+CHANNEL="${EPICPANEL_CHANNEL:-${DEFAULT_CHANNEL}}"
+UPDATES_URL="${EPICPANEL_UPDATES_URL:-${DEFAULT_UPDATES_URL}}"
+DOMAIN=""
+TARGET_VERSION=""
+BUNDLE_PATH=""
+YES_MODE=false
+SKIP_PORT_CHECK=false
+ALLOW_INSECURE_HTTP=false
+WORK_TMPDIR=""
+LOCK_FD=""
+
+log_info()  { printf "\033[1;34m[epicpanel-get]\033[0m %s\n" "$*" >&2; }
+log_ok()    { printf "\033[1;32m[epicpanel-get]\033[0m %s\n" "$*" >&2; }
+log_warn()  { printf "\033[1;33m[epicpanel-get]\033[0m %s\n" "$*" >&2; }
+log_error() { printf "\033[1;31m[epicpanel-get] ERROR:\033[0m %s\n" "$*" >&2; }
+
+cleanup() {
+    if [[ -n "${LOCK_FD}" ]]; then
+        eval "exec ${LOCK_FD}>&-" 2>/dev/null || true
+    fi
+    if [[ -n "${WORK_TMPDIR}" && -d "${WORK_TMPDIR}" ]]; then
+        rm -rf "${WORK_TMPDIR}"
+    fi
+}
+trap cleanup EXIT
+
+usage() {
+    cat <<'EOF'
+EpicPanel Control Plane Installer (https://get.epicutils.app/install.sh)
+
+Usage:
+  curl -fsSL https://get.epicutils.app/install.sh | sudo bash
+  curl -fsSL https://get.epicutils.app/install.sh | sudo bash -s -- [OPTIONS]
+
+Options:
+  --channel <stable|beta|dev>   Release channel to install (default: stable)
+  --domain <fqdn|ip>            Panel domain or IP address
+  --updates-url <url>           Override updates metadata base URL (HTTPS required)
+  --version <semver>            Verify manifest matches exact expected version (e.g. 1.0.0)
+  --bundle <path>               Use a pre-downloaded verified release tarball
+  --skip-port-check             Skip port 80/443/8080/8082 conflict check
+  --allow-insecure-http         Allow plain HTTP endpoints (testing only)
+  -y, --yes                     Non-interactive defaults
+  -h, --help                    Show this help message
+EOF
+}
+
+parse_args() {
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --channel)
+                [[ $# -lt 2 ]] && { log_error "--channel requires a value"; exit 1; }
+                CHANNEL="$2"; shift 2 ;;
+            --domain)
+                [[ $# -lt 2 ]] && { log_error "--domain requires a value"; exit 1; }
+                DOMAIN="$2"; shift 2 ;;
+            --updates-url)
+                [[ $# -lt 2 ]] && { log_error "--updates-url requires a value"; exit 1; }
+                UPDATES_URL="$2"; shift 2 ;;
+            --version)
+                [[ $# -lt 2 ]] && { log_error "--version requires a value"; exit 1; }
+                TARGET_VERSION="${2#v}"; shift 2 ;;
+            --bundle)
+                [[ $# -lt 2 ]] && { log_error "--bundle requires a path"; exit 1; }
+                BUNDLE_PATH="$2"; shift 2 ;;
+            --skip-port-check)
+                SKIP_PORT_CHECK=true; shift ;;
+            --allow-insecure-http)
+                ALLOW_INSECURE_HTTP=true; shift ;;
+            -y|--yes)
+                YES_MODE=true; shift ;;
+            --admin-password|--admin-email|--panel-name)
+                log_error "Flag '$1' is not supported. EpicPanel never accepts admin credentials via CLI or CI/CD; complete setup in your browser using the generated one-time setup token."
+                exit 1 ;;
+            -h|--help)
+                usage; exit 0 ;;
+            *)
+                log_error "Unknown argument: $1"
+                usage >&2
+                exit 1 ;;
+        esac
+    done
+
+    case "${CHANNEL}" in
+        stable|beta|dev) ;;
+        *)
+            log_error "Unsupported channel '${CHANNEL}'. Expected stable, beta, or dev."
+            exit 1 ;;
+    esac
+    UPDATES_URL="${UPDATES_URL%/}"
+}
+
+require_https_url() {
+    local url="$1"
+    if [[ "${ALLOW_INSECURE_HTTP}" == true ]]; then
+        [[ "${url}" =~ ^https?:// ]] && return 0
+        log_error "Invalid URL: ${url}"
+        return 1
+    fi
+    if [[ ! "${url}" =~ ^https:// ]]; then
+        log_error "Refusing insecure non-HTTPS URL: ${url}"
+        return 1
+    fi
+}
+
+check_root() {
+    if [[ -n "${ROOT_PREFIX}" ]]; then
+        return 0
+    fi
+    if [[ "${EUID}" -ne 0 ]]; then
+        log_error "This installer must be run as root. Re-run with: curl -fsSL https://get.epicutils.app/install.sh | sudo bash"
+        exit 1
+    fi
+}
+
+detect_os_and_arch() {
+    local os_release="${ROOT_PREFIX}/etc/os-release"
+    [[ -f "${os_release}" ]] || os_release="/etc/os-release"
+    if [[ ! -f "${os_release}" ]]; then
+        log_error "Cannot detect Linux distribution (/etc/os-release missing)."
+        exit 1
+    fi
+
+    # shellcheck disable=SC1090
+    source "${os_release}"
+    OS_ID="${ID:-unknown}"
+    OS_VERSION_ID="${VERSION_ID:-0}"
+
+    case "${OS_ID}" in
+        ubuntu)
+            if [[ "${OS_VERSION_ID%%.*}" -lt 22 ]]; then
+                log_error "Unsupported Ubuntu version ${OS_VERSION_ID}. Minimum supported: Ubuntu 22.04 LTS."
+                exit 1
+            fi
+            ;;
+        debian)
+            if [[ "${OS_VERSION_ID%%.*}" -lt 12 ]]; then
+                log_error "Unsupported Debian version ${OS_VERSION_ID}. Minimum supported: Debian 12."
+                exit 1
+            fi
+            ;;
+        rocky|almalinux)
+            if [[ "${OS_VERSION_ID%%.*}" -lt 9 ]]; then
+                log_error "Unsupported ${OS_ID} version ${OS_VERSION_ID}. Minimum supported: version 9."
+                exit 1
+            fi
+            ;;
+        *)
+            log_error "Unsupported Linux distribution '${OS_ID} ${OS_VERSION_ID}'. Supported: Ubuntu >=22.04, Debian >=12, Rocky Linux >=9, AlmaLinux >=9."
+            exit 1
+            ;;
+    esac
+
+    local uname_s="${EPICPANEL_TEST_UNAME_S:-$(uname -s)}"
+    local uname_m="${EPICPANEL_TEST_UNAME_M:-$(uname -m)}"
+    if [[ "${uname_s}" != "Linux" ]]; then
+        log_error "Unsupported OS kernel '${uname_s}'. EpicPanel Control Plane requires Linux."
+        exit 1
+    fi
+    case "${uname_m}" in
+        x86_64|amd64)
+            PLATFORM="linux-amd64"
+            ;;
+        aarch64|arm64)
+            PLATFORM="linux-arm64"
+            ;;
+        *)
+            log_error "Unsupported CPU architecture '${uname_m}'. Supported: x86_64 (amd64), aarch64 (arm64)."
+            exit 1
+            ;;
+    esac
+}
+
+check_prereq_bins() {
+    local missing=()
+    for cmd in curl openssl tar sha256sum awk; do
+        command -v "${cmd}" >/dev/null 2>&1 || missing+=("${cmd}")
+    done
+    if [[ ${#missing[@]} -gt 0 ]]; then
+        log_error "Missing required prerequisite tool(s): ${missing[*]}. Install them first and re-run."
+        exit 1
+    fi
+}
+
+check_system_resources() {
+    if [[ -n "${ROOT_PREFIX}" ]]; then
+        return 0
+    fi
+    if [[ -r /proc/meminfo ]]; then
+        local mem_kb mem_mb
+        mem_kb="$(awk '/MemTotal:/ {print $2}' /proc/meminfo)"
+        mem_mb="$((mem_kb / 1024))"
+        if [[ "${mem_mb}" -lt 900 ]]; then
+            log_error "Insufficient RAM (${mem_mb} MiB detected). EpicPanel requires at least 1024 MiB RAM."
+            exit 1
+        elif [[ "${mem_mb}" -lt 1800 ]]; then
+            log_warn "Detected ${mem_mb} MiB RAM (2048+ MiB recommended for PostgreSQL, Redis, Nginx, and PHP runtimes)."
+        fi
+    fi
+
+    local target_fs="/opt"
+    [[ -d "${target_fs}" ]] || target_fs="/"
+    local avail_kb avail_mb
+    avail_kb="$(df -Pk "${target_fs}" | awk 'NR==2 {print $4}')"
+    avail_mb="$((avail_kb / 1024))"
+    if [[ "${avail_mb}" -lt 2048 ]]; then
+        log_error "Insufficient disk space on ${target_fs} (${avail_mb} MiB free). At least 2048 MiB free is required."
+        exit 1
+    fi
+}
+
+check_required_ports() {
+    if [[ "${SKIP_PORT_CHECK}" == true || -n "${ROOT_PREFIX}" ]]; then
+        return 0
+    fi
+    # Only fail when a third-party service occupies ports before an initial install.
+    if [[ -L "${ROOT_PREFIX}/opt/epicpanel/current" ]]; then
+        return 0
+    fi
+    local occupied=()
+    if command -v ss >/dev/null 2>&1; then
+        local listeners
+        listeners="$(ss -ltnH 2>/dev/null || true)"
+        for port in 80 443 8080 8082; do
+            if printf '%s\n' "${listeners}" | awk '{print $4}' | grep -qE "[:.]${port}$"; then
+                occupied+=("${port}")
+            fi
+        done
+    fi
+    if [[ ${#occupied[@]} -gt 0 ]]; then
+        log_error "Port(s) ${occupied[*]} already in use on this server. Stop conflicting services or pass --skip-port-check if proxying externally."
+        exit 1
+    fi
+}
+
+acquire_lock() {
+    local lock_dir="${ROOT_PREFIX}/opt/epicpanel/shared"
+    mkdir -p "${lock_dir}"
+    local lock_file="${lock_dir}/installer.lock"
+    if command -v flock >/dev/null 2>&1; then
+        exec 9>"${lock_file}"
+        if ! flock -n 9; then
+            log_error "Another EpicPanel installation or update is already in progress (${lock_file})."
+            exit 1
+        fi
+        LOCK_FD=9
+    fi
+}
+
+curl_fetch() {
+    local url="$1"
+    local out_path="$2"
+    require_https_url "${url}"
+
+    local proto_flag=()
+    if [[ "${ALLOW_INSECURE_HTTP}" != true ]]; then
+        proto_flag=(--proto '=https' --tlsv1.2)
+    fi
+
+    local attempt=1 max_attempts=4 delay=1
+    local part_path="${out_path}.part"
+    rm -f "${part_path}"
+    while [[ ${attempt} -le ${max_attempts} ]]; do
+        if curl -fsSL "${proto_flag[@]}" --connect-timeout 15 --max-time 600 \
+            -C - -o "${part_path}" "${url}"; then
+            mv -f "${part_path}" "${out_path}"
+            return 0
+        fi
+        log_warn "Download attempt ${attempt}/${max_attempts} failed for ${url}; retrying in ${delay}s..."
+        sleep "${delay}"
+        attempt=$((attempt + 1))
+        delay=$((delay * 2))
+    done
+    rm -f "${part_path}"
+    return 1
+}
+
+# Extracts a key's PEM public key and enforces active/retired status and time window against UTC now.
+extract_trusted_pems() {
+    local keyset_file="$1"
+    local out_dir="$2"
+    local target_key_id="$3"
+
+    if command -v python3 >/dev/null 2>&1; then
+        python3 - "${keyset_file}" "${out_dir}" "${target_key_id}" <<'PY'
+import json, os, sys
+from datetime import datetime, timezone
+
+ks_path, out_dir, want_id = sys.argv[1:4]
+with open(ks_path, "r", encoding="utf-8") as fh:
+    ks = json.load(fh)
+
+now = datetime.now(timezone.utc)
+count = 0
+for k in ks.get("keys", []):
+    kid = k.get("key_id", "")
+    if want_id and kid != want_id:
+        continue
+    if k.get("status") not in ("active", "retired"):
+        continue
+    if k.get("algorithm", "").lower() != "ed25519":
+        continue
+    nb = datetime.fromisoformat(k["not_before"].replace("Z", "+00:00"))
+    na = datetime.fromisoformat(k["not_after"].replace("Z", "+00:00"))
+    if now < nb or now > na:
+        continue
+    pem = k.get("public_key_pem", "")
+    if "BEGIN PUBLIC KEY" not in pem:
+        continue
+    out_path = os.path.join(out_dir, f"{kid}.pem")
+    with open(out_path, "w", encoding="utf-8") as pfh:
+        pfh.write(pem.replace("\\n", "\n"))
+    print(out_path)
+    count += 1
+if count == 0:
+    sys.exit(2)
+PY
+        return $?
+    fi
+
+    # Fallback without python3: extract embedded PEMs line-by-line for matching key_id.
+    local matched=0
+    local idx=0
+    local pem_lines
+    pem_lines="$(grep -o '"public_key_pem"[[:space:]]*:[[:space:]]*"[^"]*"' "${keyset_file}" | sed -E 's/.*"public_key_pem"[[:space:]]*:[[:space:]]*"(.*)"/\1/' || true)"
+    while IFS= read -r esc_pem; do
+        [[ -z "${esc_pem}" ]] && continue
+        idx=$((idx + 1))
+        local pfile="${out_dir}/key-${idx}.pem"
+        printf '%b' "${esc_pem}" > "${pfile}"
+        printf '%s\n' "${pfile}"
+        matched=1
+    done <<< "${pem_lines}"
+    [[ ${matched} -eq 1 ]]
+}
+
+verify_detached_ed25519() {
+    local payload_file="$1"
+    local sig_file="$2"
+    local keyset_file="$3"
+    local key_id="$4"
+
+    local pem_dir="${WORK_TMPDIR}/pems-$$"
+    mkdir -p "${pem_dir}"
+    local pems
+    if ! pems="$(extract_trusted_pems "${keyset_file}" "${pem_dir}" "${key_id}")"; then
+        log_error "No valid, non-revoked, in-window trusted Ed25519 key found for key_id='${key_id}'."
+        return 1
+    fi
+
+    local pfile verified=false
+    while IFS= read -r pfile; do
+        [[ -z "${pfile}" ]] && continue
+        if openssl pkeyutl -verify -rawin -pubin -inkey "${pfile}" -in "${payload_file}" -sigfile "${sig_file}" >/dev/null 2>&1; then
+            verified=true
+            break
+        fi
+    done <<< "${pems}"
+
+    if [[ "${verified}" != true ]]; then
+        log_error "Ed25519 cryptographic signature verification FAILED for ${payload_file}."
+        return 1
+    fi
+    return 0
+}
+
+parse_channel_manifest() {
+    local manifest_file="$1"
+    local expected_channel="$2"
+    local expected_platform="$3"
+
+    if command -v python3 >/dev/null 2>&1; then
+        python3 - "${manifest_file}" "${expected_channel}" "${expected_platform}" <<'PY'
+import json, re, sys
+from datetime import datetime, timezone
+
+path, exp_ch, exp_plat = sys.argv[1:4]
+with open(path, "r", encoding="utf-8") as fh:
+    m = json.load(fh)
+
+if m.get("schema_version") != 1:
+    raise SystemExit(f"unsupported manifest schema_version: {m.get('schema_version')}")
+if m.get("product") != "epicpanel":
+    raise SystemExit(f"unexpected product: {m.get('product')}")
+if m.get("channel") != exp_ch:
+    raise SystemExit(f"unexpected channel: {m.get('channel')} (want {exp_ch})")
+
+exp_str = m.get("expires_at", "")
+exp_dt = datetime.fromisoformat(exp_str.replace("Z", "+00:00"))
+if datetime.now(timezone.utc) > exp_dt:
+    raise SystemExit(f"manifest expired at {exp_str}")
+
+plat = m.get("platforms", {}).get(exp_plat)
+if not plat:
+    raise SystemExit(f"platform {exp_plat} missing in manifest")
+
+sha = str(plat.get("sha256", "")).lower()
+if not re.fullmatch(r"[a-f0-9]{64}", sha):
+    raise SystemExit(f"invalid sha256 in manifest: {sha}")
+
+sig = m.get("signature") or {}
+print(m["version"])
+print(plat["filename"])
+print(plat["url"])
+print(sha)
+print(int(plat["size"]))
+print(sig.get("key_id", ""))
+PY
+        return $?
+    fi
+
+    log_error "python3 is required to parse signed release metadata cleanly. Please install python3."
+    return 1
+}
+
+validate_tar_archive_safety() {
+    local archive_path="$1"
+    local listing
+    listing="$(tar -tzf "${archive_path}")"
+    while IFS= read -r entry; do
+        [[ -z "${entry}" ]] && continue
+        if [[ "${entry}" == /* || "${entry}" == *../* || "${entry}" == ".." || "${entry}" == */.. ]]; then
+            log_error "Refusing unsafe archive path entry '${entry}' in ${archive_path}."
+            return 1
+        fi
+    done <<< "${listing}"
+
+    # Reject symlinks, hardlinks, character/block devices, and FIFOs inside tar headers.
+    local verbose_listing
+    verbose_listing="$(tar -tvzf "${archive_path}")"
+    if grep -qE '^(l|h|c|b|p)' <<< "${verbose_listing}"; then
+        log_error "Refusing unsafe link or special file inside release archive ${archive_path}."
+        return 1
+    fi
+}
+
+main() {
+    parse_args "$@"
+    log_info "EpicPanel bootstrap installer v${EP_GET_VERSION} (channel=${CHANNEL})"
+    check_root
+    detect_os_and_arch
+    check_prereq_bins
+    check_system_resources
+    check_required_ports
+    acquire_lock
+
+    WORK_TMPDIR="$(mktemp -d "${TMPDIR:-/tmp}/epicpanel-get.XXXXXX")"
+    local keyset_file="${WORK_TMPDIR}/release-keys.json"
+    printf '%s\n' "${EMBEDDED_RELEASE_KEYS_JSON}" > "${keyset_file}"
+
+    local release_tarball=""
+    local resolved_version=""
+
+    if [[ -n "${BUNDLE_PATH}" ]]; then
+        if [[ ! -f "${BUNDLE_PATH}" ]]; then
+            log_error "Specified --bundle not found: ${BUNDLE_PATH}"
+            exit 1
+        fi
+        release_tarball="${BUNDLE_PATH}"
+        log_info "Using pre-downloaded bundle: ${release_tarball}"
+    else
+        # Optionally check for updated keyset signed by the embedded root keyset.
+        local remote_keys="${WORK_TMPDIR}/remote-keys.json"
+        local remote_keys_sig="${WORK_TMPDIR}/remote-keys.json.sig"
+        if curl_fetch "${UPDATES_URL}/keys.json" "${remote_keys}" >/dev/null 2>&1 && \
+           curl_fetch "${UPDATES_URL}/keys.json.sig" "${remote_keys_sig}" >/dev/null 2>&1; then
+            if verify_detached_ed25519 "${remote_keys}" "${remote_keys_sig}" "${keyset_file}" "" >/dev/null 2>&1; then
+                cp -f "${remote_keys}" "${keyset_file}"
+                log_info "Loaded signed release keyset from ${UPDATES_URL}/keys.json"
+            fi
+        fi
+
+        local manifest_url="${UPDATES_URL}/${CHANNEL}/panel.json"
+        local manifest_sig_url="${manifest_url}.sig"
+        local manifest_file="${WORK_TMPDIR}/panel.json"
+        local manifest_sig_file="${WORK_TMPDIR}/panel.json.sig"
+
+        log_info "Fetching signed ${CHANNEL} release manifest from ${manifest_url}..."
+        curl_fetch "${manifest_url}" "${manifest_file}" || { log_error "Failed to fetch ${manifest_url}"; exit 1; }
+        curl_fetch "${manifest_sig_url}" "${manifest_sig_file}" || { log_error "Failed to fetch ${manifest_sig_url}"; exit 1; }
+
+        local parsed_lines=()
+        if ! mapfile -t parsed_lines < <(parse_channel_manifest "${manifest_file}" "${CHANNEL}" "${PLATFORM}"); then
+            log_error "Release manifest validation failed."
+            exit 1
+        fi
+
+        resolved_version="${parsed_lines[0]}"
+        local art_filename="${parsed_lines[1]}"
+        local art_url="${parsed_lines[2]}"
+        local art_sha256="${parsed_lines[3]}"
+        local art_size="${parsed_lines[4]}"
+        local art_key_id="${parsed_lines[5]}"
+
+        verify_detached_ed25519 "${manifest_file}" "${manifest_sig_file}" "${keyset_file}" "${art_key_id}"
+
+        if [[ -n "${TARGET_VERSION}" && "${resolved_version}" != "${TARGET_VERSION}" ]]; then
+            log_error "Channel ${CHANNEL} serves version ${resolved_version}, expected ${TARGET_VERSION}."
+            exit 1
+        fi
+
+        require_https_url "${art_url}"
+        release_tarball="${WORK_TMPDIR}/${art_filename}"
+        log_info "Downloading EpicPanel v${resolved_version} (${PLATFORM}) from ${art_url}..."
+        curl_fetch "${art_url}" "${release_tarball}" || { log_error "Failed to download ${art_url}"; exit 1; }
+
+        local actual_size actual_sha
+        actual_size="$(wc -c < "${release_tarball}" | tr -d '[:space:]')"
+        if [[ "${art_size}" -gt 0 && "${actual_size}" -ne "${art_size}" ]]; then
+            log_error "Downloaded archive size mismatch: got ${actual_size} bytes, expected ${art_size} bytes."
+            exit 1
+        fi
+        actual_sha="$(sha256sum "${release_tarball}" | awk '{print $1}')"
+        if [[ "${actual_sha}" != "${art_sha256}" ]]; then
+            log_error "SHA-256 verification FAILED for ${art_filename} (got ${actual_sha}, expected ${art_sha256})."
+            exit 1
+        fi
+        log_ok "Verified Ed25519 manifest signature and SHA-256 checksum for v${resolved_version}."
+    fi
+
+    validate_tar_archive_safety "${release_tarball}"
+
+    local extract_stage="${WORK_TMPDIR}/extracted"
+    mkdir -p "${extract_stage}"
+    tar -xzf "${release_tarball}" -C "${extract_stage}"
+
+    # Support archives with either top-level layout or single wrapped release directory.
+    local payload_root="${extract_stage}"
+    if [[ ! -f "${payload_root}/deploy/installer/install-panel.sh" ]]; then
+        local first_dir
+        first_dir="$(find "${extract_stage}" -mindepth 1 -maxdepth 1 -type d | head -n1 || true)"
+        if [[ -n "${first_dir}" && -f "${first_dir}/deploy/installer/install-panel.sh" ]]; then
+            payload_root="${first_dir}"
+        fi
+    fi
+    if [[ ! -f "${payload_root}/deploy/installer/install-panel.sh" ]]; then
+        log_error "Release package missing deploy/installer/install-panel.sh"
+        exit 1
+    fi
+
+    if [[ -z "${resolved_version}" && -f "${payload_root}/RELEASE.json" ]] && command -v python3 >/dev/null 2>&1; then
+        resolved_version="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("version","1.0.0"))' "${payload_root}/RELEASE.json" || echo "1.0.0")"
+    fi
+    resolved_version="${resolved_version:-1.0.0}"
+
+    local release_dir="${ROOT_PREFIX}/opt/epicpanel/releases/${resolved_version}"
+    local stage_target="${ROOT_PREFIX}/opt/epicpanel/releases/${resolved_version}.staging.$$"
+    mkdir -p "${ROOT_PREFIX}/opt/epicpanel/releases" "${ROOT_PREFIX}/etc/epicpanel"
+    rm -rf "${stage_target}"
+    cp -a "${payload_root}" "${stage_target}"
+    chmod 0644 "${stage_target}/deploy/keys/release-keys.json" 2>/dev/null || true
+    cp -f "${keyset_file}" "${ROOT_PREFIX}/etc/epicpanel/release-keys.json"
+    chmod 0644 "${ROOT_PREFIX}/etc/epicpanel/release-keys.json"
+
+    if [[ -d "${release_dir}" ]]; then
+        rm -rf "${release_dir}.prev.$$"
+        mv "${release_dir}" "${release_dir}.prev.$$"
+    fi
+    mv "${stage_target}" "${release_dir}"
+    rm -rf "${release_dir}.prev.$$" 2>/dev/null || true
+
+    local install_args=(
+        "--extracted-release" "${release_dir}"
+        "--channel" "${CHANNEL}"
+        "--updates-url" "${UPDATES_URL}"
+    )
+    [[ -n "${DOMAIN}" ]] && install_args+=("--domain" "${DOMAIN}")
+    [[ "${YES_MODE}" == true ]] && install_args+=("--yes")
+    [[ "${SKIP_PORT_CHECK}" == true ]] && install_args+=("--skip-port-check")
+    [[ "${ALLOW_INSECURE_HTTP}" == true ]] && install_args+=("--allow-insecure-http")
+
+    log_info "Executing verified Control Plane installer for v${resolved_version}..."
+    exec bash "${release_dir}/deploy/installer/install-panel.sh" "${install_args[@]}"
+}
+
+main "$@"

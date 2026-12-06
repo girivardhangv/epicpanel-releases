@@ -1,0 +1,508 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# EpicPanel Node Agent Installer
+# Official URL: https://get.epicutils.app/agent.sh
+#
+# Usage:
+#   curl -fsSL https://get.epicutils.app/agent.sh | sudo bash -s -- \
+#     --url https://panel.example.com --token <registration-token> --yes
+#
+# Installs into /opt/epicpanel/agent/releases/<version>/epicpanel-agent with
+# /opt/epicpanel/agent/current symlink and /usr/local/bin/epicpanel-agent link
+# so independent self-updates work under systemd ProtectSystem=strict.
+# ==============================================================================
+set -euo pipefail
+
+readonly EP_AGENT_INSTALLER_VERSION="1.0.0"
+readonly DEFAULT_UPDATES_URL="https://updates.epicutils.app"
+readonly DEFAULT_CHANNEL="stable"
+readonly DEFAULT_RUNTIME_MIRROR_URL="https://updates.epicutils.app/stable"
+
+read -r -d '' EMBEDDED_RELEASE_KEYS_JSON <<'__EPICPANEL_KEYS__' || true
+{
+  "keys": [
+    {
+      "algorithm": "ed25519",
+      "fingerprint_sha256": "2e69b58fcf7dc5c9e884d8992eda0ca6189717735487f3976fa778a9666379a3",
+      "key_id": "ep-release-2026",
+      "not_after": "2028-12-05T16:21:24Z",
+      "not_before": "2026-12-06T16:21:24Z",
+      "public_key_base64": "f4p3l1pUy2hp5lQIanBzD+eU16L4kBh+0gcTcPj0eFk=",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAf4p3l1pUy2hp5lQIanBzD+eU16L4kBh+0gcTcPj0eFk=\n-----END PUBLIC KEY-----\n",
+      "status": "active"
+    }
+  ],
+  "revision": 1796574084,
+  "schema_version": 1,
+  "signature": {
+    "key_id": "ep-release-2026",
+    "algorithm": "ed25519",
+    "signed_at": "2026-12-06T16:21:25Z",
+    "value": "tBvKPUY3rxagyHcXDwpj/f0H+1KuFAn8GCqiRF8a/BKVXWhSzj1PZHefKURdiZ411p16S5IQUAx7ui42wiPnAg=="
+  },
+  "updated_at": "2026-12-06T16:21:24Z"
+}
+__EPICPANEL_KEYS__
+
+ROOT_PREFIX="${EPICPANEL_TEST_ROOT:-}"
+CORE_URL="${EPICPANEL_CORE_URL:-}"
+TOKEN="${EPICPANEL_AGENT_TOKEN:-}"
+CHANNEL="${EPICPANEL_CHANNEL:-${DEFAULT_CHANNEL}}"
+UPDATES_URL="${EPICPANEL_UPDATES_URL:-${DEFAULT_UPDATES_URL}}"
+SELF_HOSTED_DOWNLOADS_URL="${EPICPANEL_DOWNLOADS_URL:-}"
+RUNTIME_MIRROR_URL="${EPICPANEL_RUNTIME_MIRROR_URL:-${DEFAULT_RUNTIME_MIRROR_URL}}"
+LISTEN_ADDR="0.0.0.0:8081"
+LOCAL_BINARY=""
+TARGET_VERSION=""
+YES_MODE=false
+SKIP_PORT_CHECK=false
+ALLOW_INSECURE_HTTP=false
+WORK_TMPDIR=""
+
+log_info()  { printf "\033[1;34m[epicpanel-agent-install]\033[0m %s\n" "$*" >&2; }
+log_ok()    { printf "\033[1;32m[epicpanel-agent-install]\033[0m %s\n" "$*" >&2; }
+log_warn()  { printf "\033[1;33m[epicpanel-agent-install]\033[0m %s\n" "$*" >&2; }
+log_error() { printf "\033[1;31m[epicpanel-agent-install] ERROR:\033[0m %s\n" "$*" >&2; }
+
+cleanup() {
+    if [[ -n "${WORK_TMPDIR}" && -d "${WORK_TMPDIR}" ]]; then
+        rm -rf "${WORK_TMPDIR}"
+    fi
+}
+trap cleanup EXIT
+
+usage() {
+    cat <<'EOF'
+EpicPanel Node Agent Installer (https://get.epicutils.app/agent.sh)
+
+Usage:
+  curl -fsSL https://get.epicutils.app/agent.sh | sudo bash -s -- --url https://panel.example.com --token <token> --yes
+
+Options:
+  --url <panel-url>             Control Plane API URL (HTTPS required in production)
+  --token <token>               One-time server registration token
+  --channel <stable|beta|dev>   Release channel (default: stable)
+  --updates-url <url>           Override agent updates manifest base URL
+  --downloads-url <url>         Use self-hosted /downloads mirror (with --self-hosted)
+  --self-hosted                 Prefer self-hosted panel /downloads metadata instead of updates.epicutils.app
+  --runtime-mirror-url <url>    PHP runtime catalog URL (default: https://updates.epicutils.app/stable)
+  --listen <addr>               Agent HTTP listen address (default: 0.0.0.0:8081)
+  --local-binary <path>         Install pre-staged agent ELF binary (offline/test use)
+  --version <semver>            Verify manifest matches exact expected version
+  --skip-port-check             Skip port 8081 availability check
+  --allow-insecure-http         Allow plain HTTP endpoints (testing only)
+  -y, --yes                     Non-interactive installation
+  -h, --help                    Show this help message
+EOF
+}
+
+parse_args() {
+    local self_hosted=false
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --url)
+                [[ $# -lt 2 ]] && { log_error "--url requires a value"; exit 1; }
+                CORE_URL="$2"; shift 2 ;;
+            --token)
+                [[ $# -lt 2 ]] && { log_error "--token requires a value"; exit 1; }
+                TOKEN="$2"; shift 2 ;;
+            --channel)
+                [[ $# -lt 2 ]] && { log_error "--channel requires a value"; exit 1; }
+                CHANNEL="$2"; shift 2 ;;
+            --updates-url)
+                [[ $# -lt 2 ]] && { log_error "--updates-url requires a value"; exit 1; }
+                UPDATES_URL="$2"; shift 2 ;;
+            --downloads-url)
+                [[ $# -lt 2 ]] && { log_error "--downloads-url requires a value"; exit 1; }
+                SELF_HOSTED_DOWNLOADS_URL="$2"; shift 2 ;;
+            --self-hosted)
+                self_hosted=true; shift ;;
+            --runtime-mirror-url)
+                [[ $# -lt 2 ]] && { log_error "--runtime-mirror-url requires a value"; exit 1; }
+                RUNTIME_MIRROR_URL="$2"; shift 2 ;;
+            --listen)
+                [[ $# -lt 2 ]] && { log_error "--listen requires a value"; exit 1; }
+                LISTEN_ADDR="$2"; shift 2 ;;
+            --local-binary)
+                [[ $# -lt 2 ]] && { log_error "--local-binary requires a path"; exit 1; }
+                LOCAL_BINARY="$2"; shift 2 ;;
+            --version)
+                [[ $# -lt 2 ]] && { log_error "--version requires a value"; exit 1; }
+                TARGET_VERSION="${2#v}"; shift 2 ;;
+            --skip-port-check)
+                SKIP_PORT_CHECK=true; shift ;;
+            --allow-insecure-http)
+                ALLOW_INSECURE_HTTP=true; shift ;;
+            -y|--yes)
+                YES_MODE=true; shift ;;
+            -h|--help)
+                usage; exit 0 ;;
+            *)
+                log_error "Unknown argument: $1"
+                usage >&2
+                exit 1 ;;
+        esac
+    done
+
+    case "${CHANNEL}" in
+        stable|beta|dev) ;;
+        *) log_error "Unsupported channel '${CHANNEL}'. Expected stable, beta, or dev."; exit 1 ;;
+    esac
+    CORE_URL="${CORE_URL%/}"
+    UPDATES_URL="${UPDATES_URL%/}"
+    SELF_HOSTED_DOWNLOADS_URL="${SELF_HOSTED_DOWNLOADS_URL%/}"
+    if [[ "${self_hosted}" == true && -z "${SELF_HOSTED_DOWNLOADS_URL}" && -n "${CORE_URL}" ]]; then
+        SELF_HOSTED_DOWNLOADS_URL="${CORE_URL}/downloads"
+    fi
+}
+
+require_https_url() {
+    local url="$1"
+    if [[ "${ALLOW_INSECURE_HTTP}" == true ]]; then
+        [[ "${url}" =~ ^https?:// ]] && return 0
+        log_error "Invalid URL: ${url}"
+        return 1
+    fi
+    if [[ ! "${url}" =~ ^https:// ]]; then
+        log_error "Refusing insecure non-HTTPS URL: ${url}"
+        return 1
+    fi
+}
+
+check_root() {
+    if [[ -n "${ROOT_PREFIX}" ]]; then
+        return 0
+    fi
+    if [[ "${EUID}" -ne 0 ]]; then
+        log_error "Please run as root (sudo bash)."
+        exit 1
+    fi
+}
+
+detect_os_and_arch() {
+    local os_release="${ROOT_PREFIX}/etc/os-release"
+    [[ -f "${os_release}" ]] || os_release="/etc/os-release"
+    if [[ ! -f "${os_release}" ]]; then
+        log_error "Cannot detect Linux distribution (/etc/os-release missing)."
+        exit 1
+    fi
+    # shellcheck disable=SC1090
+    source "${os_release}"
+    OS_ID="${ID:-unknown}"
+    OS_VERSION_ID="${VERSION_ID:-0}"
+    case "${OS_ID}" in
+        ubuntu) [[ "${OS_VERSION_ID%%.*}" -ge 22 ]] || { log_error "Ubuntu >= 22.04 required."; exit 1; } ;;
+        debian) [[ "${OS_VERSION_ID%%.*}" -ge 12 ]] || { log_error "Debian >= 12 required."; exit 1; } ;;
+        rocky|almalinux) [[ "${OS_VERSION_ID%%.*}" -ge 9 ]] || { log_error "${OS_ID} >= 9 required."; exit 1; } ;;
+        *) log_error "Unsupported Linux distribution '${OS_ID} ${OS_VERSION_ID}'."; exit 1 ;;
+    esac
+
+    local uname_s="${EPICPANEL_TEST_UNAME_S:-$(uname -s)}"
+    local uname_m="${EPICPANEL_TEST_UNAME_M:-$(uname -m)}"
+    [[ "${uname_s}" == "Linux" ]] || { log_error "Linux is required."; exit 1; }
+    case "${uname_m}" in
+        x86_64|amd64) PLATFORM="linux-amd64" ;;
+        aarch64|arm64) PLATFORM="linux-arm64" ;;
+        *) log_error "Unsupported architecture '${uname_m}'."; exit 1 ;;
+    esac
+}
+
+check_resources_and_port() {
+    if [[ -n "${ROOT_PREFIX}" ]]; then
+        return 0
+    fi
+    local opt_base="/opt"
+    [[ -d "${opt_base}" ]] || opt_base="/"
+    local avail_mb
+    avail_mb="$(( $(df -Pk "${opt_base}" | awk 'NR==2 {print $4}') / 1024 ))"
+    if [[ "${avail_mb}" -lt 512 ]]; then
+        log_error "Insufficient disk space on ${opt_base} (${avail_mb} MiB free, need >= 512 MiB)."
+        exit 1
+    fi
+    if [[ "${SKIP_PORT_CHECK}" != true && ! -L /opt/epicpanel/agent/current ]] && command -v ss >/dev/null 2>&1; then
+        local listen_port="${LISTEN_ADDR##*:}"
+        if ss -ltnH 2>/dev/null | awk '{print $4}' | grep -qE "[:.]${listen_port}$"; then
+            log_error "Port ${listen_port} is already in use. Specify --listen or pass --skip-port-check."
+            exit 1
+        fi
+    fi
+}
+
+curl_fetch() {
+    local url="$1" out_path="$2"
+    require_https_url "${url}"
+    local proto_flag=()
+    [[ "${ALLOW_INSECURE_HTTP}" == true ]] || proto_flag=(--proto '=https' --tlsv1.2)
+    local attempt=1 max_attempts=4 delay=1 part="${out_path}.part"
+    rm -f "${part}"
+    while [[ ${attempt} -le ${max_attempts} ]]; do
+        if curl -fsSL "${proto_flag[@]}" --connect-timeout 15 --max-time 300 -C - -o "${part}" "${url}"; then
+            mv -f "${part}" "${out_path}"
+            return 0
+        fi
+        log_warn "Attempt ${attempt}/${max_attempts} failed for ${url}; retrying in ${delay}s..."
+        sleep "${delay}"
+        attempt=$((attempt + 1))
+        delay=$((delay * 2))
+    done
+    rm -f "${part}"
+    return 1
+}
+
+verify_detached_ed25519() {
+    local payload="$1" sig="$2" keyset="$3" want_id="$4"
+    local pem_dir="${WORK_TMPDIR}/pems"
+    mkdir -p "${pem_dir}"
+    local pems
+    pems="$(python3 - "${keyset}" "${pem_dir}" "${want_id}" <<'PY'
+import json, os, sys
+from datetime import datetime, timezone
+ks = json.load(open(sys.argv[1]))
+now = datetime.now(timezone.utc)
+want = sys.argv[3]
+n = 0
+for k in ks.get("keys", []):
+    if want and k.get("key_id") != want: continue
+    if k.get("status") not in ("active", "retired"): continue
+    if k.get("algorithm", "").lower() != "ed25519": continue
+    nb = datetime.fromisoformat(k["not_before"].replace("Z", "+00:00"))
+    na = datetime.fromisoformat(k["not_after"].replace("Z", "+00:00"))
+    if now < nb or now > na: continue
+    p = os.path.join(sys.argv[2], f"{k['key_id']}.pem")
+    open(p, "w").write(k["public_key_pem"].replace("\\n", "\n"))
+    print(p)
+    n += 1
+if n == 0:
+    sys.exit(2)
+PY
+)"
+    local p verified=false
+    while IFS= read -r p; do
+        [[ -z "${p}" ]] && continue
+        if openssl pkeyutl -verify -rawin -pubin -inkey "${p}" -in "${payload}" -sigfile "${sig}" >/dev/null 2>&1; then
+            verified=true
+            break
+        fi
+    done <<< "${pems}"
+    if [[ "${verified}" != true ]]; then
+        log_error "Ed25519 signature verification failed for ${payload}."
+        return 1
+    fi
+}
+
+install_verified_binary() {
+    local src_bin="$1"
+    local version="$2"
+    local agent_root="${ROOT_PREFIX}/opt/epicpanel/agent"
+    local rel_dir="${agent_root}/releases/${version}"
+    local stage_dir="${agent_root}/releases/${version}.staging.$$"
+    local bin_link_dir="${ROOT_PREFIX}/usr/local/bin"
+
+    mkdir -p "${agent_root}/releases" "${agent_root}/shared" "${agent_root}/backups" "${bin_link_dir}"
+    rm -rf "${stage_dir}"
+    mkdir -p "${stage_dir}"
+    install -m 0755 "${src_bin}" "${stage_dir}/epicpanel-agent"
+    printf '%s\n' "${version}" > "${stage_dir}/VERSION"
+    date -u +"%Y-%m-%dT%H:%M:%SZ" > "${stage_dir}/.verified"
+
+    if [[ -d "${rel_dir}" ]]; then
+        rm -rf "${rel_dir}.prev.$$"
+        mv "${rel_dir}" "${rel_dir}.prev.$$"
+    fi
+    mv "${stage_dir}" "${rel_dir}"
+    rm -rf "${rel_dir}.prev.$$" 2>/dev/null || true
+
+    local tmp_link="${agent_root}/.sym-current.$$"
+    ln -s "releases/${version}" "${tmp_link}"
+    mv -Tf "${tmp_link}" "${agent_root}/current"
+
+    ln -sf "/opt/epicpanel/agent/current/epicpanel-agent" "${bin_link_dir}/epicpanel-agent"
+    if [[ -n "${ROOT_PREFIX}" ]]; then
+        ln -sf "${agent_root}/current/epicpanel-agent" "${bin_link_dir}/epicpanel-agent"
+    fi
+    log_ok "Installed epicpanel-agent v${version} to ${rel_dir}"
+}
+
+write_agent_config_and_service() {
+    local version="$1"
+    local cfg_dir="${ROOT_PREFIX}/etc/epicpanel"
+    local data_dir="${ROOT_PREFIX}/var/lib/epicpanel/agent"
+    local log_dir="${ROOT_PREFIX}/var/log/epicpanel"
+    local svc_dir="${ROOT_PREFIX}/etc/systemd/system"
+    local opt_dir="${ROOT_PREFIX}/opt/epicpanel"
+
+    mkdir -p "${cfg_dir}" "${data_dir}" "${log_dir}" "${svc_dir}" "${opt_dir}/runtimes"
+    chmod 0750 "${cfg_dir}" "${data_dir}" "${log_dir}"
+
+    if [[ ! -f "${cfg_dir}/agent.key" ]]; then
+        openssl genpkey -algorithm Ed25519 -out "${cfg_dir}/agent.key" 2>/dev/null
+        chmod 0600 "${cfg_dir}/agent.key"
+        openssl pkey -in "${cfg_dir}/agent.key" -pubout -out "${cfg_dir}/agent.pub" 2>/dev/null || true
+    fi
+
+    cat > "${cfg_dir}/agent.env" <<EOF
+# EpicPanel Node Agent Configuration
+EPICPANEL_AGENT_HOST=0.0.0.0
+EPICPANEL_AGENT_PORT=${LISTEN_ADDR##*:}
+EPICPANEL_AGENT_VERSION=${version}
+EPICPANEL_AGENT_CHANNEL=${CHANNEL}
+EPICPANEL_UPDATES_URL=${UPDATES_URL}
+EPICPANEL_CORE_URL=${CORE_URL}
+EPICPANEL_REGISTRATION_TOKEN=${TOKEN}
+EPICPANEL_CONFIG_DIR=/etc/epicpanel
+EPICPANEL_AGENT_ROOT=/opt/epicpanel/agent
+EPICPANEL_RELEASE_KEYS_FILE=/etc/epicpanel/release-keys.json
+EPICPANEL_RUNTIME_ROOT=/opt/epicpanel/runtimes
+EPICPANEL_RUNTIME_RUN_DIR=/run/epicpanel/php
+EPICPANEL_RUNTIME_CACHE_DIR=/var/lib/epicpanel/runtime-cache
+EPICPANEL_RUNTIME_MIRROR_URL=${RUNTIME_MIRROR_URL}
+EPICPANEL_RUNTIME_PUBLIC_KEYS_FILE=/etc/epicpanel/release-keys.json
+EPICPANEL_LOG_LEVEL=info
+EOF
+    chmod 0600 "${cfg_dir}/agent.env"
+
+    cat > "${svc_dir}/epicpanel-agent.service" <<EOF
+[Unit]
+Description=EpicPanel Agent - Hosting Control Panel Node Agent
+Documentation=https://docs.epicutils.app
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/var/lib/epicpanel
+EnvironmentFile=/etc/epicpanel/agent.env
+ExecStart=/opt/epicpanel/agent/current/epicpanel-agent
+Restart=always
+RestartSec=5
+UMask=0027
+StandardOutput=journal
+StandardError=journal
+ProtectSystem=strict
+ProtectHome=false
+PrivateTmp=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectClock=true
+LockPersonality=true
+RestrictRealtime=true
+MemoryDenyWriteExecute=true
+ReadWritePaths=${ROOT_PREFIX}/etc/epicpanel -${ROOT_PREFIX}/etc/nginx -${ROOT_PREFIX}/etc/php -${ROOT_PREFIX}/etc/php-fpm.d -${ROOT_PREFIX}/etc/httpd -${ROOT_PREFIX}/etc/apache2 -${ROOT_PREFIX}/usr/local/lsws -${ROOT_PREFIX}/etc/bind -${ROOT_PREFIX}/var/cache/bind -${ROOT_PREFIX}/etc/ufw -${ROOT_PREFIX}/etc/nftables.conf -${ROOT_PREFIX}/etc/firewalld -${ROOT_PREFIX}/etc/cron.d -${ROOT_PREFIX}/etc/letsencrypt -${ROOT_PREFIX}/etc/ssl/epicpanel ${ROOT_PREFIX}/etc/systemd/system -${ROOT_PREFIX}/run/php -${ROOT_PREFIX}/run/epicpanel ${ROOT_PREFIX}/opt/epicpanel ${ROOT_PREFIX}/var/lib/epicpanel ${ROOT_PREFIX}/var/www -${ROOT_PREFIX}/var/log/epicpanel -${ROOT_PREFIX}/var/log/nginx -${ROOT_PREFIX}/var/backups ${ROOT_PREFIX}/home
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+    if [[ -z "${ROOT_PREFIX}" ]] && command -v systemctl >/dev/null 2>&1; then
+        systemctl daemon-reload
+        systemctl enable epicpanel-agent >/dev/null 2>&1 || true
+        systemctl restart epicpanel-agent
+        local tries=15 ready_ok=false
+        while [[ ${tries} -gt 0 ]]; do
+            if curl -fsS "http://127.0.0.1:${LISTEN_ADDR##*:}/ready" >/dev/null 2>&1; then
+                ready_ok=true
+                break
+            fi
+            sleep 1
+            tries=$((tries - 1))
+        done
+        if [[ "${ready_ok}" != true ]]; then
+            log_warn "epicpanel-agent started; inspect logs with: journalctl -u epicpanel-agent -n 50 --no-pager"
+        else
+            log_ok "epicpanel-agent is active and passing /ready health checks."
+        fi
+    fi
+}
+
+main() {
+    parse_args "$@"
+    log_info "EpicPanel Node Agent installer v${EP_AGENT_INSTALLER_VERSION} (channel=${CHANNEL}, yes=${YES_MODE})"
+    check_root
+    detect_os_and_arch
+    check_resources_and_port
+
+    if [[ -z "${CORE_URL}" ]]; then
+        log_error "--url is required (e.g., --url https://panel.example.com --token <token>)"
+        exit 1
+    fi
+    require_https_url "${CORE_URL}"
+
+    WORK_TMPDIR="$(mktemp -d "${TMPDIR:-/tmp}/epicpanel-agent-get.XXXXXX")"
+    local keyset_file="${WORK_TMPDIR}/release-keys.json"
+    printf '%s\n' "${EMBEDDED_RELEASE_KEYS_JSON}" > "${keyset_file}"
+
+    local staged_bin="" resolved_version="${TARGET_VERSION:-1.0.0}"
+
+    if [[ -n "${LOCAL_BINARY}" ]]; then
+        [[ -f "${LOCAL_BINARY}" ]] || { log_error "--local-binary not found: ${LOCAL_BINARY}"; exit 1; }
+        staged_bin="${LOCAL_BINARY}"
+    else
+        for cmd in curl openssl python3 sha256sum; do
+            command -v "${cmd}" >/dev/null 2>&1 || { log_error "Missing required tool '${cmd}'."; exit 1; }
+        done
+        local man_url="${UPDATES_URL}/${CHANNEL}/agent.json"
+        if [[ -n "${SELF_HOSTED_DOWNLOADS_URL}" ]]; then
+            require_https_url "${SELF_HOSTED_DOWNLOADS_URL}"
+            man_url="${SELF_HOSTED_DOWNLOADS_URL}/agent.json"
+        fi
+        local man_file="${WORK_TMPDIR}/agent.json" man_sig="${WORK_TMPDIR}/agent.json.sig"
+        log_info "Fetching signed agent manifest from ${man_url}..."
+        curl_fetch "${man_url}" "${man_file}" || { log_error "Failed to fetch ${man_url}"; exit 1; }
+        curl_fetch "${man_url}.sig" "${man_sig}" || { log_error "Failed to fetch ${man_url}.sig"; exit 1; }
+
+        local parsed=()
+        mapfile -t parsed < <(python3 - "${man_file}" "${CHANNEL}" "${PLATFORM}" <<'PY'
+import json, re, sys
+from datetime import datetime, timezone
+m = json.load(open(sys.argv[1]))
+if m.get("schema_version") != 1: raise SystemExit("invalid schema_version")
+if m.get("product") != "epicpanel-agent": raise SystemExit("unexpected product")
+if m.get("channel") != sys.argv[2]: raise SystemExit("channel mismatch")
+exp = datetime.fromisoformat(m["expires_at"].replace("Z", "+00:00"))
+if datetime.now(timezone.utc) > exp: raise SystemExit("manifest expired")
+plat = m.get("platforms", {}).get(sys.argv[3])
+if not plat: raise SystemExit(f"platform {sys.argv[3]} missing")
+sha = str(plat.get("sha256", "")).lower()
+if not re.fullmatch(r"[a-f0-9]{64}", sha): raise SystemExit("invalid sha256")
+print(m["version"])
+print(plat["url"])
+print(sha)
+print(int(plat["size"]))
+print((m.get("signature") or {}).get("key_id", ""))
+PY
+)
+        resolved_version="${parsed[0]}"
+        local bin_url="${parsed[1]}" bin_sha="${parsed[2]}" bin_size="${parsed[3]}" kid="${parsed[4]}"
+        verify_detached_ed25519 "${man_file}" "${man_sig}" "${keyset_file}" "${kid}"
+        if [[ -n "${TARGET_VERSION}" && "${resolved_version}" != "${TARGET_VERSION}" ]]; then
+            log_error "Expected agent v${TARGET_VERSION}, got v${resolved_version}."
+            exit 1
+        fi
+        require_https_url "${bin_url}"
+        staged_bin="${WORK_TMPDIR}/epicpanel-agent"
+        log_info "Downloading epicpanel-agent v${resolved_version} (${PLATFORM})..."
+        curl_fetch "${bin_url}" "${staged_bin}" || { log_error "Download failed for ${bin_url}"; exit 1; }
+        local actual_size actual_sha
+        actual_size="$(wc -c < "${staged_bin}" | tr -d '[:space:]')"
+        if [[ "${bin_size}" -gt 0 && "${actual_size}" -ne "${bin_size}" ]]; then
+            log_error "Binary size mismatch: got ${actual_size}, expected ${bin_size}"
+            exit 1
+        fi
+        actual_sha="$(sha256sum "${staged_bin}" | awk '{print $1}')"
+        if [[ "${actual_sha}" != "${bin_sha}" ]]; then
+            log_error "SHA-256 verification failed for agent binary."
+            exit 1
+        fi
+        log_ok "Verified Ed25519 signature and SHA-256 checksum for epicpanel-agent v${resolved_version}."
+    fi
+
+    mkdir -p "${ROOT_PREFIX}/etc/epicpanel"
+    cp -f "${keyset_file}" "${ROOT_PREFIX}/etc/epicpanel/release-keys.json"
+    chmod 0644 "${ROOT_PREFIX}/etc/epicpanel/release-keys.json"
+
+    install_verified_binary "${staged_bin}" "${resolved_version}"
+    write_agent_config_and_service "${resolved_version}"
+}
+
+main "$@"
