@@ -35,7 +35,7 @@ jobs:
             find . -path './.git' -prune -o -type f \( -name '*.tar.gz' -o -name '*.tar.zst' -o -name '*.key' -o -name '*.pem' -o -name '*.zip' \) -print
             exit 1
           fi
-          if grep -rnE --exclude-dir=.git 'BEGIN (OPENSSH |EC |RSA )?PRIVATE KEY|-----BEGIN PRIVATE KEY-----' .; then
+          if grep -rnE --exclude-dir=.git --exclude=deploy-pages.yml 'BEGIN (OPENSSH |EC |RSA )?PRIVATE KEY|-----BEGIN PRIVATE KEY-----' .; then
             echo "::error::Private key material detected in repository!"
             exit 1
           fi
