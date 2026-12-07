@@ -1,8 +1,8 @@
 {
-  "catalog_revision": 1796651688,
+  "catalog_revision": 1796654618,
   "channel": "stable",
-  "expires_at": "2027-03-07T13:54:48Z",
-  "generated_at": "2026-12-07T13:54:48Z",
+  "expires_at": "2027-03-07T14:43:38Z",
+  "generated_at": "2026-12-07T14:43:38Z",
   "keys_url": "https://get.epicutils.app/updates/keys.json",
   "product": "epicpanel-runtimes",
   "provider": "github-releases",
@@ -10,8 +10,8 @@
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-07T13:54:48Z",
-    "value": "pc5b5rInZPG05wJbUDzcfWSN5QyjJWwBefdwOrDcX2xIrbM5sbMVKoC4X475cLXZupMJsKyG07PD+PvCTGDLBw=="
+    "signed_at": "2026-12-07T14:43:38Z",
+    "value": "u1rVCjXt/23b1SszpNdTGfF3SA2unehxmjIo436yNIXQdqE/Ld5Q2HTsknMoxSGYOK09ILXK1xOwkFoT7oGQCA=="
   },
   "versions": [
     {
@@ -25,8 +25,8 @@
       "targets": {
         "linux-aarch64-glibc234": {
           "artifact_path": "v1/php/8.5/linux-aarch64-glibc234/8.5.1-20261207.1/php-8.5.1-linux-aarch64-glibc234.tar.zst",
-          "artifact_sha256": "12678a8490d4f46eb58ea61e32d2f8fc6c61eb0c90d3346809860f5d042fcfb2",
-          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-8/php-8.5.1-linux-aarch64-glibc234.tar.zst",
+          "artifact_sha256": "921c9e9129546ad10c0795808c8691f409f1673eb65c7904e31c7f8d5dd15767",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-9/php-8.5.1-linux-aarch64-glibc234.tar.zst",
           "distro_compatibility": [
             "ubuntu>=22.04",
             "debian>=12",
@@ -34,14 +34,14 @@
             "almalinux>=9"
           ],
           "manifest_path": "runtimes/v1/php/8.5/linux-aarch64-glibc234/8.5.1-20261207.1/runtime.json",
-          "manifest_sha256": "8c6163cc175e19c334c2cb86661c244b7ac0245309b8c39704d9704b370d29a9",
+          "manifest_sha256": "df2dcef5abeaaac65598b79cd22b528e92d0c12331c8bd6e8675ca4b73164dbe",
           "manifest_url": "https://get.epicutils.app/updates/stable/runtimes/v1/php/8.5/linux-aarch64-glibc234/8.5.1-20261207.1/runtime.json",
-          "size_bytes": 16909779
+          "size_bytes": 16909661
         },
         "linux-x86_64-glibc234": {
           "artifact_path": "v1/php/8.5/linux-x86_64-glibc234/8.5.1-20261207.1/php-8.5.1-linux-x86_64-glibc234.tar.zst",
-          "artifact_sha256": "dd242f1615d836c188d81502b5d58ba66777a40629e7812a3f3420d172bffb75",
-          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-8/php-8.5.1-linux-x86_64-glibc234.tar.zst",
+          "artifact_sha256": "d16134f357401c6d2b153e68ff25e6c3478e9691302836412bb1772951011bf9",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-9/php-8.5.1-linux-x86_64-glibc234.tar.zst",
           "distro_compatibility": [
             "ubuntu>=22.04",
             "debian>=12",
@@ -49,9 +49,9 @@
             "almalinux>=9"
           ],
           "manifest_path": "runtimes/v1/php/8.5/linux-x86_64-glibc234/8.5.1-20261207.1/runtime.json",
-          "manifest_sha256": "2912805c92eab8de388590a1a59165707e09234ec394f4b34b7ec0b246026116",
+          "manifest_sha256": "be1f203c1f52be6d8bda1b33686446d42a0652abaa5f76b464dcf04f80c4a34f",
           "manifest_url": "https://get.epicutils.app/updates/stable/runtimes/v1/php/8.5/linux-x86_64-glibc234/8.5.1-20261207.1/runtime.json",
-          "size_bytes": 17445811
+          "size_bytes": 17445823
         }
       }
     },
@@ -66,8 +66,8 @@
       "targets": {
         "linux-aarch64-glibc234": {
           "artifact_path": "v1/php/8.4/linux-aarch64-glibc234/8.4.15-20261207.1/php-8.4.15-linux-aarch64-glibc234.tar.zst",
-          "artifact_sha256": "fc4725e1fd9cebae87c3202afafe94253f488a69e7b4e4f6b8bcdb2ce866c94d",
-          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-8/php-8.4.15-linux-aarch64-glibc234.tar.zst",
+          "artifact_sha256": "1f28a7f408aec053d13bb35323d6eabf79a3cc2ce904661241b37a575c476076",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-9/php-8.4.15-linux-aarch64-glibc234.tar.zst",
           "distro_compatibility": [
             "ubuntu>=22.04",
             "debian>=12",
@@ -75,14 +75,14 @@
             "almalinux>=9"
           ],
           "manifest_path": "runtimes/v1/php/8.4/linux-aarch64-glibc234/8.4.15-20261207.1/runtime.json",
-          "manifest_sha256": "441b80373b20e88c02d97edf7c62820823dd38828c4a69dd69d83972dbb70c82",
+          "manifest_sha256": "23c3dfed34cc37e853f9134700d3aa93e5b4859d62aebe9ef06ffe6536728bbb",
           "manifest_url": "https://get.epicutils.app/updates/stable/runtimes/v1/php/8.4/linux-aarch64-glibc234/8.4.15-20261207.1/runtime.json",
-          "size_bytes": 15951323
+          "size_bytes": 15951100
         },
         "linux-x86_64-glibc234": {
           "artifact_path": "v1/php/8.4/linux-x86_64-glibc234/8.4.15-20261207.1/php-8.4.15-linux-x86_64-glibc234.tar.zst",
-          "artifact_sha256": "d43b7046d482f392df09ad75a4b56359f825e364ad658ca9cd0ff5efd6d81632",
-          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-8/php-8.4.15-linux-x86_64-glibc234.tar.zst",
+          "artifact_sha256": "342b92b84c0799e0f32bde5d3740712bcef02894c893256363023b6d034670a5",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-9/php-8.4.15-linux-x86_64-glibc234.tar.zst",
           "distro_compatibility": [
             "ubuntu>=22.04",
             "debian>=12",
@@ -90,21 +90,21 @@
             "almalinux>=9"
           ],
           "manifest_path": "runtimes/v1/php/8.4/linux-x86_64-glibc234/8.4.15-20261207.1/runtime.json",
-          "manifest_sha256": "3aea3b614f8894990217afc82e3ba74822f51f2c6d1a9738ad0f92f76c8d5b21",
+          "manifest_sha256": "d0cdd0b863a762ef15f2fa1a079e797ca781a9c27ffb3f0e5345c52c421f5c37",
           "manifest_url": "https://get.epicutils.app/updates/stable/runtimes/v1/php/8.4/linux-x86_64-glibc234/8.4.15-20261207.1/runtime.json",
-          "size_bytes": 16438351
+          "size_bytes": 16437702
         },
         "linux-x86_64-musl12": {
           "artifact_path": "v1/php/8.4/linux-x86_64-musl12/8.4.15-20261207.1/php-8.4.15-linux-x86_64-musl12.tar.zst",
-          "artifact_sha256": "e99e4055defedfe0b90ca7f8aa718b9933287f32bfddada24d89403a87523a78",
-          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-8/php-8.4.15-linux-x86_64-musl12.tar.zst",
+          "artifact_sha256": "c0abd28c175dee211c20ab4e367a6931568b2b16a146390bdfeaae5930e66d3d",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-9/php-8.4.15-linux-x86_64-musl12.tar.zst",
           "distro_compatibility": [
             "alpine>=3.19"
           ],
           "manifest_path": "runtimes/v1/php/8.4/linux-x86_64-musl12/8.4.15-20261207.1/runtime.json",
-          "manifest_sha256": "fd740c416d9c1c0beb5c12f2039007becc3d019ec91b3749206af8c1bfa8527b",
+          "manifest_sha256": "88bc78937dc5bfdfe5e1f1e80997df9f9369d9fe342017708666e6078b075fd3",
           "manifest_url": "https://get.epicutils.app/updates/stable/runtimes/v1/php/8.4/linux-x86_64-musl12/8.4.15-20261207.1/runtime.json",
-          "size_bytes": 17270461
+          "size_bytes": 17270504
         }
       }
     },
@@ -119,8 +119,8 @@
       "targets": {
         "linux-aarch64-glibc234": {
           "artifact_path": "v1/php/8.3/linux-aarch64-glibc234/8.3.28-20261207.1/php-8.3.28-linux-aarch64-glibc234.tar.zst",
-          "artifact_sha256": "95769b574253b58c377aa8301e6584dea2e79ee4326a809397b649620df60438",
-          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-8/php-8.3.28-linux-aarch64-glibc234.tar.zst",
+          "artifact_sha256": "8d594bb9bf0c83a27c5261205df9f336629e4b99ae05851a369ffa77079aaeec",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-9/php-8.3.28-linux-aarch64-glibc234.tar.zst",
           "distro_compatibility": [
             "ubuntu>=22.04",
             "debian>=12",
@@ -128,14 +128,14 @@
             "almalinux>=9"
           ],
           "manifest_path": "runtimes/v1/php/8.3/linux-aarch64-glibc234/8.3.28-20261207.1/runtime.json",
-          "manifest_sha256": "ce4c791f985ac995c9d9243292e19ae82a40979ae938950a650d0647e76c650c",
+          "manifest_sha256": "0a81e1c789dc70ebf10d19a7929248c14c9e83b4154a08f66f297ee452e77754",
           "manifest_url": "https://get.epicutils.app/updates/stable/runtimes/v1/php/8.3/linux-aarch64-glibc234/8.3.28-20261207.1/runtime.json",
-          "size_bytes": 14782350
+          "size_bytes": 14782436
         },
         "linux-x86_64-glibc234": {
           "artifact_path": "v1/php/8.3/linux-x86_64-glibc234/8.3.28-20261207.1/php-8.3.28-linux-x86_64-glibc234.tar.zst",
-          "artifact_sha256": "e63c23c4eb4501730b306d3542255b2e7e65f746e378704dd60c3daba1ffcadb",
-          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-8/php-8.3.28-linux-x86_64-glibc234.tar.zst",
+          "artifact_sha256": "e044284763d9be8825852e6e4e4206e7b2f0ff53ff3fee4a88872af7fe6dec4b",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-9/php-8.3.28-linux-x86_64-glibc234.tar.zst",
           "distro_compatibility": [
             "ubuntu>=22.04",
             "debian>=12",
@@ -143,9 +143,9 @@
             "almalinux>=9"
           ],
           "manifest_path": "runtimes/v1/php/8.3/linux-x86_64-glibc234/8.3.28-20261207.1/runtime.json",
-          "manifest_sha256": "daca84e626c1bc853939876f46664063a182ea7cb582495261b259526e3ec093",
+          "manifest_sha256": "10c485bac66d7450fb1118de6b2ec3988fa331fac3da5e80c2e750ab27445342",
           "manifest_url": "https://get.epicutils.app/updates/stable/runtimes/v1/php/8.3/linux-x86_64-glibc234/8.3.28-20261207.1/runtime.json",
-          "size_bytes": 14936538
+          "size_bytes": 14936571
         }
       }
     },
@@ -160,8 +160,8 @@
       "targets": {
         "linux-aarch64-glibc234": {
           "artifact_path": "v1/php/8.2/linux-aarch64-glibc234/8.2.27-20261207.1/php-8.2.27-linux-aarch64-glibc234.tar.zst",
-          "artifact_sha256": "fe23c4d03dc747be9514243cf1cc13cce35d91c2b3d1ba51552d01a0ae73278c",
-          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-8/php-8.2.27-linux-aarch64-glibc234.tar.zst",
+          "artifact_sha256": "3b0f02366b2bfea8043d50f18c6c81e9c210c4f928f03096ae9b2034489f55f8",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-9/php-8.2.27-linux-aarch64-glibc234.tar.zst",
           "distro_compatibility": [
             "ubuntu>=22.04",
             "debian>=12",
@@ -169,14 +169,14 @@
             "almalinux>=9"
           ],
           "manifest_path": "runtimes/v1/php/8.2/linux-aarch64-glibc234/8.2.27-20261207.1/runtime.json",
-          "manifest_sha256": "29c230a58e4890e97530f3318a838156c790145e44d05ee578cf72f5c8a37b76",
+          "manifest_sha256": "22da91d63a2d4a4709b35c8d1d6e0f7c47a4d20ee01610428c04b434603707fa",
           "manifest_url": "https://get.epicutils.app/updates/stable/runtimes/v1/php/8.2/linux-aarch64-glibc234/8.2.27-20261207.1/runtime.json",
-          "size_bytes": 14602885
+          "size_bytes": 14602579
         },
         "linux-x86_64-glibc234": {
           "artifact_path": "v1/php/8.2/linux-x86_64-glibc234/8.2.27-20261207.1/php-8.2.27-linux-x86_64-glibc234.tar.zst",
-          "artifact_sha256": "288155a27930774c7f29918d41f26f509cdc0f25d15a6dc98906d142da7a293d",
-          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-8/php-8.2.27-linux-x86_64-glibc234.tar.zst",
+          "artifact_sha256": "4de47d329cf085885751b975f54ed9404705d2d347dc1e7f60b1f70c2776dcc7",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-9/php-8.2.27-linux-x86_64-glibc234.tar.zst",
           "distro_compatibility": [
             "ubuntu>=22.04",
             "debian>=12",
@@ -184,9 +184,9 @@
             "almalinux>=9"
           ],
           "manifest_path": "runtimes/v1/php/8.2/linux-x86_64-glibc234/8.2.27-20261207.1/runtime.json",
-          "manifest_sha256": "4f32af7397b96d4523212443143431d005a5c80c1455d4ad8fe15d33056c00f4",
+          "manifest_sha256": "7c549573d9f38d3640641b96415cc964a2b649bc6e9787cf58874efc6d6544ab",
           "manifest_url": "https://get.epicutils.app/updates/stable/runtimes/v1/php/8.2/linux-x86_64-glibc234/8.2.27-20261207.1/runtime.json",
-          "size_bytes": 14730684
+          "size_bytes": 14731175
         }
       }
     }

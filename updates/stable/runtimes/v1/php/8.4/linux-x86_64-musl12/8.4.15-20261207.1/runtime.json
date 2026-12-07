@@ -14,14 +14,14 @@
     "filename": "php-8.4.15-linux-x86_64-musl12.tar.zst",
     "format": "tar.zst",
     "path": "v1/php/8.4/linux-x86_64-musl12/8.4.15-20261207.1/php-8.4.15-linux-x86_64-musl12.tar.zst",
-    "sha256": "e99e4055defedfe0b90ca7f8aa718b9933287f32bfddada24d89403a87523a78",
-    "size_bytes": 17270461,
-    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-8/php-8.4.15-linux-x86_64-musl12.tar.zst"
+    "sha256": "c0abd28c175dee211c20ab4e367a6931568b2b16a146390bdfeaae5930e66d3d",
+    "size_bytes": 17270504,
+    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-9/php-8.4.15-linux-x86_64-musl12.tar.zst"
   },
   "build_id": "8.4.15-20261207.1",
   "build_metadata": {
     "builder_image": "epicpanel/php-builder",
-    "built_at": "2026-12-07T13:53:13Z",
+    "built_at": "2026-12-07T14:34:42Z",
     "compiler": "gcc (Alpine 13.2.1_git20240309) 13.2.1 20240309",
     "configure_flags": [
       "--prefix=/opt/epicpanel/runtimes/php/8.4",
@@ -192,13 +192,13 @@
     "phpize_path": "bin/phpize"
   },
   "release_version": "8.4.15",
-  "revision": 2026120713,
+  "revision": 2026120714,
   "runtime_type": "php",
   "sbom": {
     "filename": "php-8.4.15-linux-x86_64-musl12.sbom.spdx.json",
     "format": "json",
     "path": "v1/php/8.4/linux-x86_64-musl12/8.4.15-20261207.1/php-8.4.15-linux-x86_64-musl12.sbom.spdx.json",
-    "sha256": "1ced3f0437c69cd81bc329289fc40961a116ee04300649e19d83d2165dd9bce9",
+    "sha256": "9b63117b6d637ac9189ea2c1326e11b4085893de2c98efe5bc18280cceb3c369",
     "size_bytes": 554
   },
   "schema_version": 1,
@@ -256,8 +256,8 @@
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-07T13:54:48Z",
-    "value": "ItEp8JgnXqotAZr+6nZNUmeu2d8LsGmiykzpzTqPEnTFeI5SB1CSqdm5KgWZv2SYU+q8f5Rdcj/bT9FBoaqpDA=="
+    "signed_at": "2026-12-07T14:43:38Z",
+    "value": "C51Kfix6gMyF4HQwoRZqC8acuOPBoTstfcn59wGWbdXyULnUB6G7No4B7tp0iWzCepIJnx7JYSo7WyBnAjEyDQ=="
   },
   "target": "linux-x86_64-musl12"
 }

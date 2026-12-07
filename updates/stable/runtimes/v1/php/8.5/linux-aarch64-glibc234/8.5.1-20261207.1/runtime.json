@@ -14,14 +14,14 @@
     "filename": "php-8.5.1-linux-aarch64-glibc234.tar.zst",
     "format": "tar.zst",
     "path": "v1/php/8.5/linux-aarch64-glibc234/8.5.1-20261207.1/php-8.5.1-linux-aarch64-glibc234.tar.zst",
-    "sha256": "12678a8490d4f46eb58ea61e32d2f8fc6c61eb0c90d3346809860f5d042fcfb2",
-    "size_bytes": 16909779,
-    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-8/php-8.5.1-linux-aarch64-glibc234.tar.zst"
+    "sha256": "921c9e9129546ad10c0795808c8691f409f1673eb65c7904e31c7f8d5dd15767",
+    "size_bytes": 16909661,
+    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-9/php-8.5.1-linux-aarch64-glibc234.tar.zst"
   },
   "build_id": "8.5.1-20261207.1",
   "build_metadata": {
     "builder_image": "epicpanel/php-builder",
-    "built_at": "2026-12-07T13:45:27Z",
+    "built_at": "2026-12-07T14:37:07Z",
     "compiler": "gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-17)",
     "configure_flags": [
       "--prefix=/opt/epicpanel/runtimes/php/8.5",
@@ -202,13 +202,13 @@
     "phpize_path": "bin/phpize"
   },
   "release_version": "8.5.1",
-  "revision": 2026120713,
+  "revision": 2026120714,
   "runtime_type": "php",
   "sbom": {
     "filename": "php-8.5.1-linux-aarch64-glibc234.sbom.spdx.json",
     "format": "json",
     "path": "v1/php/8.5/linux-aarch64-glibc234/8.5.1-20261207.1/php-8.5.1-linux-aarch64-glibc234.sbom.spdx.json",
-    "sha256": "fd8c181cda76d91dd1b5251d1be82c7ce9b9d729552c199446abe8802be6c89c",
+    "sha256": "32c84a8abef0654e8fa5aece5c8584bd8a33ca37f19890184364a559cae399de",
     "size_bytes": 554
   },
   "schema_version": 1,
@@ -278,8 +278,8 @@
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-07T13:54:48Z",
-    "value": "BN50F9+qFlsTtWJ9sz8lgtE/ztltwbPA15HWV36KopOv+Zh/4GU0pO1k4P23L/qS92waPRmU67gQfDRRTqf1DA=="
+    "signed_at": "2026-12-07T14:43:38Z",
+    "value": "/og2XOqVLakDKlOf/i93vrmuxl3kzoPMHn35nFekWuKXYXRSgqhXXWCPKIs7HZDLhUxtEjkZCnZ7AtrJ4vFJBA=="
   },
   "target": "linux-aarch64-glibc234"
 }

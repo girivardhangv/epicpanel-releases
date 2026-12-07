@@ -14,14 +14,14 @@
     "filename": "php-8.4.15-linux-x86_64-glibc234.tar.zst",
     "format": "tar.zst",
     "path": "v1/php/8.4/linux-x86_64-glibc234/8.4.15-20261207.1/php-8.4.15-linux-x86_64-glibc234.tar.zst",
-    "sha256": "d43b7046d482f392df09ad75a4b56359f825e364ad658ca9cd0ff5efd6d81632",
-    "size_bytes": 16438351,
-    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-8/php-8.4.15-linux-x86_64-glibc234.tar.zst"
+    "sha256": "342b92b84c0799e0f32bde5d3740712bcef02894c893256363023b6d034670a5",
+    "size_bytes": 16437702,
+    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-9/php-8.4.15-linux-x86_64-glibc234.tar.zst"
   },
   "build_id": "8.4.15-20261207.1",
   "build_metadata": {
     "builder_image": "epicpanel/php-builder",
-    "built_at": "2026-12-07T13:44:10Z",
+    "built_at": "2026-12-07T14:40:04Z",
     "compiler": "gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-17)",
     "configure_flags": [
       "--prefix=/opt/epicpanel/runtimes/php/8.4",
@@ -199,13 +199,13 @@
     "phpize_path": "bin/phpize"
   },
   "release_version": "8.4.15",
-  "revision": 2026120713,
+  "revision": 2026120714,
   "runtime_type": "php",
   "sbom": {
     "filename": "php-8.4.15-linux-x86_64-glibc234.sbom.spdx.json",
     "format": "json",
     "path": "v1/php/8.4/linux-x86_64-glibc234/8.4.15-20261207.1/php-8.4.15-linux-x86_64-glibc234.sbom.spdx.json",
-    "sha256": "d9e6dcd3d28f726ceaa2f3c5862fca2758986c36a1348500ae05e24c18c6cf0a",
+    "sha256": "1e94c6548b065174b9555ff4a1a1a5e4ec612e28e21984987c51dde9f3bcca7b",
     "size_bytes": 556
   },
   "schema_version": 1,
@@ -275,8 +275,8 @@
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-07T13:54:48Z",
-    "value": "JU1uXUeTfQ78JvBxZAQ8wkdK/TB4bGml/TRYd9dy+46NTS9jRKxw+SSDHGpYjrYaf3ldkl4Ke03scOfp4EVsDQ=="
+    "signed_at": "2026-12-07T14:43:38Z",
+    "value": "nZ7T3opkphBEUsjwdwZU314qO4ICRg4Cmd/5Ko1d+aZYIGxiEsPgmgRUtmOOjwBqYheiY2to4RGy1bzqr0NfBA=="
   },
   "target": "linux-x86_64-glibc234"
 }
