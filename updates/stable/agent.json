@@ -1,31 +1,31 @@
 {
   "channel": "stable",
-  "expires_at": "2027-03-10T05:04:46Z",
+  "expires_at": "2027-03-10T05:36:16Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.1.3-linux-amd64",
-      "sha256": "d99e24803dffce67109f11fcef82538c482c6bb35222db94c8e5ec62cd7be871",
+      "filename": "epicpanel-agent-v1.2.3-linux-amd64",
+      "sha256": "607b0f64e86e595667623e8d4f5d424730723a62cb94ce637cb9ce65659e332a",
       "size": 11997346,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.1.3/epicpanel-agent-v1.1.3-linux-amd64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.2.3/epicpanel-agent-v1.2.3-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.1.3-linux-arm64",
-      "sha256": "5610f0278c2803ad2802f7d23e2b5a686f0e376eab6ee2fed4c41e84710d4d46",
+      "filename": "epicpanel-agent-v1.2.3-linux-arm64",
+      "sha256": "1a6cf76b3bca57c9fdbc8ec4f4e87254b4158af9d659b982de5604f9e92878d2",
       "size": 11075746,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.1.3/epicpanel-agent-v1.1.3-linux-arm64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.2.3/epicpanel-agent-v1.2.3-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-10T05:04:46Z",
-  "revision": 1796879086,
+  "published_at": "2026-12-10T05:36:16Z",
+  "revision": 1796880976,
   "schema_version": 1,
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-10T05:04:46Z",
-    "value": "huz3YY279roi/dGgcBgX21NC3cevkKxTLgJAEXfPKupx/RPDML6ctKvhzi/9gFHuZFhhCnUQV7xk1BP3rJlBDQ=="
+    "signed_at": "2026-12-10T05:36:16Z",
+    "value": "MdWZU0iQMuwZdjrFhJmKCIzXKpZ5zobZxWreQFvsNg9qu96Mwz5veUZ7cUQY5av1J850ce7E1TacxpIEIa55Bw=="
   },
-  "version": "1.1.3"
+  "version": "1.2.3"
 }

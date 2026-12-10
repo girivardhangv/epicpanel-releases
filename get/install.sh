@@ -771,8 +771,10 @@ main() {
     local release_dir="${ROOT_PREFIX}/opt/epicpanel/releases/${resolved_version}"
     local stage_target="${ROOT_PREFIX}/opt/epicpanel/releases/${resolved_version}.staging.$$"
     mkdir -p "${ROOT_PREFIX}/opt/epicpanel/releases" "${ROOT_PREFIX}/etc/epicpanel"
+    chmod 0755 "${ROOT_PREFIX}/opt/epicpanel" "${ROOT_PREFIX}/opt/epicpanel/releases"
     rm -rf "${stage_target}"
     cp -a "${payload_root}" "${stage_target}"
+    chmod 0755 "${stage_target}"
     chmod 0644 "${stage_target}/deploy/keys/release-keys.json" 2>/dev/null || true
     cp -f "${keyset_file}" "${ROOT_PREFIX}/etc/epicpanel/release-keys.json"
     chmod 0644 "${ROOT_PREFIX}/etc/epicpanel/release-keys.json"
@@ -782,6 +784,7 @@ main() {
         mv "${release_dir}" "${release_dir}.prev.$$"
     fi
     mv "${stage_target}" "${release_dir}"
+    chmod 0755 "${release_dir}"
     rm -rf "${release_dir}.prev.$$" 2>/dev/null || true
 
     local install_args=(
