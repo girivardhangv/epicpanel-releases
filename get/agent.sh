@@ -69,6 +69,10 @@ TARGET_VERSION=""
 YES_MODE=false
 SKIP_PORT_CHECK=false
 ALLOW_INSECURE_HTTP=false
+SOURCE_ONLY=false
+OS_ID=""
+OS_VERSION_ID=""
+OS_FAMILY=""
 WORK_TMPDIR=""
 
 log_info()  { printf "\033[1;34m[epicpanel-agent-install]\033[0m %s\n" "$*" >&2; }
@@ -151,6 +155,8 @@ parse_args() {
                 ALLOW_INSECURE_HTTP=true; shift ;;
             -y|--yes)
                 YES_MODE=true; shift ;;
+            --source-only)
+                SOURCE_ONLY=true; shift ;;
             -h|--help)
                 usage; exit 0 ;;
             *)
@@ -211,22 +217,152 @@ check_root() {
     fi
 }
 
+read_os_release_field() {
+    local file="$1"
+    local key="$2"
+    [[ -f "$file" ]] || return 0
+    ({ grep -E "^${key}=" "$file" 2>/dev/null || true; } | head -n1 | cut -d= -f2- | tr -d "\"'\r" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | tr '[:upper:]' '[:lower:]')
+}
+
+map_ubuntu_codename_version() {
+    case "$1" in
+        trusty) echo "14.04" ;;
+        xenial) echo "16.04" ;;
+        bionic) echo "18.04" ;;
+        focal) echo "20.04" ;;
+        groovy) echo "20.10" ;;
+        hirsute) echo "21.04" ;;
+        impish) echo "21.10" ;;
+        jammy) echo "22.04" ;;
+        kinetic) echo "22.10" ;;
+        lunar) echo "23.04" ;;
+        mantic) echo "23.10" ;;
+        noble) echo "24.04" ;;
+        oracular) echo "24.10" ;;
+        plucky) echo "25.04" ;;
+        questing) echo "25.10" ;;
+        resolute) echo "26.04" ;;
+        *) echo "" ;;
+    esac
+}
+
+map_debian_codename_version() {
+    case "$1" in
+        stretch) echo "9" ;;
+        buster) echo "10" ;;
+        bullseye) echo "11" ;;
+        bookworm) echo "12" ;;
+        trixie) echo "13" ;;
+        forky) echo "14" ;;
+        duke) echo "15" ;;
+        *) echo "" ;;
+    esac
+}
+
+is_ubuntu_version_supported() {
+    local ver="${1:-}"
+    LC_ALL=C awk -v v="$ver" 'BEGIN { exit (v ~ /^[0-9]+(\.[0-9]+)*$/ && (v + 0) >= 22.04) ? 0 : 1 }'
+}
+
+is_major_at_least() {
+    local ver="${1:-}"
+    local min_major="${2:-0}"
+    local major="${ver%%.*}"
+    [[ "$major" =~ ^[0-9]+$ && "$major" -ge "$min_major" ]]
+}
+
+# shellcheck disable=SC2120
 detect_os_and_arch() {
-    local os_release="${ROOT_PREFIX}/etc/os-release"
-    [[ -f "${os_release}" ]] || os_release="/etc/os-release"
+    local os_release="${1:-}"
+    if [[ -z "${os_release}" ]]; then
+        os_release="${ROOT_PREFIX}/etc/os-release"
+        [[ -f "${os_release}" ]] || os_release="/etc/os-release"
+    fi
     if [[ ! -f "${os_release}" ]]; then
-        log_error "Cannot detect Linux distribution (/etc/os-release missing)."
+        log_error "Cannot detect Linux distribution (${os_release} missing)."
         exit 1
     fi
-    # shellcheck disable=SC1090
-    source "${os_release}"
-    OS_ID="${ID:-unknown}"
-    OS_VERSION_ID="${VERSION_ID:-0}"
+
+    OS_ID="$(read_os_release_field "${os_release}" "ID")"
+    OS_ID="${OS_ID:-unknown}"
+    OS_VERSION_ID="$(read_os_release_field "${os_release}" "VERSION_ID")"
+    OS_VERSION_ID="${OS_VERSION_ID:-0}"
+
+    local id_like ubuntu_codename debian_codename version_codename upstream_lsb upstream_id upstream_ver base_ver
+    id_like="$(read_os_release_field "${os_release}" "ID_LIKE")"
+    ubuntu_codename="$(read_os_release_field "${os_release}" "UBUNTU_CODENAME")"
+    debian_codename="$(read_os_release_field "${os_release}" "DEBIAN_CODENAME")"
+    version_codename="$(read_os_release_field "${os_release}" "VERSION_CODENAME")"
+    upstream_lsb="$(dirname "${os_release}")/upstream-release/lsb-release"
+    upstream_id=""
+    upstream_ver=""
+    if [[ -f "${upstream_lsb}" ]]; then
+        upstream_id="$(read_os_release_field "${upstream_lsb}" "DISTRIB_ID")"
+        upstream_ver="$(read_os_release_field "${upstream_lsb}" "DISTRIB_RELEASE")"
+    fi
+
     case "${OS_ID}" in
-        ubuntu) [[ "${OS_VERSION_ID%%.*}" -ge 22 ]] || { log_error "Ubuntu >= 22.04 required."; exit 1; } ;;
-        debian) [[ "${OS_VERSION_ID%%.*}" -ge 12 ]] || { log_error "Debian >= 12 required."; exit 1; } ;;
-        rocky|almalinux) [[ "${OS_VERSION_ID%%.*}" -ge 9 ]] || { log_error "${OS_ID} >= 9 required."; exit 1; } ;;
-        *) log_error "Unsupported Linux distribution '${OS_ID} ${OS_VERSION_ID}'."; exit 1 ;;
+        ubuntu)
+            base_ver="${OS_VERSION_ID}"
+            if [[ -z "${base_ver}" || "${base_ver}" == "0" ]]; then
+                base_ver="$(map_ubuntu_codename_version "${version_codename}")"
+            fi
+            is_ubuntu_version_supported "${base_ver}" || { log_error "Ubuntu >= 22.04 required (detected '${OS_VERSION_ID}')."; exit 1; }
+            OS_FAMILY="debian"
+            ;;
+        debian)
+            base_ver="${OS_VERSION_ID}"
+            if [[ -z "${base_ver}" || "${base_ver}" == "0" ]]; then
+                base_ver="$(map_debian_codename_version "${version_codename}")"
+            fi
+            is_major_at_least "${base_ver}" 12 || { log_error "Debian >= 12 required (detected '${OS_VERSION_ID}')."; exit 1; }
+            OS_FAMILY="debian"
+            ;;
+        rocky|almalinux)
+            is_major_at_least "${OS_VERSION_ID}" 9 || { log_error "${OS_ID} >= 9 required (detected '${OS_VERSION_ID}')."; exit 1; }
+            OS_FAMILY="rhel"
+            ;;
+        *)
+            if [[ " ${id_like} " == *" ubuntu "* || "${upstream_id}" == "ubuntu" ]]; then
+                base_ver=""
+                if [[ "${upstream_id}" == "ubuntu" && -n "${upstream_ver}" ]]; then
+                    base_ver="${upstream_ver}"
+                elif [[ -n "${ubuntu_codename}" ]]; then
+                    base_ver="$(map_ubuntu_codename_version "${ubuntu_codename}")"
+                elif [[ -n "${version_codename}" ]]; then
+                    base_ver="$(map_ubuntu_codename_version "${version_codename}")"
+                fi
+                if [[ -z "${base_ver}" ]]; then
+                    if [[ "${OS_ID}" == "linuxmint" ]]; then
+                        is_major_at_least "${OS_VERSION_ID}" 21 && base_ver="22.04" || base_ver="20.04"
+                    else
+                        base_ver="${OS_VERSION_ID}"
+                    fi
+                fi
+                is_ubuntu_version_supported "${base_ver}" || {
+                    log_error "Unsupported Ubuntu-based distribution '${OS_ID} ${OS_VERSION_ID}' (Ubuntu base '${base_ver:-unknown}'; Ubuntu >= 22.04 required)."
+                    exit 1
+                }
+                OS_FAMILY="debian"
+            elif [[ " ${id_like} " == *" debian "* || "${upstream_id}" == "debian" ]]; then
+                base_ver=""
+                if [[ "${upstream_id}" == "debian" && -n "${upstream_ver}" ]]; then
+                    base_ver="${upstream_ver}"
+                elif [[ -n "${debian_codename}" ]]; then
+                    base_ver="$(map_debian_codename_version "${debian_codename}")"
+                elif [[ -n "${version_codename}" ]]; then
+                    base_ver="$(map_debian_codename_version "${version_codename}")"
+                fi
+                is_major_at_least "${base_ver}" 12 || {
+                    log_error "Unsupported Debian-based distribution '${OS_ID} ${OS_VERSION_ID}' (Debian base '${base_ver:-unknown}'; Debian >= 12 required)."
+                    exit 1
+                }
+                OS_FAMILY="debian"
+            else
+                log_error "Unsupported Linux distribution '${OS_ID} ${OS_VERSION_ID}'."
+                exit 1
+            fi
+            ;;
     esac
 
     local uname_s="${EPICPANEL_TEST_UNAME_S:-$(uname -s)}"
@@ -237,6 +373,7 @@ detect_os_and_arch() {
         aarch64|arm64) PLATFORM="linux-arm64" ;;
         *) log_error "Unsupported architecture '${uname_m}'."; exit 1 ;;
     esac
+    log_info "Detected OS=${OS_ID} version=${OS_VERSION_ID} family=${OS_FAMILY} platform=${PLATFORM}"
 }
 
 check_resources_and_port() {
@@ -423,7 +560,8 @@ ProtectClock=true
 LockPersonality=true
 RestrictRealtime=true
 MemoryDenyWriteExecute=true
-ReadWritePaths=${ROOT_PREFIX}/etc/epicpanel -${ROOT_PREFIX}/etc/nginx -${ROOT_PREFIX}/etc/php -${ROOT_PREFIX}/etc/php-fpm.d -${ROOT_PREFIX}/etc/httpd -${ROOT_PREFIX}/etc/apache2 -${ROOT_PREFIX}/usr/local/lsws -${ROOT_PREFIX}/etc/bind -${ROOT_PREFIX}/var/cache/bind -${ROOT_PREFIX}/etc/ufw -${ROOT_PREFIX}/etc/nftables.conf -${ROOT_PREFIX}/etc/firewalld -${ROOT_PREFIX}/etc/cron.d -${ROOT_PREFIX}/etc/letsencrypt -${ROOT_PREFIX}/etc/ssl/epicpanel ${ROOT_PREFIX}/etc/systemd/system -${ROOT_PREFIX}/run/php -${ROOT_PREFIX}/run/epicpanel ${ROOT_PREFIX}/opt/epicpanel ${ROOT_PREFIX}/var/lib/epicpanel ${ROOT_PREFIX}/var/www -${ROOT_PREFIX}/var/log/epicpanel -${ROOT_PREFIX}/var/log/nginx -${ROOT_PREFIX}/var/backups ${ROOT_PREFIX}/home
+ReadWritePaths=${ROOT_PREFIX}/etc ${ROOT_PREFIX}/etc/epicpanel -${ROOT_PREFIX}/etc/nginx -${ROOT_PREFIX}/etc/php -${ROOT_PREFIX}/etc/php-fpm.d -${ROOT_PREFIX}/etc/httpd -${ROOT_PREFIX}/etc/apache2 -${ROOT_PREFIX}/usr/local/lsws -${ROOT_PREFIX}/etc/bind -${ROOT_PREFIX}/var/cache/bind -${ROOT_PREFIX}/etc/ufw -${ROOT_PREFIX}/etc/default/ufw -${ROOT_PREFIX}/etc/nftables.conf -${ROOT_PREFIX}/etc/firewalld -${ROOT_PREFIX}/etc/cron.d -${ROOT_PREFIX}/etc/letsencrypt -${ROOT_PREFIX}/etc/ssl/epicpanel ${ROOT_PREFIX}/etc/systemd/system -${ROOT_PREFIX}/run -${ROOT_PREFIX}/run/php -${ROOT_PREFIX}/run/epicpanel ${ROOT_PREFIX}/opt/epicpanel ${ROOT_PREFIX}/var/lib/epicpanel ${ROOT_PREFIX}/var/www -${ROOT_PREFIX}/var/log/epicpanel -${ROOT_PREFIX}/var/log/nginx -${ROOT_PREFIX}/var/log/lastlog -${ROOT_PREFIX}/var/log/faillog -${ROOT_PREFIX}/var/mail -${ROOT_PREFIX}/var/spool/mail -${ROOT_PREFIX}/var/backups ${ROOT_PREFIX}/home
+ReadOnlyPaths=-${ROOT_PREFIX}/etc/ssh -${ROOT_PREFIX}/etc/sudoers -${ROOT_PREFIX}/etc/sudoers.d -${ROOT_PREFIX}/etc/pam.d -${ROOT_PREFIX}/etc/security -${ROOT_PREFIX}/etc/polkit-1 -${ROOT_PREFIX}/etc/sysctl.d -${ROOT_PREFIX}/etc/apt -${ROOT_PREFIX}/etc/dnf -${ROOT_PREFIX}/etc/yum.repos.d
 
 [Install]
 WantedBy=multi-user.target
@@ -452,6 +590,9 @@ EOF
 
 main() {
     parse_args "$@"
+    if [[ "${SOURCE_ONLY}" == true ]]; then
+        return 0
+    fi
     log_info "EpicPanel Node Agent installer v${EP_AGENT_INSTALLER_VERSION} (channel=${CHANNEL}, yes=${YES_MODE})"
     check_root
     detect_os_and_arch

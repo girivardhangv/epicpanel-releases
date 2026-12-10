@@ -67,6 +67,10 @@ BUNDLE_PATH=""
 YES_MODE=false
 SKIP_PORT_CHECK=false
 ALLOW_INSECURE_HTTP=false
+SOURCE_ONLY=false
+OS_ID=""
+OS_VERSION_ID=""
+OS_FAMILY=""
 WORK_TMPDIR=""
 LOCK_FD=""
 
@@ -134,6 +138,8 @@ parse_args() {
                 ALLOW_INSECURE_HTTP=true; shift ;;
             -y|--yes)
                 YES_MODE=true; shift ;;
+            --source-only)
+                SOURCE_ONLY=true; shift ;;
             --admin-password|--admin-email|--panel-name)
                 log_error "Flag '$1' is not supported. EpicPanel never accepts admin credentials via CLI or CI/CD; complete setup in your browser using the generated one-time setup token."
                 exit 1 ;;
@@ -190,41 +196,160 @@ check_root() {
     fi
 }
 
+read_os_release_field() {
+    local file="$1"
+    local key="$2"
+    [[ -f "$file" ]] || return 0
+    ({ grep -E "^${key}=" "$file" 2>/dev/null || true; } | head -n1 | cut -d= -f2- | tr -d "\"'\r" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | tr '[:upper:]' '[:lower:]')
+}
+
+map_ubuntu_codename_version() {
+    case "$1" in
+        trusty) echo "14.04" ;;
+        xenial) echo "16.04" ;;
+        bionic) echo "18.04" ;;
+        focal) echo "20.04" ;;
+        groovy) echo "20.10" ;;
+        hirsute) echo "21.04" ;;
+        impish) echo "21.10" ;;
+        jammy) echo "22.04" ;;
+        kinetic) echo "22.10" ;;
+        lunar) echo "23.04" ;;
+        mantic) echo "23.10" ;;
+        noble) echo "24.04" ;;
+        oracular) echo "24.10" ;;
+        plucky) echo "25.04" ;;
+        questing) echo "25.10" ;;
+        resolute) echo "26.04" ;;
+        *) echo "" ;;
+    esac
+}
+
+map_debian_codename_version() {
+    case "$1" in
+        stretch) echo "9" ;;
+        buster) echo "10" ;;
+        bullseye) echo "11" ;;
+        bookworm) echo "12" ;;
+        trixie) echo "13" ;;
+        forky) echo "14" ;;
+        duke) echo "15" ;;
+        *) echo "" ;;
+    esac
+}
+
+is_ubuntu_version_supported() {
+    local ver="${1:-}"
+    LC_ALL=C awk -v v="$ver" 'BEGIN { exit (v ~ /^[0-9]+(\.[0-9]+)*$/ && (v + 0) >= 22.04) ? 0 : 1 }'
+}
+
+is_major_at_least() {
+    local ver="${1:-}"
+    local min_major="${2:-0}"
+    local major="${ver%%.*}"
+    [[ "$major" =~ ^[0-9]+$ && "$major" -ge "$min_major" ]]
+}
+
+# shellcheck disable=SC2120
 detect_os_and_arch() {
-    local os_release="${ROOT_PREFIX}/etc/os-release"
-    [[ -f "${os_release}" ]] || os_release="/etc/os-release"
+    local os_release="${1:-}"
+    if [[ -z "${os_release}" ]]; then
+        os_release="${ROOT_PREFIX}/etc/os-release"
+        [[ -f "${os_release}" ]] || os_release="/etc/os-release"
+    fi
     if [[ ! -f "${os_release}" ]]; then
-        log_error "Cannot detect Linux distribution (/etc/os-release missing)."
+        log_error "Cannot detect Linux distribution (${os_release} missing)."
         exit 1
     fi
 
-    # shellcheck disable=SC1090
-    source "${os_release}"
-    OS_ID="${ID:-unknown}"
-    OS_VERSION_ID="${VERSION_ID:-0}"
+    OS_ID="$(read_os_release_field "${os_release}" "ID")"
+    OS_ID="${OS_ID:-unknown}"
+    OS_VERSION_ID="$(read_os_release_field "${os_release}" "VERSION_ID")"
+    OS_VERSION_ID="${OS_VERSION_ID:-0}"
+
+    local id_like ubuntu_codename debian_codename version_codename upstream_lsb upstream_id upstream_ver base_ver
+    id_like="$(read_os_release_field "${os_release}" "ID_LIKE")"
+    ubuntu_codename="$(read_os_release_field "${os_release}" "UBUNTU_CODENAME")"
+    debian_codename="$(read_os_release_field "${os_release}" "DEBIAN_CODENAME")"
+    version_codename="$(read_os_release_field "${os_release}" "VERSION_CODENAME")"
+    upstream_lsb="$(dirname "${os_release}")/upstream-release/lsb-release"
+    upstream_id=""
+    upstream_ver=""
+    if [[ -f "${upstream_lsb}" ]]; then
+        upstream_id="$(read_os_release_field "${upstream_lsb}" "DISTRIB_ID")"
+        upstream_ver="$(read_os_release_field "${upstream_lsb}" "DISTRIB_RELEASE")"
+    fi
 
     case "${OS_ID}" in
         ubuntu)
-            if [[ "${OS_VERSION_ID%%.*}" -lt 22 ]]; then
+            base_ver="${OS_VERSION_ID}"
+            if [[ -z "${base_ver}" || "${base_ver}" == "0" ]]; then
+                base_ver="$(map_ubuntu_codename_version "${version_codename}")"
+            fi
+            if ! is_ubuntu_version_supported "${base_ver}"; then
                 log_error "Unsupported Ubuntu version ${OS_VERSION_ID}. Minimum supported: Ubuntu 22.04 LTS."
                 exit 1
             fi
+            OS_FAMILY="debian"
             ;;
         debian)
-            if [[ "${OS_VERSION_ID%%.*}" -lt 12 ]]; then
+            base_ver="${OS_VERSION_ID}"
+            if [[ -z "${base_ver}" || "${base_ver}" == "0" ]]; then
+                base_ver="$(map_debian_codename_version "${version_codename}")"
+            fi
+            if ! is_major_at_least "${base_ver}" 12; then
                 log_error "Unsupported Debian version ${OS_VERSION_ID}. Minimum supported: Debian 12."
                 exit 1
             fi
+            OS_FAMILY="debian"
             ;;
         rocky|almalinux)
-            if [[ "${OS_VERSION_ID%%.*}" -lt 9 ]]; then
+            if ! is_major_at_least "${OS_VERSION_ID}" 9; then
                 log_error "Unsupported ${OS_ID} version ${OS_VERSION_ID}. Minimum supported: version 9."
                 exit 1
             fi
+            OS_FAMILY="rhel"
             ;;
         *)
-            log_error "Unsupported Linux distribution '${OS_ID} ${OS_VERSION_ID}'. Supported: Ubuntu >=22.04, Debian >=12, Rocky Linux >=9, AlmaLinux >=9."
-            exit 1
+            if [[ " ${id_like} " == *" ubuntu "* || "${upstream_id}" == "ubuntu" ]]; then
+                base_ver=""
+                if [[ "${upstream_id}" == "ubuntu" && -n "${upstream_ver}" ]]; then
+                    base_ver="${upstream_ver}"
+                elif [[ -n "${ubuntu_codename}" ]]; then
+                    base_ver="$(map_ubuntu_codename_version "${ubuntu_codename}")"
+                elif [[ -n "${version_codename}" ]]; then
+                    base_ver="$(map_ubuntu_codename_version "${version_codename}")"
+                fi
+                if [[ -z "${base_ver}" ]]; then
+                    if [[ "${OS_ID}" == "linuxmint" ]]; then
+                        is_major_at_least "${OS_VERSION_ID}" 21 && base_ver="22.04" || base_ver="20.04"
+                    else
+                        base_ver="${OS_VERSION_ID}"
+                    fi
+                fi
+                if ! is_ubuntu_version_supported "${base_ver}"; then
+                    log_error "Unsupported Ubuntu-based distribution '${OS_ID} ${OS_VERSION_ID}' (resolved Ubuntu base '${base_ver:-unknown}'). Minimum supported: Ubuntu 22.04 LTS."
+                    exit 1
+                fi
+                OS_FAMILY="debian"
+            elif [[ " ${id_like} " == *" debian "* || "${upstream_id}" == "debian" ]]; then
+                base_ver=""
+                if [[ "${upstream_id}" == "debian" && -n "${upstream_ver}" ]]; then
+                    base_ver="${upstream_ver}"
+                elif [[ -n "${debian_codename}" ]]; then
+                    base_ver="$(map_debian_codename_version "${debian_codename}")"
+                elif [[ -n "${version_codename}" ]]; then
+                    base_ver="$(map_debian_codename_version "${version_codename}")"
+                fi
+                if ! is_major_at_least "${base_ver}" 12; then
+                    log_error "Unsupported Debian-based distribution '${OS_ID} ${OS_VERSION_ID}' (resolved Debian base '${base_ver:-unknown}'). Minimum supported: Debian 12."
+                    exit 1
+                fi
+                OS_FAMILY="debian"
+            else
+                log_error "Unsupported Linux distribution '${OS_ID} ${OS_VERSION_ID}'. Supported: Ubuntu >=22.04 (and derivatives like Linux Mint 21+), Debian >=12 (and LMDE 6+), Rocky Linux >=9, AlmaLinux >=9."
+                exit 1
+            fi
             ;;
     esac
 
@@ -246,6 +371,7 @@ detect_os_and_arch() {
             exit 1
             ;;
     esac
+    log_info "Detected OS=${OS_ID} version=${OS_VERSION_ID} family=${OS_FAMILY} platform=${PLATFORM}"
 }
 
 check_prereq_bins() {
@@ -528,6 +654,9 @@ validate_tar_archive_safety() {
 
 main() {
     parse_args "$@"
+    if [[ "${SOURCE_ONLY}" == true ]]; then
+        return 0
+    fi
     log_info "EpicPanel bootstrap installer v${EP_GET_VERSION} (channel=${CHANNEL})"
     check_root
     detect_os_and_arch
