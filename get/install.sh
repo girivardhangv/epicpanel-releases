@@ -67,6 +67,8 @@ BUNDLE_PATH=""
 YES_MODE=false
 SKIP_PORT_CHECK=false
 ALLOW_INSECURE_HTTP=false
+LETSENCRYPT=false
+ACME_EMAIL=""
 SOURCE_ONLY=false
 OS_ID=""
 OS_VERSION_ID=""
@@ -100,6 +102,8 @@ Usage:
 Options:
   --channel <stable|beta|dev>   Release channel to install (default: stable)
   --domain <fqdn|ip>            Panel domain or IP address
+  --letsencrypt                 Request a Let's Encrypt certificate (requires --domain)
+  --acme-email <email>          Let's Encrypt account email (optional)
   --updates-url <url>           Override updates metadata base URL (HTTPS required)
   --release-base <url>          Override allowed binary release base URL (HTTPS required)
   --version <semver>            Verify manifest matches exact expected version (e.g. 1.0.0)
@@ -120,6 +124,11 @@ parse_args() {
             --domain)
                 [[ $# -lt 2 ]] && { log_error "--domain requires a value"; exit 1; }
                 DOMAIN="$2"; shift 2 ;;
+            --letsencrypt)
+                LETSENCRYPT=true; shift ;;
+            --acme-email)
+                [[ $# -lt 2 ]] && { log_error "--acme-email requires a value"; exit 1; }
+                ACME_EMAIL="$2"; shift 2 ;;
             --updates-url)
                 [[ $# -lt 2 ]] && { log_error "--updates-url requires a value"; exit 1; }
                 UPDATES_URL="$2"; shift 2 ;;
@@ -158,6 +167,19 @@ parse_args() {
             log_error "Unsupported channel '${CHANNEL}'. Expected stable, beta, or dev."
             exit 1 ;;
     esac
+    if [[ "${LETSENCRYPT}" == true ]]; then
+        if [[ -z "${DOMAIN}" ]]; then
+            log_error "--letsencrypt requires --domain with a public DNS name."
+            exit 1
+        fi
+        if [[ "${DOMAIN}" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ || "${DOMAIN}" == *:* ]]; then
+            log_error "--letsencrypt requires a public DNS name, not an IP address."
+            exit 1
+        fi
+    elif [[ -n "${ACME_EMAIL}" ]]; then
+        log_error "--acme-email requires --letsencrypt."
+        exit 1
+    fi
     INSTALL_BASE="${INSTALL_BASE%/}"
     UPDATES_URL="${UPDATES_URL%/}"
     RELEASE_BASE="${RELEASE_BASE%/}"
@@ -795,6 +817,8 @@ main() {
         "--install-base" "${INSTALL_BASE}"
     )
     [[ -n "${DOMAIN}" ]] && install_args+=("--domain" "${DOMAIN}")
+    [[ "${LETSENCRYPT}" == true ]] && install_args+=("--letsencrypt")
+    [[ -n "${ACME_EMAIL}" ]] && install_args+=("--acme-email" "${ACME_EMAIL}")
     [[ "${YES_MODE}" == true ]] && install_args+=("--yes")
     [[ "${SKIP_PORT_CHECK}" == true ]] && install_args+=("--skip-port-check")
     [[ "${ALLOW_INSECURE_HTTP}" == true ]] && install_args+=("--allow-insecure-http")

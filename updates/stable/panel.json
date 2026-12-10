@@ -1,31 +1,31 @@
 {
   "channel": "stable",
-  "expires_at": "2027-03-10T05:37:09Z",
+  "expires_at": "2027-03-10T06:08:39Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-v1.2.3-linux-amd64.tar.gz",
-      "sha256": "6d02a3a52fbb2fd54694defe947d729d1a693877d01871a0d8bb0e9563b1ca90",
-      "size": 25979853,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.2.3/epicpanel-v1.2.3-linux-amd64.tar.gz"
+      "filename": "epicpanel-v1.3.3-linux-amd64.tar.gz",
+      "sha256": "c3cb2a3dbe3555eb0ba0ed54d370a7001d3f78a9daa565f3f3ae44cf0efd4b23",
+      "size": 25982004,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.3.3/epicpanel-v1.3.3-linux-amd64.tar.gz"
     },
     "linux-arm64": {
-      "filename": "epicpanel-v1.2.3-linux-arm64.tar.gz",
-      "sha256": "7d67a985c40bd4e3bbbbc2b65ab15266ba47ad7038002e7e14116f5b4dfe022b",
-      "size": 24308681,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.2.3/epicpanel-v1.2.3-linux-arm64.tar.gz"
+      "filename": "epicpanel-v1.3.3-linux-arm64.tar.gz",
+      "sha256": "95d7642438dd248de57ba9f777f7d34ab01ba917a96301ddf95c2507842abf35",
+      "size": 24306504,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.3.3/epicpanel-v1.3.3-linux-arm64.tar.gz"
     }
   },
   "product": "epicpanel",
   "provider": "github-releases",
-  "published_at": "2026-12-10T05:37:09Z",
-  "revision": 1796881029,
+  "published_at": "2026-12-10T06:08:39Z",
+  "revision": 1796882919,
   "schema_version": 1,
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-10T05:37:09Z",
-    "value": "emuqCyVn1X6J8hXslTWCgjiwth0C8l+5V8OZaEXYXXKK4L+koFaulIHFe2cGReFJWtODTr7PdyoEcedsQihTCw=="
+    "signed_at": "2026-12-10T06:08:39Z",
+    "value": "iscXM9G3kDRVGmuKj0oAF7vDXo0kNn2RJ2/rP5DJlvX1WhIjEFRTIsmfCcxiDIW1/WgfiXmAblE/cj613xCjDA=="
   },
-  "version": "1.2.3"
+  "version": "1.3.3"
 }
