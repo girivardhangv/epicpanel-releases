@@ -500,7 +500,10 @@ write_agent_config_and_service() {
     local svc_dir="${ROOT_PREFIX}/etc/systemd/system"
     local opt_dir="${ROOT_PREFIX}/opt/epicpanel"
 
-    mkdir -p "${cfg_dir}" "${data_dir}" "${log_dir}" "${svc_dir}" "${opt_dir}/runtimes"
+    # Paths named in the unit's ReadWritePaths= must exist before systemd sets up
+    # the mount namespace, otherwise the service fails with status=226/NAMESPACE.
+    mkdir -p "${cfg_dir}" "${data_dir}" "${log_dir}" "${svc_dir}" "${opt_dir}/runtimes" \
+        "${ROOT_PREFIX}/var/www" "${ROOT_PREFIX}/home"
     chmod 0750 "${cfg_dir}" "${data_dir}" "${log_dir}"
 
     if [[ ! -f "${cfg_dir}/agent.key" ]]; then

@@ -1,31 +1,31 @@
 {
   "channel": "stable",
-  "expires_at": "2027-03-10T06:07:39Z",
+  "expires_at": "2027-03-11T12:14:39Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.3.3-linux-amd64",
-      "sha256": "676d43ba98768a03fb42029c63fc01882417917bc5260536dce1bd6bfbdd1942",
-      "size": 11997346,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.3.3/epicpanel-agent-v1.3.3-linux-amd64"
+      "filename": "epicpanel-agent-v1.4.3-linux-amd64",
+      "sha256": "23c32bfde6135cf8ce7a8038caf4182efd9c08c3f86e9bb3044d9cf61e2c46ab",
+      "size": 12116130,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.4.3/epicpanel-agent-v1.4.3-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.3.3-linux-arm64",
-      "sha256": "7ef3d9b1859da88a27efc1be9471902ad36217c1ca14a00141d31dda4f13a21f",
-      "size": 11075746,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.3.3/epicpanel-agent-v1.3.3-linux-arm64"
+      "filename": "epicpanel-agent-v1.4.3-linux-arm64",
+      "sha256": "1abc8f62726ef17992d3ed3e883b9a6b90b88500c57ff833c2e3655f3c1b11b2",
+      "size": 11206818,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.4.3/epicpanel-agent-v1.4.3-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-10T06:07:39Z",
-  "revision": 1796882859,
+  "published_at": "2026-12-11T12:14:39Z",
+  "revision": 1796991279,
   "schema_version": 1,
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-10T06:07:39Z",
-    "value": "4xGWWXcCINb8lYsg0GkWolosD9OKM/rzIGH75N9jBWeYbBwCRmKb5ambwXABQMcma3VGAkBp5Fatai5HZQqqBA=="
+    "signed_at": "2026-12-11T12:14:39Z",
+    "value": "kkwqcoPm9Fmch2VWfXuzM7KdPp3gvQn2xd3ygPekE1GhWBGNzC9oSsvK0wi/JKv+s8m7I8aI10J06alhG7hnAA=="
   },
-  "version": "1.3.3"
+  "version": "1.4.3"
 }
