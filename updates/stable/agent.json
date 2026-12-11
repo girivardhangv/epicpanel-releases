@@ -1,31 +1,31 @@
 {
   "channel": "stable",
-  "expires_at": "2027-03-11T12:14:39Z",
+  "expires_at": "2027-03-11T15:07:48Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.4.3-linux-amd64",
-      "sha256": "23c32bfde6135cf8ce7a8038caf4182efd9c08c3f86e9bb3044d9cf61e2c46ab",
-      "size": 12116130,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.4.3/epicpanel-agent-v1.4.3-linux-amd64"
+      "filename": "epicpanel-agent-v1.5.3-linux-amd64",
+      "sha256": "23d8d34473569adddb383b4c89101c4d5c301bf45cc25c6c46c711960efa4341",
+      "size": 12140706,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.5.3/epicpanel-agent-v1.5.3-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.4.3-linux-arm64",
-      "sha256": "1abc8f62726ef17992d3ed3e883b9a6b90b88500c57ff833c2e3655f3c1b11b2",
+      "filename": "epicpanel-agent-v1.5.3-linux-arm64",
+      "sha256": "6759aff96e35210e521fbbfeed75922eab76a0d08124ee913fc0ac2b3c3e43ac",
       "size": 11206818,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.4.3/epicpanel-agent-v1.4.3-linux-arm64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.5.3/epicpanel-agent-v1.5.3-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-11T12:14:39Z",
-  "revision": 1796991279,
+  "published_at": "2026-12-11T15:07:48Z",
+  "revision": 1797001668,
   "schema_version": 1,
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-11T12:14:39Z",
-    "value": "kkwqcoPm9Fmch2VWfXuzM7KdPp3gvQn2xd3ygPekE1GhWBGNzC9oSsvK0wi/JKv+s8m7I8aI10J06alhG7hnAA=="
+    "signed_at": "2026-12-11T15:07:48Z",
+    "value": "cX6TYC01ZpmLKBdIdv2RwviRrRunDZ2s8NF8ketrPq1jXUpEinwOFzAQnDAhMj+DW6hZ3635D26q1cxxC/6RBg=="
   },
-  "version": "1.4.3"
+  "version": "1.5.3"
 }
