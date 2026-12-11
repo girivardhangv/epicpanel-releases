@@ -1,31 +1,31 @@
 {
   "channel": "stable",
-  "expires_at": "2027-03-11T15:08:42Z",
+  "expires_at": "2027-03-11T18:05:04Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-v1.5.3-linux-amd64.tar.gz",
-      "sha256": "839f43d9a40d6f4edce1386dddce47902b1c8fa09186fb16b850c5098326ce59",
-      "size": 26120479,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.5.3/epicpanel-v1.5.3-linux-amd64.tar.gz"
+      "filename": "epicpanel-v1.6.3-linux-amd64.tar.gz",
+      "sha256": "47ee0681181e6a208780f2d8c0a88b482404e6fafb3c4cf3a1578a42bd39a158",
+      "size": 26130118,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.6.3/epicpanel-v1.6.3-linux-amd64.tar.gz"
     },
     "linux-arm64": {
-      "filename": "epicpanel-v1.5.3-linux-arm64.tar.gz",
-      "sha256": "e00444587c39afa23ec0d0cf40b9cc933a59d032ed4d2218c87bbafed4164668",
-      "size": 24446088,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.5.3/epicpanel-v1.5.3-linux-arm64.tar.gz"
+      "filename": "epicpanel-v1.6.3-linux-arm64.tar.gz",
+      "sha256": "e1777d93c9be4db136103ebd697e1003c557f3caa678986f629266b5d985e523",
+      "size": 24454511,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.6.3/epicpanel-v1.6.3-linux-arm64.tar.gz"
     }
   },
   "product": "epicpanel",
   "provider": "github-releases",
-  "published_at": "2026-12-11T15:08:42Z",
-  "revision": 1797001722,
+  "published_at": "2026-12-11T18:05:04Z",
+  "revision": 1797012304,
   "schema_version": 1,
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-11T15:08:42Z",
-    "value": "PIUUouC1Ca51xSSQYYF3R/yGTF4wMkUl/CJKHXuAcJifnl7pL+Mi1BxTUzfpJjKexZtavonWv9eKCmvAUukpBQ=="
+    "signed_at": "2026-12-11T18:05:04Z",
+    "value": "BD+r9A0phxuRzXrYu+JxTMGlpAju0LIJ+Llg9uNLOyvq4xQ8iHYB4p8IDW4gJR8SPFCiGUB2xLxgBPL7GJCoDw=="
   },
-  "version": "1.5.3"
+  "version": "1.6.3"
 }
