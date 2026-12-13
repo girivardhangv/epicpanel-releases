@@ -74,6 +74,7 @@ SKIP_PORT_CHECK=false
 ALLOW_INSECURE_HTTP=false
 LETSENCRYPT=false
 ACME_EMAIL=""
+NGINX_MODE="${EPICPANEL_NGINX_MODE:-auto}"
 SOURCE_ONLY=false
 OS_ID=""
 OS_VERSION_ID=""
@@ -110,6 +111,7 @@ Options:
   --domain <fqdn|ip>            Panel domain or IP address
   --letsencrypt                 Request a Let's Encrypt certificate (requires --domain)
   --acme-email <email>          Let's Encrypt account email (optional)
+  --nginx-mode <auto|managed|system> Nginx runtime mode (default: auto -> managed on fresh installs)
   --updates-url <url>           Override updates metadata base URL (HTTPS required)
   --release-base <url>          Override allowed binary release base URL (HTTPS required)
   --version <semver>            Verify manifest matches exact expected version (e.g. 1.0.0)
@@ -138,6 +140,9 @@ parse_args() {
             --acme-email)
                 [[ $# -lt 2 ]] && { log_error "--acme-email requires a value"; exit 1; }
                 ACME_EMAIL="$2"; shift 2 ;;
+            --nginx-mode)
+                [[ $# -lt 2 ]] && { log_error "--nginx-mode requires a value"; exit 1; }
+                NGINX_MODE="$2"; shift 2 ;;
             --updates-url)
                 [[ $# -lt 2 ]] && { log_error "--updates-url requires a value"; exit 1; }
                 UPDATES_URL="$2"; shift 2 ;;
@@ -179,6 +184,10 @@ parse_args() {
     case "${RUNTIME_CHANNEL}" in
         stable|beta|dev) ;;
         *) log_error "Unsupported runtime channel '${RUNTIME_CHANNEL}'. Expected stable, beta, or dev."; exit 1 ;;
+    esac
+    case "${NGINX_MODE}" in
+        auto|managed|system) ;;
+        *) log_error "Unsupported nginx mode '${NGINX_MODE}'. Expected auto, managed, or system."; exit 1 ;;
     esac
     if [[ "${LETSENCRYPT}" == true ]]; then
         if [[ -z "${DOMAIN}" ]]; then
@@ -829,6 +838,7 @@ main() {
         "--updates-url" "${UPDATES_URL}"
         "--release-base" "${RELEASE_BASE}"
         "--install-base" "${INSTALL_BASE}"
+        "--nginx-mode" "${NGINX_MODE}"
     )
     [[ -n "${DOMAIN}" ]] && install_args+=("--domain" "${DOMAIN}")
     [[ "${LETSENCRYPT}" == true ]] && install_args+=("--letsencrypt")

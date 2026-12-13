@@ -527,6 +527,11 @@ write_agent_config_and_service() {
         "${ROOT_PREFIX}/var/www" "${ROOT_PREFIX}/home"
     chmod 0750 "${cfg_dir}" "${data_dir}" "${log_dir}"
 
+    if [[ -z "${ROOT_PREFIX}" && "${OS_FAMILY}" == "rhel" ]]; then
+        getent group nginx >/dev/null 2>&1 || groupadd --system nginx >/dev/null 2>&1 || true
+        id -u nginx >/dev/null 2>&1 || useradd --system --gid nginx --no-create-home --shell /sbin/nologin nginx >/dev/null 2>&1 || true
+    fi
+
     if [[ ! -f "${cfg_dir}/agent.key" ]]; then
         openssl genpkey -algorithm Ed25519 -out "${cfg_dir}/agent.key" 2>/dev/null
         chmod 0600 "${cfg_dir}/agent.key"

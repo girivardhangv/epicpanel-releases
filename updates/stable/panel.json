@@ -1,31 +1,31 @@
 {
   "channel": "stable",
-  "expires_at": "2027-03-13T10:13:06Z",
+  "expires_at": "2027-03-13T10:51:38Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-v1.7.3-linux-amd64.tar.gz",
-      "sha256": "81ee0e0935027cc562b1a77e2617cd860c54fc915bb2232cb09f9fdf11a25ab4",
-      "size": 26670823,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.7.3/epicpanel-v1.7.3-linux-amd64.tar.gz"
+      "filename": "epicpanel-v1.8.3-linux-amd64.tar.gz",
+      "sha256": "7c66961880e93b4ce06ff2dd8dfb49fed6c43c0e5bc5d39b39459e45a736251d",
+      "size": 26691478,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.8.3/epicpanel-v1.8.3-linux-amd64.tar.gz"
     },
     "linux-arm64": {
-      "filename": "epicpanel-v1.7.3-linux-arm64.tar.gz",
-      "sha256": "e8e2dfec2a0d8a22cb4e141b7f046c6213c80e26dac543bd8423469f6d10170f",
-      "size": 24975871,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.7.3/epicpanel-v1.7.3-linux-arm64.tar.gz"
+      "filename": "epicpanel-v1.8.3-linux-arm64.tar.gz",
+      "sha256": "67ab31fc123b68d097baa06d757fe338ae8c252fcb95a2f44c22a00ef9450db1",
+      "size": 24993242,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.8.3/epicpanel-v1.8.3-linux-arm64.tar.gz"
     }
   },
   "product": "epicpanel",
   "provider": "github-releases",
-  "published_at": "2026-12-13T10:13:06Z",
-  "revision": 1797156786,
+  "published_at": "2026-12-13T10:51:38Z",
+  "revision": 1797159098,
   "schema_version": 1,
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-13T10:13:06Z",
-    "value": "w7vWAWwLU7OoPIe3k+1NABCdVdnIyJ8dqMJxzpc3gJUy04waaPpawYOyudQDJb31E7NegawVMITJuU6oqVOmCw=="
+    "signed_at": "2026-12-13T10:51:38Z",
+    "value": "OhBz7DE6mI9FSJVh98JkNtkMAKnMe7PwrObvavSv/NqmCHClpwtQtkcmtTokb6Npd3L85C2fK53OHtLG1a92BQ=="
   },
-  "version": "1.7.3"
+  "version": "1.8.3"
 }
