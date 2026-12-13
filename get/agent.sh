@@ -523,8 +523,12 @@ write_agent_config_and_service() {
 
     # Paths named in the unit's ReadWritePaths= must exist before systemd sets up
     # the mount namespace, otherwise the service fails with status=226/NAMESPACE.
-    mkdir -p "${cfg_dir}" "${data_dir}" "${log_dir}" "${svc_dir}" "${opt_dir}/runtimes" \
-        "${ROOT_PREFIX}/var/www" "${ROOT_PREFIX}/home"
+    mkdir -p "${cfg_dir}" "${data_dir}" "${log_dir}" "${svc_dir}" "${opt_dir}/runtimes"
+    (umask 022 && mkdir -p "${ROOT_PREFIX}/var/www/acme-challenges" "${ROOT_PREFIX}/home")
+    if [[ -n "${ROOT_PREFIX}" && -d "${ROOT_PREFIX}/var" ]]; then
+        chmod 0755 "${ROOT_PREFIX}/var"
+    fi
+    chmod 0755 "${ROOT_PREFIX}/var/www" "${ROOT_PREFIX}/var/www/acme-challenges" "${ROOT_PREFIX}/home"
     chmod 0750 "${cfg_dir}" "${data_dir}" "${log_dir}"
 
     if [[ -z "${ROOT_PREFIX}" && "${OS_FAMILY}" == "rhel" ]]; then
