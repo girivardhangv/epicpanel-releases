@@ -1,0 +1,271 @@
+{
+  "build_metadata": {
+    "builder_image": "per-platform; see artifact build.json",
+    "compiler": "per-platform; see artifact build.json",
+    "configure_flags": [
+      "--prefix=/opt/epicpanel/runtimes/apache/current",
+      "--sysconfdir=/opt/epicpanel/config/apache",
+      "--with-included-apr",
+      "--with-pcre",
+      "--with-ssl",
+      "--with-nghttp2",
+      "--with-z",
+      "--with-expat=/usr",
+      "--enable-so",
+      "--enable-mpms-shared=all",
+      "--with-mpm=event",
+      "--enable-ssl",
+      "--enable-http2",
+      "--enable-proxy",
+      "--enable-proxy-fcgi",
+      "--enable-proxy-http",
+      "--enable-proxy-wstunnel",
+      "--enable-rewrite",
+      "--enable-headers",
+      "--enable-remoteip",
+      "--enable-setenvif",
+      "--enable-alias",
+      "--enable-deflate",
+      "--enable-expires",
+      "--enable-reqtimeout",
+      "--enable-socache-shmcb"
+    ],
+    "modules": [
+      "mpm_event",
+      "ssl",
+      "http2",
+      "proxy",
+      "proxy_fcgi",
+      "proxy_http",
+      "proxy_wstunnel",
+      "rewrite",
+      "headers",
+      "remoteip",
+      "setenvif",
+      "alias",
+      "deflate",
+      "expires",
+      "socache_shmcb"
+    ],
+    "source_sha256": "4eafe4aeb1066a1b070c50752524be8ab2a4fad82958148035bc0d05fcce1eb9",
+    "source_url": "https://downloads.apache.org/httpd/httpd-2.4.72.tar.gz"
+  },
+  "channel": "stable",
+  "component": "apache",
+  "expires_at": "2027-03-13T12:07:32Z",
+  "maximum_updater_protocol_version": 1,
+  "minimum_updater_protocol_version": 1,
+  "minimum_updater_version": "1.0.0",
+  "platforms": {
+    "amzn-2023-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-apache-2.4.72-amzn-2023-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.34",
+      "os": "amzn-2023",
+      "required_dependencies": [
+        "glibc",
+        "openssl-libs",
+        "zlib"
+      ],
+      "sha256": "845ea412a861213eb9c4ba8b40b057769295395bd6597f54108df5a04103c118",
+      "size": 2458849,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/apache-stable-v2.4.72/epicpanel-apache-2.4.72-amzn-2023-amd64.tar.gz"
+    },
+    "amzn-2023-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-apache-2.4.72-amzn-2023-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.34",
+      "os": "amzn-2023",
+      "required_dependencies": [
+        "glibc",
+        "openssl-libs",
+        "zlib"
+      ],
+      "sha256": "8b699f4748a6267d1dfa14098a8def19772ccad2ffb6e6d1a8182828826c0915",
+      "size": 2592505,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/apache-stable-v2.4.72/epicpanel-apache-2.4.72-amzn-2023-arm64.tar.gz"
+    },
+    "debian-12-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-apache-2.4.72-debian-12-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.36",
+      "os": "debian-12",
+      "required_dependencies": [
+        "libc6",
+        "libssl3",
+        "zlib1g"
+      ],
+      "sha256": "8d2ba12367393b63616cc36480782dcf20acd9562eb57c9740b24b239bdcb029",
+      "size": 2424256,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/apache-stable-v2.4.72/epicpanel-apache-2.4.72-debian-12-amd64.tar.gz"
+    },
+    "debian-12-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-apache-2.4.72-debian-12-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.36",
+      "os": "debian-12",
+      "required_dependencies": [
+        "libc6",
+        "libssl3",
+        "zlib1g"
+      ],
+      "sha256": "a5c9b651fe26a4b79136024f96c161bf5406140ca0da4e205bff57ecd565414a",
+      "size": 2490547,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/apache-stable-v2.4.72/epicpanel-apache-2.4.72-debian-12-arm64.tar.gz"
+    },
+    "debian-13-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-apache-2.4.72-debian-13-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.41",
+      "os": "debian-13",
+      "required_dependencies": [
+        "libc6",
+        "libssl3t64",
+        "zlib1g"
+      ],
+      "sha256": "5a8f4993b1427633d8acaf79b75056b7d213cfb38e336490f35cdef8ed7af20a",
+      "size": 2847925,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/apache-stable-v2.4.72/epicpanel-apache-2.4.72-debian-13-amd64.tar.gz"
+    },
+    "debian-13-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-apache-2.4.72-debian-13-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.41",
+      "os": "debian-13",
+      "required_dependencies": [
+        "libc6",
+        "libssl3t64",
+        "zlib1g"
+      ],
+      "sha256": "bc819dbaa7c3072b8d2165be16a52ed1dbfc38effef452f42c864424ff9243c1",
+      "size": 2889327,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/apache-stable-v2.4.72/epicpanel-apache-2.4.72-debian-13-arm64.tar.gz"
+    },
+    "rocky-9-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-apache-2.4.72-rocky-9-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.34",
+      "os": "rocky-9",
+      "required_dependencies": [
+        "glibc",
+        "openssl-libs",
+        "zlib"
+      ],
+      "sha256": "9204480587b665d8508681b895ccdfa2f1b0c14befe5d7b4b7eaf4d73b6f33f4",
+      "size": 2448485,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/apache-stable-v2.4.72/epicpanel-apache-2.4.72-rocky-9-amd64.tar.gz"
+    },
+    "rocky-9-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-apache-2.4.72-rocky-9-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.34",
+      "os": "rocky-9",
+      "required_dependencies": [
+        "glibc",
+        "openssl-libs",
+        "zlib"
+      ],
+      "sha256": "3bb468201044e659b2bae217fcf8e26018a514e6596b1a61a25b21670772b9fd",
+      "size": 2534756,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/apache-stable-v2.4.72/epicpanel-apache-2.4.72-rocky-9-arm64.tar.gz"
+    },
+    "ubuntu-22.04-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-apache-2.4.72-ubuntu-22.04-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.35",
+      "os": "ubuntu-22.04",
+      "required_dependencies": [
+        "libc6",
+        "libssl3",
+        "zlib1g"
+      ],
+      "sha256": "53c75eb70642230f2ad4751310bae0ea9e09cf75c7578eeba6ae638e4ada2234",
+      "size": 2455284,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/apache-stable-v2.4.72/epicpanel-apache-2.4.72-ubuntu-22.04-amd64.tar.gz"
+    },
+    "ubuntu-22.04-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-apache-2.4.72-ubuntu-22.04-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.35",
+      "os": "ubuntu-22.04",
+      "required_dependencies": [
+        "libc6",
+        "libssl3",
+        "zlib1g"
+      ],
+      "sha256": "44240eb5110a47380bcb3ac61ec82b9e18b1e15c837085cd4adcf1eefc376580",
+      "size": 2508488,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/apache-stable-v2.4.72/epicpanel-apache-2.4.72-ubuntu-22.04-arm64.tar.gz"
+    },
+    "ubuntu-24.04-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-apache-2.4.72-ubuntu-24.04-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.39",
+      "os": "ubuntu-24.04",
+      "required_dependencies": [
+        "libc6",
+        "libssl3t64",
+        "zlib1g"
+      ],
+      "sha256": "20d8363b903b0b7ae53fb6e84b1d5680cd5686eea4794ff09133be0398ade1a9",
+      "size": 2488286,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/apache-stable-v2.4.72/epicpanel-apache-2.4.72-ubuntu-24.04-amd64.tar.gz"
+    },
+    "ubuntu-24.04-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-apache-2.4.72-ubuntu-24.04-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.39",
+      "os": "ubuntu-24.04",
+      "required_dependencies": [
+        "libc6",
+        "libssl3t64",
+        "zlib1g"
+      ],
+      "sha256": "d39c7d7d75fd619b397b122cf4f44ab561ec432622a3121b742ab97a9794d684",
+      "size": 2582698,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/apache-stable-v2.4.72/epicpanel-apache-2.4.72-ubuntu-24.04-arm64.tar.gz"
+    }
+  },
+  "product": "epicpanel-runtimes",
+  "published_at": "2026-12-13T12:07:32Z",
+  "release_id": "apache-stable-v2.4.72-49107263233001",
+  "release_notes": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/apache-stable-v2.4.72",
+  "required_configuration_schema_level": 1,
+  "required_database_migration_level": 0,
+  "required_dependencies": [],
+  "revision": 49107263233001,
+  "rollback_compatible": true,
+  "runtime_compatibility": {},
+  "schema_version": 1,
+  "signature": {
+    "key_id": "ep-release-2026",
+    "algorithm": "ed25519",
+    "signed_at": "2026-12-13T12:07:32Z",
+    "value": "oz+R99wOnox5MmTMR81mbgea0WceHaT19EfDfCEHPhED244iQdDQfCcuHhusF0U7P/cSYu/hEDt9kdIsOJgrDQ=="
+  },
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "supported_os": [
+    "amzn-2023",
+    "debian-12",
+    "debian-13",
+    "rocky-9",
+    "ubuntu-22.04",
+    "ubuntu-24.04"
+  ],
+  "version": "2.4.72"
+}
