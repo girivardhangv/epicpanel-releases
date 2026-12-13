@@ -49,6 +49,11 @@ ROOT_PREFIX="${EPICPANEL_TEST_ROOT:-}"
 CORE_URL="${EPICPANEL_CORE_URL:-}"
 TOKEN="${EPICPANEL_AGENT_TOKEN:-}"
 CHANNEL="${EPICPANEL_CHANNEL:-${DEFAULT_CHANNEL}}"
+RUNTIME_CHANNEL="${EPICPANEL_RUNTIME_CHANNEL:-}"
+if [[ -z "${RUNTIME_CHANNEL}" && -f "${ROOT_PREFIX}/etc/epicpanel/agent.env" ]]; then
+    RUNTIME_CHANNEL="$(awk -F= '$1 == "EPICPANEL_RUNTIME_CHANNEL" { print $2; exit }' "${ROOT_PREFIX}/etc/epicpanel/agent.env")"
+fi
+RUNTIME_CHANNEL="${RUNTIME_CHANNEL:-stable}"
 INSTALL_BASE="${EPICPANEL_INSTALL_BASE:-${DEFAULT_INSTALL_BASE}}"
 UPDATES_URL="${EPICPANEL_UPDATE_BASE:-${EPICPANEL_UPDATES_URL:-${DEFAULT_UPDATES_URL}}}"
 RELEASE_BASE="${EPICPANEL_RELEASE_BASE:-${DEFAULT_RELEASE_BASE}}"
@@ -60,6 +65,7 @@ if [[ "${RELEASE_BASE}" == *"downloads.epicutils.app"* ]]; then
 fi
 SELF_HOSTED_DOWNLOADS_URL="${EPICPANEL_DOWNLOADS_URL:-}"
 RUNTIME_MIRROR_URL="${EPICPANEL_RUNTIME_MIRROR_URL:-}"
+RUNTIME_MIRROR_EXPLICIT=false
 if [[ "${RUNTIME_MIRROR_URL}" == *"updates.epicutils.app"* || "${RUNTIME_MIRROR_URL}" == *"downloads.epicutils.app"* ]]; then
     RUNTIME_MIRROR_URL=""
 fi
@@ -98,11 +104,12 @@ Options:
   --url <panel-url>             Control Plane API URL (HTTPS required in production)
   --token <token>               One-time server registration token
   --channel <stable|beta|dev>   Release channel (default: stable)
+  --runtime-channel <stable|beta|dev> Runtime release channel (default: stable; independent from --channel)
   --updates-url <url>           Override agent updates manifest base URL
   --release-base <url>          Override allowed binary release base URL
   --downloads-url <url>         Use self-hosted /downloads mirror (with --self-hosted)
   --self-hosted                 Prefer self-hosted panel /downloads metadata instead of get.epicutils.app/updates
-  --runtime-mirror-url <url>    PHP runtime catalog URL (default: <updates-url>/<channel>)
+  --runtime-mirror-url <url>    PHP runtime catalog URL (default: <updates-url>/<runtime-channel>)
   --listen <addr>               Agent HTTP listen address (default: 0.0.0.0:8081)
   --local-binary <path>         Install pre-staged agent ELF binary (offline/test use)
   --version <semver>            Verify manifest matches exact expected version
@@ -126,6 +133,9 @@ parse_args() {
             --channel)
                 [[ $# -lt 2 ]] && { log_error "--channel requires a value"; exit 1; }
                 CHANNEL="$2"; shift 2 ;;
+            --runtime-channel)
+                [[ $# -lt 2 ]] && { log_error "--runtime-channel requires a value"; exit 1; }
+                RUNTIME_CHANNEL="$2"; shift 2 ;;
             --updates-url)
                 [[ $# -lt 2 ]] && { log_error "--updates-url requires a value"; exit 1; }
                 UPDATES_URL="$2"; shift 2 ;;
@@ -139,7 +149,7 @@ parse_args() {
                 self_hosted=true; shift ;;
             --runtime-mirror-url)
                 [[ $# -lt 2 ]] && { log_error "--runtime-mirror-url requires a value"; exit 1; }
-                RUNTIME_MIRROR_URL="$2"; shift 2 ;;
+                RUNTIME_MIRROR_URL="$2"; RUNTIME_MIRROR_EXPLICIT=true; shift 2 ;;
             --listen)
                 [[ $# -lt 2 ]] && { log_error "--listen requires a value"; exit 1; }
                 LISTEN_ADDR="$2"; shift 2 ;;
@@ -170,16 +180,27 @@ parse_args() {
         stable|beta|dev) ;;
         *) log_error "Unsupported channel '${CHANNEL}'. Expected stable, beta, or dev."; exit 1 ;;
     esac
+    case "${RUNTIME_CHANNEL}" in
+        stable|beta|dev) ;;
+        *) log_error "Unsupported runtime channel '${RUNTIME_CHANNEL}'. Expected stable, beta, or dev."; exit 1 ;;
+    esac
     CORE_URL="${CORE_URL%/}"
     INSTALL_BASE="${INSTALL_BASE%/}"
     UPDATES_URL="${UPDATES_URL%/}"
     RELEASE_BASE="${RELEASE_BASE%/}"
     SELF_HOSTED_DOWNLOADS_URL="${SELF_HOSTED_DOWNLOADS_URL%/}"
+    if [[ "${RUNTIME_MIRROR_EXPLICIT}" != true ]]; then
+        case "${RUNTIME_MIRROR_URL}" in
+            "${UPDATES_URL}/stable"|"${UPDATES_URL}/beta"|"${UPDATES_URL}/dev"|https://get.epicutils.app/updates/stable|https://get.epicutils.app/updates/beta|https://get.epicutils.app/updates/dev)
+                RUNTIME_MIRROR_URL="${UPDATES_URL}/${RUNTIME_CHANNEL}"
+                ;;
+        esac
+    fi
     if [[ "${self_hosted}" == true && -z "${SELF_HOSTED_DOWNLOADS_URL}" && -n "${CORE_URL}" ]]; then
         SELF_HOSTED_DOWNLOADS_URL="${CORE_URL}/downloads"
     fi
     if [[ -z "${RUNTIME_MIRROR_URL}" ]]; then
-        RUNTIME_MIRROR_URL="${UPDATES_URL}/${CHANNEL}"
+        RUNTIME_MIRROR_URL="${UPDATES_URL}/${RUNTIME_CHANNEL}"
     fi
 }
 
@@ -518,6 +539,7 @@ EPICPANEL_AGENT_HOST=0.0.0.0
 EPICPANEL_AGENT_PORT=${LISTEN_ADDR##*:}
 EPICPANEL_AGENT_VERSION=${version}
 EPICPANEL_AGENT_CHANNEL=${CHANNEL}
+EPICPANEL_RUNTIME_CHANNEL=${RUNTIME_CHANNEL}
 EPICPANEL_INSTALL_BASE=${INSTALL_BASE}
 EPICPANEL_UPDATE_BASE=${UPDATES_URL}
 EPICPANEL_UPDATES_URL=${UPDATES_URL}

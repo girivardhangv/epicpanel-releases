@@ -52,6 +52,11 @@ __EPICPANEL_KEYS__
 
 ROOT_PREFIX="${EPICPANEL_TEST_ROOT:-}"
 CHANNEL="${EPICPANEL_CHANNEL:-${DEFAULT_CHANNEL}}"
+RUNTIME_CHANNEL="${EPICPANEL_RUNTIME_CHANNEL:-}"
+if [[ -z "${RUNTIME_CHANNEL}" && -f "${ROOT_PREFIX}/etc/epicpanel/updates.yaml" ]]; then
+    RUNTIME_CHANNEL="$(awk -F: '$1 == "runtime_channel" { gsub(/^[ \t]+|[ \t]+$/, "", $2); print $2; exit }' "${ROOT_PREFIX}/etc/epicpanel/updates.yaml")"
+fi
+RUNTIME_CHANNEL="${RUNTIME_CHANNEL:-stable}"
 INSTALL_BASE="${EPICPANEL_INSTALL_BASE:-${DEFAULT_INSTALL_BASE}}"
 UPDATES_URL="${EPICPANEL_UPDATE_BASE:-${EPICPANEL_UPDATES_URL:-${DEFAULT_UPDATES_URL}}}"
 RELEASE_BASE="${EPICPANEL_RELEASE_BASE:-${DEFAULT_RELEASE_BASE}}"
@@ -101,6 +106,7 @@ Usage:
 
 Options:
   --channel <stable|beta|dev>   Release channel to install (default: stable)
+  --runtime-channel <stable|beta|dev> Runtime release channel (default: stable; independent from --channel)
   --domain <fqdn|ip>            Panel domain or IP address
   --letsencrypt                 Request a Let's Encrypt certificate (requires --domain)
   --acme-email <email>          Let's Encrypt account email (optional)
@@ -121,6 +127,9 @@ parse_args() {
             --channel)
                 [[ $# -lt 2 ]] && { log_error "--channel requires a value"; exit 1; }
                 CHANNEL="$2"; shift 2 ;;
+            --runtime-channel)
+                [[ $# -lt 2 ]] && { log_error "--runtime-channel requires a value"; exit 1; }
+                RUNTIME_CHANNEL="$2"; shift 2 ;;
             --domain)
                 [[ $# -lt 2 ]] && { log_error "--domain requires a value"; exit 1; }
                 DOMAIN="$2"; shift 2 ;;
@@ -166,6 +175,10 @@ parse_args() {
         *)
             log_error "Unsupported channel '${CHANNEL}'. Expected stable, beta, or dev."
             exit 1 ;;
+    esac
+    case "${RUNTIME_CHANNEL}" in
+        stable|beta|dev) ;;
+        *) log_error "Unsupported runtime channel '${RUNTIME_CHANNEL}'. Expected stable, beta, or dev."; exit 1 ;;
     esac
     if [[ "${LETSENCRYPT}" == true ]]; then
         if [[ -z "${DOMAIN}" ]]; then
@@ -812,6 +825,7 @@ main() {
     local install_args=(
         "--extracted-release" "${release_dir}"
         "--channel" "${CHANNEL}"
+        "--runtime-channel" "${RUNTIME_CHANNEL}"
         "--updates-url" "${UPDATES_URL}"
         "--release-base" "${RELEASE_BASE}"
         "--install-base" "${INSTALL_BASE}"
