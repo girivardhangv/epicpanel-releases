@@ -1,0 +1,267 @@
+{
+  "build_metadata": {
+    "builder_image": "per-platform; see artifact build.json",
+    "compiler": "per-platform; see artifact build.json",
+    "configure_flags": [
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_INSTALL_PREFIX=/opt/epicpanel/runtimes/mariadb/current",
+      "-DINSTALL_BINDIR=bin",
+      "-DINSTALL_SBINDIR=bin",
+      "-DINSTALL_SCRIPTDIR=bin",
+      "-DINSTALL_LIBDIR=lib",
+      "-DINSTALL_PLUGINDIR=lib/plugin",
+      "-DINSTALL_SHAREDIR=share",
+      "-DINSTALL_MYSQLSHAREDIR=share",
+      "-DINSTALL_SYSCONFDIR=/opt/epicpanel/config/mariadb",
+      "-DWITH_SSL=system",
+      "-DWITH_ZLIB=system",
+      "-DWITH_PCRE=system",
+      "-DWITH_UNIT_TESTS=OFF",
+      "-DWITH_EMBEDDED_SERVER=OFF",
+      "-DCONC_WITH_UNITTEST=OFF",
+      "-DWITH_WSREP=OFF",
+      "-DWITH_SYSTEMD=no",
+      "-DPLUGIN_AUTH_SOCKET=STATIC",
+      "-DPLUGIN_ROCKSDB=NO",
+      "-DPLUGIN_MROONGA=NO",
+      "-DPLUGIN_SPIDER=NO",
+      "-DPLUGIN_TOKUDB=NO",
+      "-DPLUGIN_CONNECT=NO",
+      "-DPLUGIN_OQGRAPH=NO",
+      "-DPLUGIN_COLUMNSTORE=NO",
+      "-DPLUGIN_S3=NO",
+      "-DPLUGIN_GSSAPI=NO",
+      "-DPLUGIN_AUTH_PAM=NO",
+      "-DPLUGIN_AUTH_PAM_V1=NO",
+      "-DPLUGIN_CRACKLIB_PASSWORD_CHECK=NO"
+    ],
+    "modules": [
+      "innodb",
+      "aria",
+      "unix_socket",
+      "openssl",
+      "pcre2",
+      "zlib"
+    ],
+    "source_sha256": "5295025835da449871518606f50c1134047df978e43939e4553737dd078e1261",
+    "source_url": "https://archive.mariadb.org/mariadb-11.4.14/source/mariadb-11.4.14.tar.gz"
+  },
+  "channel": "stable",
+  "component": "mariadb",
+  "expires_at": "2027-03-14T16:18:57Z",
+  "maximum_updater_protocol_version": 1,
+  "minimum_updater_protocol_version": 1,
+  "minimum_updater_version": "1.0.0",
+  "platforms": {
+    "amzn-2023-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-mariadb-11.4.14-amzn-2023-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.34",
+      "os": "amzn-2023",
+      "required_dependencies": [
+        "glibc",
+        "openssl-libs",
+        "zlib"
+      ],
+      "sha256": "1f79ff7d08eeee465988ed55530916ce356ee40c8768e3bf8483b9374b49369b",
+      "size": 23435558,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/mariadb-stable-v11.4.14/epicpanel-mariadb-11.4.14-amzn-2023-amd64.tar.gz"
+    },
+    "amzn-2023-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-mariadb-11.4.14-amzn-2023-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.34",
+      "os": "amzn-2023",
+      "required_dependencies": [
+        "glibc",
+        "openssl-libs",
+        "zlib"
+      ],
+      "sha256": "453524f5277e34160d68f58ea5a370a7d92360a56cf111b5e5595bf63e0c6078",
+      "size": 23186572,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/mariadb-stable-v11.4.14/epicpanel-mariadb-11.4.14-amzn-2023-arm64.tar.gz"
+    },
+    "debian-12-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-mariadb-11.4.14-debian-12-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.36",
+      "os": "debian-12",
+      "required_dependencies": [
+        "libc6",
+        "libssl3",
+        "zlib1g"
+      ],
+      "sha256": "e0c508f72194ce0e9b755fc23e79050fd0f8ec4589b6d2b8f04bc884d4bccf08",
+      "size": 23362115,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/mariadb-stable-v11.4.14/epicpanel-mariadb-11.4.14-debian-12-amd64.tar.gz"
+    },
+    "debian-12-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-mariadb-11.4.14-debian-12-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.36",
+      "os": "debian-12",
+      "required_dependencies": [
+        "libc6",
+        "libssl3",
+        "zlib1g"
+      ],
+      "sha256": "815580cdf2faffe63c971fb9280e6ab640149a40341b29c3e145e17af6db9b96",
+      "size": 22998458,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/mariadb-stable-v11.4.14/epicpanel-mariadb-11.4.14-debian-12-arm64.tar.gz"
+    },
+    "debian-13-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-mariadb-11.4.14-debian-13-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.41",
+      "os": "debian-13",
+      "required_dependencies": [
+        "libc6",
+        "libssl3t64",
+        "zlib1g"
+      ],
+      "sha256": "c6d9ad585265f178f44499ab6e71f14c7974ce15f49ddbb6e6949c5c14f6d487",
+      "size": 23609456,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/mariadb-stable-v11.4.14/epicpanel-mariadb-11.4.14-debian-13-amd64.tar.gz"
+    },
+    "debian-13-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-mariadb-11.4.14-debian-13-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.41",
+      "os": "debian-13",
+      "required_dependencies": [
+        "libc6",
+        "libssl3t64",
+        "zlib1g"
+      ],
+      "sha256": "61843403793a62ef2bf1bf59579809447710fa61f4576cebb952917dc6ab0598",
+      "size": 23225836,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/mariadb-stable-v11.4.14/epicpanel-mariadb-11.4.14-debian-13-arm64.tar.gz"
+    },
+    "rocky-9-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-mariadb-11.4.14-rocky-9-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.34",
+      "os": "rocky-9",
+      "required_dependencies": [
+        "glibc",
+        "openssl-libs",
+        "zlib"
+      ],
+      "sha256": "f051e9f02dc459dcb68a614ddb1af6a911302e772e7c0c4b28efabbb9e8da3c3",
+      "size": 23404451,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/mariadb-stable-v11.4.14/epicpanel-mariadb-11.4.14-rocky-9-amd64.tar.gz"
+    },
+    "rocky-9-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-mariadb-11.4.14-rocky-9-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.34",
+      "os": "rocky-9",
+      "required_dependencies": [
+        "glibc",
+        "openssl-libs",
+        "zlib"
+      ],
+      "sha256": "904fb410d615c992ef2cb9d7cf082fe4cfcb63a0d8014912bd5186e9a13ec660",
+      "size": 23127702,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/mariadb-stable-v11.4.14/epicpanel-mariadb-11.4.14-rocky-9-arm64.tar.gz"
+    },
+    "ubuntu-22.04-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-mariadb-11.4.14-ubuntu-22.04-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.35",
+      "os": "ubuntu-22.04",
+      "required_dependencies": [
+        "libc6",
+        "libssl3",
+        "zlib1g"
+      ],
+      "sha256": "3a1646d22d2792357c03d0656ff6330d9a45fea3ed7c455aca72cdf9c80a7c6f",
+      "size": 23350654,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/mariadb-stable-v11.4.14/epicpanel-mariadb-11.4.14-ubuntu-22.04-amd64.tar.gz"
+    },
+    "ubuntu-22.04-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-mariadb-11.4.14-ubuntu-22.04-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.35",
+      "os": "ubuntu-22.04",
+      "required_dependencies": [
+        "libc6",
+        "libssl3",
+        "zlib1g"
+      ],
+      "sha256": "43b1663ccb133868c0e800ade1722654d4b5582b65d4eae1abdeff8df89a236d",
+      "size": 23043148,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/mariadb-stable-v11.4.14/epicpanel-mariadb-11.4.14-ubuntu-22.04-arm64.tar.gz"
+    },
+    "ubuntu-24.04-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-mariadb-11.4.14-ubuntu-24.04-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.39",
+      "os": "ubuntu-24.04",
+      "required_dependencies": [
+        "libc6",
+        "libssl3t64",
+        "zlib1g"
+      ],
+      "sha256": "bff3d3ce6f17b8aac22658ac73f1d8d36e0f07d32d4b5c578db0896dafe5bef7",
+      "size": 23431672,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/mariadb-stable-v11.4.14/epicpanel-mariadb-11.4.14-ubuntu-24.04-amd64.tar.gz"
+    },
+    "ubuntu-24.04-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-mariadb-11.4.14-ubuntu-24.04-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.39",
+      "os": "ubuntu-24.04",
+      "required_dependencies": [
+        "libc6",
+        "libssl3t64",
+        "zlib1g"
+      ],
+      "sha256": "c8754d1196b38532180915b0ba050afb0ff1ffb36395c0c0daf1be8d618cfe73",
+      "size": 23014196,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/mariadb-stable-v11.4.14/epicpanel-mariadb-11.4.14-ubuntu-24.04-arm64.tar.gz"
+    }
+  },
+  "product": "epicpanel-runtimes",
+  "published_at": "2026-12-14T16:18:57Z",
+  "release_id": "mariadb-stable-v11.4.14-49333037711001",
+  "release_notes": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/mariadb-stable-v11.4.14",
+  "required_configuration_schema_level": 1,
+  "required_database_migration_level": 0,
+  "required_dependencies": [],
+  "revision": 49333037711001,
+  "rollback_compatible": true,
+  "runtime_compatibility": {},
+  "schema_version": 1,
+  "signature": {
+    "key_id": "ep-release-2026",
+    "algorithm": "ed25519",
+    "signed_at": "2026-12-14T16:18:57Z",
+    "value": "h3XA1wj3aVxisEhSct4Q+jqMOObsDiemHp8x7Jc5OGSn8sMQJBunfVfkP8fIYnFRb6q0lAUWReyGyNTMJcQeAQ=="
+  },
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "supported_os": [
+    "amzn-2023",
+    "debian-12",
+    "debian-13",
+    "rocky-9",
+    "ubuntu-22.04",
+    "ubuntu-24.04"
+  ],
+  "version": "11.4.14"
+}
