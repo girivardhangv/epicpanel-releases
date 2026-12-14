@@ -1,31 +1,31 @@
 {
   "channel": "stable",
-  "expires_at": "2027-03-14T16:39:38Z",
+  "expires_at": "2027-03-14T17:46:03Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.15.3-linux-amd64",
-      "sha256": "71357a5b558d3796fbc3fd9687c52d073deca31fcf112d55311aa1fa17ff9533",
-      "size": 12968098,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.15.3/epicpanel-agent-v1.15.3-linux-amd64"
+      "filename": "epicpanel-agent-v1.16.3-linux-amd64",
+      "sha256": "528b14c1ffd3c2bfea486790cfbc352431922c4305364bad7fb08443f35bd5fe",
+      "size": 13107362,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.16.3/epicpanel-agent-v1.16.3-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.15.3-linux-arm64",
-      "sha256": "be293cb725d7a194eeb3bea52bbf178dbc0fed4cf50fcf80004717ffe1721125",
-      "size": 11927714,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.15.3/epicpanel-agent-v1.15.3-linux-arm64"
+      "filename": "epicpanel-agent-v1.16.3-linux-arm64",
+      "sha256": "fcb804ddfc1db918b3c52cf22b216401523b0b540e3b7cadd9be26c7a8aea6ba",
+      "size": 12058786,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.16.3/epicpanel-agent-v1.16.3-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-14T16:39:38Z",
-  "revision": 1797266378,
+  "published_at": "2026-12-14T17:46:03Z",
+  "revision": 1797270363,
   "schema_version": 1,
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-14T16:39:38Z",
-    "value": "DlGUfK36Zj6MEnTfOf5lR88M2XG3koOfxa3ItI3KfO3B3KicUp4vU5sJ3NwJJE7uuyUWkxFjrmfsuW8gD2LODg=="
+    "signed_at": "2026-12-14T17:46:03Z",
+    "value": "g5bvW8Jvo2a7VEu5sVbKqZahe4Wz1xsfa1W68HOS10G5FyPoPJLK1/8trrjlnMZHPPdrZvVJSb9XsW1IyrNDCA=="
   },
-  "version": "1.15.3"
+  "version": "1.16.3"
 }
