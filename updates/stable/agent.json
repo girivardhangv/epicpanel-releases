@@ -1,31 +1,31 @@
 {
   "channel": "stable",
-  "expires_at": "2027-03-14T09:32:12Z",
+  "expires_at": "2027-03-14T10:02:51Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.10.3-linux-amd64",
-      "sha256": "39b7ce62a54d84ea5ec16e2b2bded867a1dd30dab3bba25e6550704d1c539d60",
-      "size": 12865698,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.10.3/epicpanel-agent-v1.10.3-linux-amd64"
+      "filename": "epicpanel-agent-v1.11.3-linux-amd64",
+      "sha256": "b8721dc3e4341800d010424c8e086119f54be865c2d37a1fa07f5cc8f3030cc0",
+      "size": 12873890,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.11.3/epicpanel-agent-v1.11.3-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.10.3-linux-arm64",
-      "sha256": "18da73837bc7fc092c14615de57eb1a332c612da5de9760905184a2e1f4f4be7",
+      "filename": "epicpanel-agent-v1.11.3-linux-arm64",
+      "sha256": "0192721eff254a3a52df972770a750ea17df796b94df0640e3cc4601b9b37371",
       "size": 11862178,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.10.3/epicpanel-agent-v1.10.3-linux-arm64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.11.3/epicpanel-agent-v1.11.3-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-14T09:32:12Z",
-  "revision": 1797240732,
+  "published_at": "2026-12-14T10:02:51Z",
+  "revision": 1797242571,
   "schema_version": 1,
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-14T09:32:12Z",
-    "value": "97gS/5pN+gdLce9VpRP7W15z8Vxlq/48W5E/XXm/CYuoKHQDfZZLw50McQjUV+5E5JDiFtxIjr2F/k552mTgCA=="
+    "signed_at": "2026-12-14T10:02:51Z",
+    "value": "1wHT6v7zG2sdERRS4mCiNEbHENpgaSYXczoE6ltvctJKCc8gthFPvYjzeodJ6l3So9yKn1BCr1VYpOsVNy5ZBw=="
   },
-  "version": "1.10.3"
+  "version": "1.11.3"
 }
