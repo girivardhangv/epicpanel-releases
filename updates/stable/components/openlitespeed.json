@@ -1,0 +1,232 @@
+{
+  "build_metadata": {
+    "builder_image": "per-platform; see artifact build.json",
+    "compiler": "per-platform; see artifact build.json",
+    "configure_flags": [
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DMOD_PAGESPEED=OFF",
+      "-DMOD_SECURITY=OFF",
+      "-DMOD_LUA=OFF",
+      "-DWITH_ZSTD=OFF"
+    ],
+    "modules": [
+      "quic",
+      "http2",
+      "http3",
+      "brotli",
+      "gzip",
+      "fcgi",
+      "lsapi",
+      "proxy",
+      "rewrite"
+    ],
+    "source_sha256": "f3af4eaab43b98ec0255364990ab7425246dc693ef719bd54e714fe5c98e3188",
+    "source_url": "https://github.com/litespeedtech/openlitespeed/archive/refs/tags/v1.9.6.tar.gz"
+  },
+  "channel": "stable",
+  "component": "openlitespeed",
+  "expires_at": "2027-03-14T06:48:35Z",
+  "maximum_updater_protocol_version": 1,
+  "minimum_updater_protocol_version": 1,
+  "minimum_updater_version": "1.0.0",
+  "platforms": {
+    "amzn-2023-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-openlitespeed-1.9.6-amzn-2023-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.34",
+      "os": "amzn-2023",
+      "required_dependencies": [
+        "glibc",
+        "libxcrypt"
+      ],
+      "sha256": "2acab81f3cd36f995b0245347007e3bdfc67634dabc8f73d57036ead14239da3",
+      "size": 22184583,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/openlitespeed-stable-v1.9.6/epicpanel-openlitespeed-1.9.6-amzn-2023-amd64.tar.gz"
+    },
+    "amzn-2023-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-openlitespeed-1.9.6-amzn-2023-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.34",
+      "os": "amzn-2023",
+      "required_dependencies": [
+        "glibc",
+        "libxcrypt"
+      ],
+      "sha256": "938fa51acf54f147bf7fa808c762042ce5e2bd83c5328c7b7264ea3bae6203a6",
+      "size": 16937195,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/openlitespeed-stable-v1.9.6/epicpanel-openlitespeed-1.9.6-amzn-2023-arm64.tar.gz"
+    },
+    "debian-12-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-openlitespeed-1.9.6-debian-12-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.36",
+      "os": "debian-12",
+      "required_dependencies": [
+        "libc6",
+        "libcrypt1"
+      ],
+      "sha256": "93d25ee9bb660696491501a652e281f792f908440ac660f3d804f766cb7c0754",
+      "size": 22164474,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/openlitespeed-stable-v1.9.6/epicpanel-openlitespeed-1.9.6-debian-12-amd64.tar.gz"
+    },
+    "debian-12-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-openlitespeed-1.9.6-debian-12-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.36",
+      "os": "debian-12",
+      "required_dependencies": [
+        "libc6",
+        "libcrypt1"
+      ],
+      "sha256": "a3a884a73d89d1f1cd1b83222e5d4d845c12367a510e445d4cb541605ec2a979",
+      "size": 16994691,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/openlitespeed-stable-v1.9.6/epicpanel-openlitespeed-1.9.6-debian-12-arm64.tar.gz"
+    },
+    "debian-13-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-openlitespeed-1.9.6-debian-13-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.41",
+      "os": "debian-13",
+      "required_dependencies": [
+        "libc6",
+        "libcrypt1"
+      ],
+      "sha256": "8d512fe7d4d6a9bea486e4ea1fa9510aaf993ed4023e2bc6874d2ef99ae847b6",
+      "size": 22121322,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/openlitespeed-stable-v1.9.6/epicpanel-openlitespeed-1.9.6-debian-13-amd64.tar.gz"
+    },
+    "debian-13-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-openlitespeed-1.9.6-debian-13-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.41",
+      "os": "debian-13",
+      "required_dependencies": [
+        "libc6",
+        "libcrypt1"
+      ],
+      "sha256": "3bbb7526152fd309147b7cba6ec0372aa7cee8f1faf0601ba0920ca0bcf28172",
+      "size": 17050207,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/openlitespeed-stable-v1.9.6/epicpanel-openlitespeed-1.9.6-debian-13-arm64.tar.gz"
+    },
+    "rocky-9-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-openlitespeed-1.9.6-rocky-9-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.34",
+      "os": "rocky-9",
+      "required_dependencies": [
+        "glibc",
+        "libxcrypt"
+      ],
+      "sha256": "593c90b988eaf57c27f24b4ec02f15a8007dad105bd7e2aa106a3ad11ad573e4",
+      "size": 22198157,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/openlitespeed-stable-v1.9.6/epicpanel-openlitespeed-1.9.6-rocky-9-amd64.tar.gz"
+    },
+    "rocky-9-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-openlitespeed-1.9.6-rocky-9-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.34",
+      "os": "rocky-9",
+      "required_dependencies": [
+        "glibc",
+        "libxcrypt"
+      ],
+      "sha256": "154fae4ab06d69584b75052fcc79db32e96f5cd2a5d15c1708dd5e504d3bd81d",
+      "size": 17045990,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/openlitespeed-stable-v1.9.6/epicpanel-openlitespeed-1.9.6-rocky-9-arm64.tar.gz"
+    },
+    "ubuntu-22.04-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-openlitespeed-1.9.6-ubuntu-22.04-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.35",
+      "os": "ubuntu-22.04",
+      "required_dependencies": [
+        "libc6",
+        "libcrypt1"
+      ],
+      "sha256": "5ae55bd621f28d603fd9e567b101feb668d16bd602d9cf67e0116b1228dda2bd",
+      "size": 22674786,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/openlitespeed-stable-v1.9.6/epicpanel-openlitespeed-1.9.6-ubuntu-22.04-amd64.tar.gz"
+    },
+    "ubuntu-22.04-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-openlitespeed-1.9.6-ubuntu-22.04-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.35",
+      "os": "ubuntu-22.04",
+      "required_dependencies": [
+        "libc6",
+        "libcrypt1"
+      ],
+      "sha256": "a80801375ab49026ba42156988a96fbe3da8d5f353059838212c6fb20ad591b9",
+      "size": 17332225,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/openlitespeed-stable-v1.9.6/epicpanel-openlitespeed-1.9.6-ubuntu-22.04-arm64.tar.gz"
+    },
+    "ubuntu-24.04-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-openlitespeed-1.9.6-ubuntu-24.04-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.39",
+      "os": "ubuntu-24.04",
+      "required_dependencies": [
+        "libc6",
+        "libcrypt1"
+      ],
+      "sha256": "9ed7eef35cf2d1c11725711631b0f19d009553f6e58653d79dc10454fe6dbc95",
+      "size": 22473251,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/openlitespeed-stable-v1.9.6/epicpanel-openlitespeed-1.9.6-ubuntu-24.04-amd64.tar.gz"
+    },
+    "ubuntu-24.04-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-openlitespeed-1.9.6-ubuntu-24.04-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.39",
+      "os": "ubuntu-24.04",
+      "required_dependencies": [
+        "libc6",
+        "libcrypt1"
+      ],
+      "sha256": "f040465c0ae85e829f9617ff45de389b0f274e8d1a242590c958c215ae6b1258",
+      "size": 17337594,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/openlitespeed-stable-v1.9.6/epicpanel-openlitespeed-1.9.6-ubuntu-24.04-arm64.tar.gz"
+    }
+  },
+  "product": "epicpanel-runtimes",
+  "published_at": "2026-12-14T06:48:35Z",
+  "release_id": "openlitespeed-stable-v1.9.6-49227673613001",
+  "release_notes": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/openlitespeed-stable-v1.9.6",
+  "required_configuration_schema_level": 1,
+  "required_database_migration_level": 0,
+  "required_dependencies": [],
+  "revision": 49227673613001,
+  "rollback_compatible": true,
+  "runtime_compatibility": {},
+  "schema_version": 1,
+  "signature": {
+    "key_id": "ep-release-2026",
+    "algorithm": "ed25519",
+    "signed_at": "2026-12-14T06:48:35Z",
+    "value": "ryDje2NPUZ7BdNQ0lTceGhM04LDpMyiYjudZTyjyu5oK5AuQYAKncc7GNkM3+11/y5brfJSf+2Y1kr2wktorBg=="
+  },
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "supported_os": [
+    "amzn-2023",
+    "debian-12",
+    "debian-13",
+    "rocky-9",
+    "ubuntu-22.04",
+    "ubuntu-24.04"
+  ],
+  "version": "1.9.6"
+}
