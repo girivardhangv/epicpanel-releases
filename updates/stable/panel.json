@@ -1,31 +1,31 @@
 {
   "channel": "stable",
-  "expires_at": "2027-03-13T11:11:16Z",
+  "expires_at": "2027-03-14T09:32:48Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-v1.9.3-linux-amd64.tar.gz",
-      "sha256": "c23ecdd82b7fbf2b066a18df6c3e20f5022ac0cfec21ffc948fa85479c4dd92f",
-      "size": 26691596,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.9.3/epicpanel-v1.9.3-linux-amd64.tar.gz"
+      "filename": "epicpanel-v1.10.3-linux-amd64.tar.gz",
+      "sha256": "7ab02d79b6913688a665c4ddededca9a286321a02a99e847faaf0d87fc94f5f3",
+      "size": 26957053,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.10.3/epicpanel-v1.10.3-linux-amd64.tar.gz"
     },
     "linux-arm64": {
-      "filename": "epicpanel-v1.9.3-linux-arm64.tar.gz",
-      "sha256": "cbee0d09876e1d42f2c0a06b18360656e66468d51d1d105f2e881f71a0564e92",
-      "size": 24992615,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.9.3/epicpanel-v1.9.3-linux-arm64.tar.gz"
+      "filename": "epicpanel-v1.10.3-linux-arm64.tar.gz",
+      "sha256": "b4ea4b8df5cdd0033ead067bbfa106a84b20a1632783266144c2d4ef81ca65f4",
+      "size": 25248655,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.10.3/epicpanel-v1.10.3-linux-arm64.tar.gz"
     }
   },
   "product": "epicpanel",
   "provider": "github-releases",
-  "published_at": "2026-12-13T11:11:16Z",
-  "revision": 1797160276,
+  "published_at": "2026-12-14T09:32:48Z",
+  "revision": 1797240768,
   "schema_version": 1,
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-13T11:11:16Z",
-    "value": "wZzo7QKM+kvRE2LJB5GjTLbCVwk4jMP9Jejc20Xq+1n6vc7zTxgCN05ovOD2r5bXVMJykMYpjZFkx2Scbsa3Bg=="
+    "signed_at": "2026-12-14T09:32:48Z",
+    "value": "85Z4hxp5dbd5GWmjUbhTIdT03dFG5+14b+Pj7umrt48sKrGuM90u0+icTEoa8BqpYioO6JWDa7GCJ73xKNExAg=="
   },
-  "version": "1.9.3"
+  "version": "1.10.3"
 }

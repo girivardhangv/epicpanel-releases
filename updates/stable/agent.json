@@ -1,31 +1,31 @@
 {
   "channel": "stable",
-  "expires_at": "2027-03-13T11:10:20Z",
+  "expires_at": "2027-03-14T09:32:12Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.9.3-linux-amd64",
-      "sha256": "683a35bed47168cca5beea0b8e752b3ccc786d22c2b35fba97f5a5012fc69ead",
-      "size": 12640418,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.9.3/epicpanel-agent-v1.9.3-linux-amd64"
+      "filename": "epicpanel-agent-v1.10.3-linux-amd64",
+      "sha256": "39b7ce62a54d84ea5ec16e2b2bded867a1dd30dab3bba25e6550704d1c539d60",
+      "size": 12865698,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.10.3/epicpanel-agent-v1.10.3-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.9.3-linux-arm64",
-      "sha256": "0ca345dbf2278f8d9e633408c9dbe9fa4ef833adc81527b812322e282404dcfb",
-      "size": 11600034,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.9.3/epicpanel-agent-v1.9.3-linux-arm64"
+      "filename": "epicpanel-agent-v1.10.3-linux-arm64",
+      "sha256": "18da73837bc7fc092c14615de57eb1a332c612da5de9760905184a2e1f4f4be7",
+      "size": 11862178,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.10.3/epicpanel-agent-v1.10.3-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-13T11:10:20Z",
-  "revision": 1797160220,
+  "published_at": "2026-12-14T09:32:12Z",
+  "revision": 1797240732,
   "schema_version": 1,
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-13T11:10:20Z",
-    "value": "hG5jjjeXoePcazkU3rREbEBHdYarZ4HWzthptnCAalR3+ZyVGvNYKmcQDobvL6mvfGPZc61AqQ8joWjBpeYiBA=="
+    "signed_at": "2026-12-14T09:32:12Z",
+    "value": "97gS/5pN+gdLce9VpRP7W15z8Vxlq/48W5E/XXm/CYuoKHQDfZZLw50McQjUV+5E5JDiFtxIjr2F/k552mTgCA=="
   },
-  "version": "1.9.3"
+  "version": "1.10.3"
 }
