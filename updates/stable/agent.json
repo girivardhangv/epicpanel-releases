@@ -1,31 +1,31 @@
 {
   "channel": "stable",
-  "expires_at": "2027-03-15T11:30:55Z",
+  "expires_at": "2027-03-15T12:03:08Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.18.4-linux-amd64",
-      "sha256": "6172d382f3552216ca813b554dd2a818324cde3b0d686faf4fc5149f07a557f7",
-      "size": 13136034,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.18.4/epicpanel-agent-v1.18.4-linux-amd64"
+      "filename": "epicpanel-agent-v1.18.5-linux-amd64",
+      "sha256": "a8e81b153f90b624d4bb10117eddbcbac717d1dc3d0d558ca1d88a3b489ad9d8",
+      "size": 13156514,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.18.5/epicpanel-agent-v1.18.5-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.18.4-linux-arm64",
-      "sha256": "4148f1861ee11ffb9d3f4098c18f0adb5fbefad9493e189c51e683d62c2754fb",
-      "size": 12058786,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.18.4/epicpanel-agent-v1.18.4-linux-arm64"
+      "filename": "epicpanel-agent-v1.18.5-linux-arm64",
+      "sha256": "ab23fd593c44f9402a11a2bbc409f37d446fca320c2be73f45bbe58d356585ce",
+      "size": 12124322,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.18.5/epicpanel-agent-v1.18.5-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-15T11:30:55Z",
-  "revision": 1797334255,
+  "published_at": "2026-12-15T12:03:08Z",
+  "revision": 1797336188,
   "schema_version": 1,
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-15T11:30:55Z",
-    "value": "coUIuA43FPq8YU0T6IgVzX7JLkVlQxfvilttZgQJFdOWfTICW+NmqPLcDTF2HMqNVugK7Krb4otghqNnKKCIAw=="
+    "signed_at": "2026-12-15T12:03:08Z",
+    "value": "BDuuxYJ/zg4C6IUg1Zzif3CPDrYo3lfkgYRqhDG1pf3+lJmv31/XRK1UJrCfXgfe2OmaU7Pk8KyE8UQFPdQDCg=="
   },
-  "version": "1.18.4"
+  "version": "1.18.5"
 }
