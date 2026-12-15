@@ -1,31 +1,31 @@
 {
   "channel": "stable",
-  "expires_at": "2027-03-15T16:24:51Z",
+  "expires_at": "2027-03-15T17:00:59Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.18.7-linux-amd64",
-      "sha256": "b37776a71cd8d9d80291c26d4ee2773871677fbf2e51ed27ffaca202f010b9a6",
-      "size": 13168802,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.18.7/epicpanel-agent-v1.18.7-linux-amd64"
+      "filename": "epicpanel-agent-v1.18.8-linux-amd64",
+      "sha256": "791dc0529647b9db4226a6f9ecb931bd0d5b17b02ffea2680ef1cc4da566093c",
+      "size": 13172898,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.18.8/epicpanel-agent-v1.18.8-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.18.7-linux-arm64",
-      "sha256": "507eb0b5a246301d151c8c4cc018ad6e9f10d04a1621203467d58069512e8d5c",
+      "filename": "epicpanel-agent-v1.18.8-linux-arm64",
+      "sha256": "caed52000f3ae66a872dd80a212a3c608482ccfc03030fd083c43d8a65cb14fa",
       "size": 12124322,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.18.7/epicpanel-agent-v1.18.7-linux-arm64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.18.8/epicpanel-agent-v1.18.8-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-15T16:24:51Z",
-  "revision": 1797351891,
+  "published_at": "2026-12-15T17:00:59Z",
+  "revision": 1797354059,
   "schema_version": 1,
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-15T16:24:51Z",
-    "value": "mgwkphj8HgbQYneDTcP7+IdrFHXSIUDfr65yDfrY/LEDuVeBlCgwmWyqpYaVGVItmKdGERkTJ/ep5gQX9kFNAw=="
+    "signed_at": "2026-12-15T17:00:59Z",
+    "value": "g+kDJTSf80Wpgdd4Mhuu+HWU4aJwnCJ3jxYI/ZY5Bb75+Vk6yRzoleK1oEqCa4A6DAzqFmImvGGHyzD3s7omBQ=="
   },
-  "version": "1.18.7"
+  "version": "1.18.8"
 }
