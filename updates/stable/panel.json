@@ -1,46 +1,44 @@
 {
   "bug_fixes": [
-    "Capture real dependency installation and build stdout/stderr with exit codes instead of returning generic \"npm command failed\" errors",
-    "Preserve failed deployment metadata and redacted logs even when failed Node.js release directories are cleaned up",
-    "Redact environment variable values, auth headers, URL credentials, sensitive key assignments, and PEM private keys from deployment logs and job errors"
+    "Fix deployment failure: cd: can't cd to /var/lib/epicpanel/apps/app-<id>/releases/candidate-* caused by 0700 parent directories and UMask=0027",
+    "Set DATA_DIR mode to 0751 (traverse-only for non-root users) in install-panel.sh while keeping config, logs, locks, deployments, and backups private"
   ],
   "channel": "stable",
-  "expires_at": "2027-03-16T07:16:58Z",
+  "critical": true,
+  "expires_at": "2027-03-16T07:53:34Z",
   "features": [
-    "Signed managed Python runtimes (3.14.11 recommended, 3.13.18 security-only) for linux/amd64 and linux/arm64",
-    "Signed managed Go runtimes (1.27.5 recommended, 1.26.12) for linux/amd64 and linux/arm64",
-    "Panel & Agent Updater UI (/admin/updates) showing features, severity/critical badges, changelog highlights, and stable vs. beta channels",
-    "Persistent, redacted per-deployment logs and history for Node.js, Python, and Go applications across API and worker restarts",
-    "Distinct Deployment Logs vs. Runtime Application Logs (journalctl) views and GET /api/v1/applications/{id}/deployments/{deploymentID}/logs API"
+    "Self-heal /var/lib/epicpanel (o+x traverse-only), apps/, app-<id>/, and releases/ (0711) permissions before running npm as the hosting user",
+    "Verify candidate release existence, ownership, traversal permissions, and executable managed node/npm binaries before running dependency installation",
+    "Log exact candidate directory, managed Node.js runtime PATH, and incomplete candidate cleanup in persistent deployment logs"
   ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-v1.19.0-linux-amd64.tar.gz",
-      "sha256": "a4aeeeae6fd3d44308c94f956c203246150526052e5000cc439d6fd62e97f119",
-      "size": 27446319,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.19.0/epicpanel-v1.19.0-linux-amd64.tar.gz"
+      "filename": "epicpanel-v1.19.1-linux-amd64.tar.gz",
+      "sha256": "1df35cc8ca907b7a296f16baf597f5386f787ef8530e10247084f7e1c2920d4e",
+      "size": 27457156,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.19.1/epicpanel-v1.19.1-linux-amd64.tar.gz"
     },
     "linux-arm64": {
-      "filename": "epicpanel-v1.19.0-linux-arm64.tar.gz",
-      "sha256": "bfcd7e4afe6a469f2c4288a153ce81a8be9742439cbcc92fbe997790f940064b",
-      "size": 25723302,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.19.0/epicpanel-v1.19.0-linux-arm64.tar.gz"
+      "filename": "epicpanel-v1.19.1-linux-arm64.tar.gz",
+      "sha256": "b13fa83987980470ce7cfbc379ec611e5b5203ca25bb298c5da812b727b98a14",
+      "size": 25732795,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.19.1/epicpanel-v1.19.1-linux-arm64.tar.gz"
     }
   },
   "product": "epicpanel",
   "provider": "github-releases",
-  "published_at": "2026-12-16T07:16:58Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.19.0",
-  "revision": 1797405418,
+  "published_at": "2026-12-16T07:53:34Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.19.1",
+  "revision": 1797407614,
   "schema_version": 1,
-  "severity": "recommended",
+  "severity": "critical",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-16T07:16:58Z",
-    "value": "w4phOIaC6sa/xl0sY75qYQUwKw4qJnRzxffXfn/+Cg6dUN9tyiQgO69oUojjoOrpTeneMweq4wEfhvq51KnZBA=="
+    "signed_at": "2026-12-16T07:53:34Z",
+    "value": "m6nfvJ7HL7Vhv0hO9bsZi8vDYH8ity6a4osGUvIAYSw4J8GiviNEQEbW1yh7pPzRXLe5C5pwcOoUFrCsDRjjAg=="
   },
-  "summary": "Signed Python & Go managed runtimes, rich Panel & Agent Updater UI, and persistent redacted application deployment logging.",
-  "version": "1.19.0"
+  "summary": "Fix managed Node.js application release directory permissions so hosting users can traverse into candidate releases under UMask=0027.",
+  "version": "1.19.1"
 }
