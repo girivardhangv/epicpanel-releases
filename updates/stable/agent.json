@@ -1,44 +1,51 @@
 {
   "bug_fixes": [
-    "Fix deployment failure: cd: can't cd to /var/lib/epicpanel/apps/app-<id>/releases/candidate-* caused by 0700 parent directories and UMask=0027",
-    "Set DATA_DIR mode to 0751 (traverse-only for non-root users) in install-panel.sh while keeping config, logs, locks, deployments, and backups private"
+    "Prevent orphaned Redis ACL users by failing closed when agent is offline during deletion and blocking hosting account or Redis engine deletion while active credentials remain attached",
+    "Cascade Redis ACL suspend/resume across hosting account and customer suspension lifecycle hooks"
   ],
   "channel": "stable",
-  "critical": true,
-  "expires_at": "2027-03-16T07:53:24Z",
+  "expires_at": "2027-03-16T08:48:43Z",
   "features": [
-    "Self-heal /var/lib/epicpanel (o+x traverse-only), apps/, app-<id>/, and releases/ (0711) permissions before running npm as the hosting user",
-    "Verify candidate release existence, ownership, traversal permissions, and executable managed node/npm binaries before running dependency installation",
-    "Log exact candidate directory, managed Node.js runtime PATH, and incomplete candidate cleanup in persistent deployment logs"
+    "Auto-provision unique Redis ACL usernames, 256-bit CSPRNG passwords, and collision-free key patterns (<username>:*) per hosting account/instance without ever sharing the default Redis user",
+    "Pure-Go RESP2 Redis ACL integration (integrations/redis) with zero shell execution and least-privilege command profiles (app, cache, readonly) compatible with PHP/phpredis, Laravel, Node.js, and Python",
+    "AES-256-GCM credential encryption at rest with explicit no-store password reveal endpoint (POST /api/v1/redis/instances/{id}/reveal-password) and recursive audit log redaction",
+    "Ephemeral WebSocket RPC execution on node agents (redis.*) so plaintext Redis passwords are never written to PostgreSQL jobs.payload or Redis job status keys",
+    "Redis Connection Details UI in both admin/owner/manager Databases and Customer Portal My Databases pages with masked passwords, show/hide, copy credentials, copy .env, integration snippets, live connection & isolation testing, password rotation, ACL sync, suspend/resume, policy editing, and fail-closed deletion",
+    "Hardened managed Redis defaults (loopback-only bind, protected-mode, timeout 300, maxclients 1000, maxmemory 512mb, noeviction) and SHA-256 hashed users.acl persistence helpers"
   ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.19.1-linux-amd64",
-      "sha256": "d12527addb439dfe33c6e0c72cb5d7bd66ae357e1db8a5a9806a96dd1a5dc13c",
-      "size": 13365410,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.19.1/epicpanel-agent-v1.19.1-linux-amd64"
+      "filename": "epicpanel-agent-v1.20.0-linux-amd64",
+      "sha256": "07cad9a32f66de30f7900bcbb40a4d659592ed5c041780283fb9505dfd3a769b",
+      "size": 13447330,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.20.0/epicpanel-agent-v1.20.0-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.19.1-linux-arm64",
-      "sha256": "705d3b370b99c366b4762fa5200454e098f3434aea5fc7259432d3fa53f22acd",
-      "size": 12255394,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.19.1/epicpanel-agent-v1.19.1-linux-arm64"
+      "filename": "epicpanel-agent-v1.20.0-linux-arm64",
+      "sha256": "82698b2609c8008bee2698c314210c71a47b40c39bf87fab48b1ef89d1dfb393",
+      "size": 12386466,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.20.0/epicpanel-agent-v1.20.0-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-16T07:53:24Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.19.1",
-  "revision": 1797407604,
+  "published_at": "2026-12-16T08:48:43Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.20.0",
+  "revision": 1797410923,
   "schema_version": 1,
-  "severity": "critical",
+  "security_fixes": [
+    "Enforce strict Redis ACL key-pattern and pub/sub channel isolation and block administrative/dangerous commands (-@admin, -@dangerous, KEYS, INFO, CONFIG, ACL, FLUSHDB, FLUSHALL, CLIENT LIST/KILL, SHUTDOWN, MODULE, DEBUG)",
+    "Immediate password rotation and active session termination (CLIENT KILL USER) on rotation, suspension, and deletion",
+    "Refuse non-private Redis hosts (0.0.0.0, ::, public IPs) and explicitly document that REDIS_DB is a logical namespace only, never a security boundary"
+  ],
+  "severity": "recommended",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-16T07:53:24Z",
-    "value": "+LTk3KBH5X7YDd8q4UuWGvyZJuD42ZzBGwghm8wV3x4380Y3YFzIXjaekK4c1e4EAQPtqK5bq8DDNYYwrr7BDg=="
+    "signed_at": "2026-12-16T08:48:43Z",
+    "value": "Nvz6V78EeDhlqV4W7tgXyVUX4xLR5PhGhPNLnpiBiKOqaoC38lAM9cZPEMXkuCEE6Uqt14tAlR/eTsCzMg61AA=="
   },
-  "summary": "Fix managed Node.js application release directory permissions so hosting users can traverse into candidate releases under UMask=0027.",
-  "version": "1.19.1"
+  "summary": "Managed Redis ACL user provisioning, AES-256-GCM credential encryption, immediate password rotation/revocation, private-by-default hardening, and connection details UI.",
+  "version": "1.20.0"
 }
