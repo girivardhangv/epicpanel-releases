@@ -1,51 +1,53 @@
 {
   "bug_fixes": [
-    "Prevent orphaned Redis ACL users by failing closed when agent is offline during deletion and blocking hosting account or Redis engine deletion while active credentials remain attached",
-    "Cascade Redis ACL suspend/resume across hosting account and customer suspension lifecycle hooks"
+    "Remove the silent-ignore '-' prefix from systemd EnvironmentFile= and order it before authoritative Environment=PORT= and Environment=PATH= directives",
+    "Normalize PORT consistently across env_vars, .env, systemd unit, Nginx/Apache reverse proxies, and listener health checks",
+    "Fix failed first-time deployment rollback ordering (stop, disable, reset-failed, remove artifacts, then daemon-reload) and preserve .env ownership/mode on update rollback",
+    "Use strict env decryption on update, rollback, start, and restart so decryption errors fail closed instead of wiping saved variables, and restore DB config when update dispatch fails",
+    "Verify or refresh the referenced .env file on start_application and restart_application, clean up legacy /etc/epicpanel/apps/<slug>.env files after commit, and remove both canonical and legacy files on delete",
+    "Fix web UI parseEnvMap handling of CRLF, export prefixes, quoted values, escaped backslashes/quotes, and connection URLs"
   ],
   "channel": "stable",
-  "expires_at": "2027-03-16T08:48:43Z",
+  "critical": true,
+  "expires_at": "2027-03-16T09:38:36Z",
   "features": [
-    "Auto-provision unique Redis ACL usernames, 256-bit CSPRNG passwords, and collision-free key patterns (<username>:*) per hosting account/instance without ever sharing the default Redis user",
-    "Pure-Go RESP2 Redis ACL integration (integrations/redis) with zero shell execution and least-privilege command profiles (app, cache, readonly) compatible with PHP/phpredis, Laravel, Node.js, and Python",
-    "AES-256-GCM credential encryption at rest with explicit no-store password reveal endpoint (POST /api/v1/redis/instances/{id}/reveal-password) and recursive audit log redaction",
-    "Ephemeral WebSocket RPC execution on node agents (redis.*) so plaintext Redis passwords are never written to PostgreSQL jobs.payload or Redis job status keys",
-    "Redis Connection Details UI in both admin/owner/manager Databases and Customer Portal My Databases pages with masked passwords, show/hide, copy credentials, copy .env, integration snippets, live connection & isolation testing, password rotation, ACL sync, suspend/resume, policy editing, and fail-closed deletion",
-    "Hardened managed Redis defaults (loopback-only bind, protected-mode, timeout 300, maxclients 1000, maxmemory 512mb, noeviction) and SHA-256 hashed users.acl persistence helpers"
+    "Store each application's runtime environment at /var/lib/epicpanel/apps/app-<id>/.env (mode 0640, root:<app-group>) using atomic write, fsync, and rename for Node.js, Python, and Go",
+    "Pass normalized application environment variables to Node.js build commands via runuser --whitelist-environment and process environment without exposing secret values in argv or logs",
+    "Document the full environment variable lifecycle, escaping rules, port consistency, and legacy migration in docs/application-environment-variables.md"
   ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.20.0-linux-amd64",
-      "sha256": "07cad9a32f66de30f7900bcbb40a4d659592ed5c041780283fb9505dfd3a769b",
-      "size": 13447330,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.20.0/epicpanel-agent-v1.20.0-linux-amd64"
+      "filename": "epicpanel-agent-v1.20.1-linux-amd64",
+      "sha256": "3315f0126d298df639ff88410121659e8a38ce6d6272da0d397c3c527676e9df",
+      "size": 13488290,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.20.1/epicpanel-agent-v1.20.1-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.20.0-linux-arm64",
-      "sha256": "82698b2609c8008bee2698c314210c71a47b40c39bf87fab48b1ef89d1dfb393",
+      "filename": "epicpanel-agent-v1.20.1-linux-arm64",
+      "sha256": "48c64b4276e9b8bd3abae3070266e6d74577bd8ca46a4b21c8a765dcbf89d449",
       "size": 12386466,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.20.0/epicpanel-agent-v1.20.0-linux-arm64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.20.1/epicpanel-agent-v1.20.1-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-16T08:48:43Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.20.0",
-  "revision": 1797410923,
+  "published_at": "2026-12-16T09:38:36Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.20.1",
+  "revision": 1797413916,
   "schema_version": 1,
   "security_fixes": [
-    "Enforce strict Redis ACL key-pattern and pub/sub channel isolation and block administrative/dangerous commands (-@admin, -@dangerous, KEYS, INFO, CONFIG, ACL, FLUSHDB, FLUSHALL, CLIENT LIST/KILL, SHUTDOWN, MODULE, DEBUG)",
-    "Immediate password rotation and active session termination (CLIENT KILL USER) on rotation, suspension, and deletion",
-    "Refuse non-private Redis hosts (0.0.0.0, ::, public IPs) and explicitly document that REDIS_DB is a logical namespace only, never a security boundary"
+    "Redact env_vars values in PostgreSQL jobs.payload storage and redact env_vars, env_vars_enc, and previous_env_vars_enc from JobDTO API responses",
+    "Fix deployment log URL redaction for empty-username URLs (redis://:password@host) and extract raw/decoded URL passwords for redaction",
+    "Reject symlinked or non-regular .env targets and parent directories, reject EnvironmentFile paths starting with '-', and validate env_vars before database writes without leaking values"
   ],
-  "severity": "recommended",
+  "severity": "critical",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-16T08:48:43Z",
-    "value": "Nvz6V78EeDhlqV4W7tgXyVUX4xLR5PhGhPNLnpiBiKOqaoC38lAM9cZPEMXkuCEE6Uqt14tAlR/eTsCzMg61AA=="
+    "signed_at": "2026-12-16T09:38:36Z",
+    "value": "i/8SOxkALl4zTqYX+YRb8fcRqHlK6YY1IZydo9lXZc8IdTpE43A4+X8e+oKiaM0GCy2L+I2E6veAVfMSbzs/CA=="
   },
-  "summary": "Managed Redis ACL user provisioning, AES-256-GCM credential encryption, immediate password rotation/revocation, private-by-default hardening, and connection details UI.",
-  "version": "1.20.0"
+  "summary": "Fix managed application environment variable injection using dedicated per-app .env files, strict systemd EnvironmentFile= loading, consistent PORT enforcement, and job/log secret redaction.",
+  "version": "1.20.1"
 }
