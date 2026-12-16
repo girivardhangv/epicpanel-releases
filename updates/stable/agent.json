@@ -1,50 +1,47 @@
 {
   "bug_fixes": [
-    "Resolve status=203/EXEC failures on Python and Go services caused by unquoted/unresolved bare start commands, missing managed binary provisioning, and UMask=0027 directory permissions",
-    "Default empty EPICPANEL_RUNTIME_MIRROR_URL and fall back to release signing keys so agent software and language runtime managers configure signed Python, Go, and Node.js catalogs out of the box",
-    "Fix UpdateApplication running Node.js build command validation on Python and Go apps, align API ControlApplication payloads with managed runtime metadata, and detect systemd failed/auto-restart loops without waiting the full timeout"
+    "Prevent ResolveGoTargetBinary from overwriting subdirectory package paths (e.g. cmd/api) when Start Command is omitted",
+    "Restore previous compiled Go binaries and preserve user source files and module manifests cleanly when dependency resolution, compilation, or redeploy startup fails",
+    "Capture Go dependency and compiler diagnostics alongside exit codes and executable paths cleanly in deployment logs"
   ],
   "channel": "stable",
-  "expires_at": "2027-03-16T12:08:03Z",
+  "expires_at": "2027-03-16T13:21:11Z",
   "features": [
-    "Wire managed Python and Go runtime resolution, Ed25519-verified EnsureInstalled auto-provisioning, and 0755 directory traversal enforcement across agent configuration and executor paths",
-    "Add Python deployment preparation with managed virtual environments (.venv/venv validation and recreation), matched python3 -m pip dependency installation, and Go compilation with pinned GOROOT, GOTOOLCHAIN=local, and predictable target binaries",
-    "Replace free-text Python and Go runtime version inputs with dynamic managed-only version dropdowns in the web console, showing live compatibility/install status and clear messages when the registry is empty or offline",
-    "Capture resolved executable paths, working directories, build/pip output, systemd properties (ActiveState, SubState, ExecMainStatus including 203/EXEC), and redacted journald output in persisted deployment logs before unit cleanup"
+    "Locate go.mod automatically and resolve dependencies via managed Go mod download, generating missing or incomplete go.sum entries via go mod download all without modifying go.mod unnecessarily and falling back to go mod tidy only when required by the module graph",
+    "Compile Go applications atomically into a predictable managed executable (.epicpanel/bin/app or custom Start Command target) with 0750 permissions and generate systemd units executing the compiled binary directly",
+    "Make Start Command optional for Go applications in the API and Deploy Managed Application form, defaulting Go Entry Point to main.go while auto-generating the compiled executable command when empty"
   ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.21.0-linux-amd64",
-      "sha256": "7da8a027c868d34c1d1787207dd60801d25273d1e9a2479d81659d1fc9408c86",
-      "size": 13607074,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.21.0/epicpanel-agent-v1.21.0-linux-amd64"
+      "filename": "epicpanel-agent-v1.21.1-linux-amd64",
+      "sha256": "473feb9a713600c9630bb77d09177586ce73fe78cacabb584199420cfd4556b3",
+      "size": 13648034,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.21.1/epicpanel-agent-v1.21.1-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.21.0-linux-arm64",
-      "sha256": "485286dfb89d7f05382a1c09e0af9f296825c0b740b660f29bf100be72aebfb7",
+      "filename": "epicpanel-agent-v1.21.1-linux-arm64",
+      "sha256": "a066ef50e60e796eb86ca3ec36421cfebee2fa29355e20b007bbd54a9dfd5d68",
       "size": 12517538,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.21.0/epicpanel-agent-v1.21.0-linux-arm64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.21.1/epicpanel-agent-v1.21.1-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-16T12:08:03Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.21.0",
-  "revision": 1797422883,
+  "published_at": "2026-12-16T13:21:11Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.21.1",
+  "revision": 1797427271,
   "schema_version": 1,
   "security_fixes": [
-    "Never fall back to host /usr/bin/python*, /usr/bin/go, or system Node.js binaries on deployment, control start/restart, or virtual environment validation",
-    "Validate Python, Go, and Node.js runtime versions and build commands strictly against the server's live managed runtime inventory on application create and update",
-    "Pass application build and dependency environment variables through runuser --whitelist-environment with secret redaction in logs and API errors"
+    "Reject non-compiled Go start commands such as go run or raw .go source paths in API validation and systemd ExecStart resolution while enforcing pinned GOROOT, GOTOOLCHAIN=local, and secret redaction across dependency and compiler logs"
   ],
-  "severity": "high",
+  "severity": "recommended",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-16T12:08:03Z",
-    "value": "CxvFUmsQl3M8+zkizSLMW3gaZcCWpnFr4m+7k7ZhhNO2mVndQP+EYJ6rvb82ixIPUJ7NL4MPH03i1xSXD2a2Bw=="
+    "signed_at": "2026-12-16T13:21:11Z",
+    "value": "rqvb0RsACPlSGyDLb3PNv2TTEXY+8XTN71979n1g/Cdx+8eAcvgXpPYSFIaFnY9F8wenK5O7EfTozwpAorc9Aw=="
   },
-  "summary": "Enforce EpicPanel-managed Python & Go runtimes with automatic venv/pip setup, Go binary compilation, dynamic runtime version dropdowns, and fail-fast systemd startup diagnostics.",
-  "version": "1.21.0"
+  "summary": "Automatic Go module resolution, missing go.sum generation, isolated compilation, and optional Start Command auto-generation in Deploy Managed Application.",
+  "version": "1.21.1"
 }
