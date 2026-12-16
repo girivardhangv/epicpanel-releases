@@ -1,31 +1,46 @@
 {
+  "bug_fixes": [
+    "Capture real dependency installation and build stdout/stderr with exit codes instead of returning generic \"npm command failed\" errors",
+    "Preserve failed deployment metadata and redacted logs even when failed Node.js release directories are cleaned up",
+    "Redact environment variable values, auth headers, URL credentials, sensitive key assignments, and PEM private keys from deployment logs and job errors"
+  ],
   "channel": "stable",
-  "expires_at": "2027-03-15T17:00:59Z",
+  "expires_at": "2027-03-16T07:16:48Z",
+  "features": [
+    "Signed managed Python runtimes (3.14.11 recommended, 3.13.18 security-only) for linux/amd64 and linux/arm64",
+    "Signed managed Go runtimes (1.27.5 recommended, 1.26.12) for linux/amd64 and linux/arm64",
+    "Panel & Agent Updater UI (/admin/updates) showing features, severity/critical badges, changelog highlights, and stable vs. beta channels",
+    "Persistent, redacted per-deployment logs and history for Node.js, Python, and Go applications across API and worker restarts",
+    "Distinct Deployment Logs vs. Runtime Application Logs (journalctl) views and GET /api/v1/applications/{id}/deployments/{deploymentID}/logs API"
+  ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.18.8-linux-amd64",
-      "sha256": "791dc0529647b9db4226a6f9ecb931bd0d5b17b02ffea2680ef1cc4da566093c",
-      "size": 13172898,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.18.8/epicpanel-agent-v1.18.8-linux-amd64"
+      "filename": "epicpanel-agent-v1.19.0-linux-amd64",
+      "sha256": "f5faa7408a74823d94b2dd241e5da54abd5b7807f9b2c9c62238f6ec2271f431",
+      "size": 13353122,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.19.0/epicpanel-agent-v1.19.0-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.18.8-linux-arm64",
-      "sha256": "caed52000f3ae66a872dd80a212a3c608482ccfc03030fd083c43d8a65cb14fa",
-      "size": 12124322,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.18.8/epicpanel-agent-v1.18.8-linux-arm64"
+      "filename": "epicpanel-agent-v1.19.0-linux-arm64",
+      "sha256": "38b49e90374d365ea1977c25ffa14242c3df2b0f2db0130a7d72ce50aaddb174",
+      "size": 12255394,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.19.0/epicpanel-agent-v1.19.0-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-15T17:00:59Z",
-  "revision": 1797354059,
+  "published_at": "2026-12-16T07:16:48Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.19.0",
+  "revision": 1797405408,
   "schema_version": 1,
+  "severity": "recommended",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-15T17:00:59Z",
-    "value": "g+kDJTSf80Wpgdd4Mhuu+HWU4aJwnCJ3jxYI/ZY5Bb75+Vk6yRzoleK1oEqCa4A6DAzqFmImvGGHyzD3s7omBQ=="
+    "signed_at": "2026-12-16T07:16:48Z",
+    "value": "hraRm0xd1i2w8kEyuLdjaXoZxIZVqKWdmQUzfKD15Qk5ZxY7y6/Vve1MuoGMLw+OQ+ISfGc0tE+LaEqVD1YJAw=="
   },
-  "version": "1.18.8"
+  "summary": "Signed Python & Go managed runtimes, rich Panel & Agent Updater UI, and persistent redacted application deployment logging.",
+  "version": "1.19.0"
 }
