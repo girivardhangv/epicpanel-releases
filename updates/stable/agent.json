@@ -1,47 +1,48 @@
 {
   "bug_fixes": [
-    "Prevent ResolveGoTargetBinary from overwriting subdirectory package paths (e.g. cmd/api) when Start Command is omitted",
-    "Restore previous compiled Go binaries and preserve user source files and module manifests cleanly when dependency resolution, compilation, or redeploy startup fails",
-    "Capture Go dependency and compiler diagnostics alongside exit codes and executable paths cleanly in deployment logs"
+    "Prevent cmd.Run() and CombinedOutput() from deadlocking indefinitely past context timeout when grandchild build or download processes keep stdout/stderr pipes open",
+    "Decouple agent job execution context and job_result delivery from transient WebSocket connection disconnects and preserve queued job_result envelopes across reconnects",
+    "Make managed language runtime install lock acquisition (acquireLock) and HTTP transport Dial/TLS/ResponseHeader timeouts context-aware and bounded",
+    "Remove redundant go mod download all and duplicate post-tidy go mod download steps when resolving Go dependencies and missing go.sum checksums"
   ],
   "channel": "stable",
-  "expires_at": "2027-03-16T13:21:11Z",
+  "expires_at": "2027-03-16T14:42:22Z",
   "features": [
-    "Locate go.mod automatically and resolve dependencies via managed Go mod download, generating missing or incomplete go.sum entries via go mod download all without modifying go.mod unnecessarily and falling back to go mod tidy only when required by the module graph",
-    "Compile Go applications atomically into a predictable managed executable (.epicpanel/bin/app or custom Start Command target) with 0750 permissions and generate systemd units executing the compiled binary directly",
-    "Make Start Command optional for Go applications in the API and Deploy Managed Application form, defaulting Go Entry Point to main.go while auto-generating the compiled executable command when empty"
+    "Add periodic stale/timed-out running job reaper in the API dispatcher (every 30s) that marks orphaned jobs failed, updates Redis status, wakes pending callers, and triggers application completion hooks so failed deploys transition cleanly out of deploying",
+    "Extend web UI job polling timeout for application deployments to 6 minutes so cold runtime installs and Go compilations complete cleanly or surface final diagnostics"
   ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.21.1-linux-amd64",
-      "sha256": "473feb9a713600c9630bb77d09177586ce73fe78cacabb584199420cfd4556b3",
-      "size": 13648034,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.21.1/epicpanel-agent-v1.21.1-linux-amd64"
+      "filename": "epicpanel-agent-v1.21.2-linux-amd64",
+      "sha256": "666a7ccf824bc0a13de9c75477834187c7dfaed2f3b727a928805d5154c40704",
+      "size": 13656226,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.21.2/epicpanel-agent-v1.21.2-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.21.1-linux-arm64",
-      "sha256": "a066ef50e60e796eb86ca3ec36421cfebee2fa29355e20b007bbd54a9dfd5d68",
+      "filename": "epicpanel-agent-v1.21.2-linux-arm64",
+      "sha256": "5db1c7193182a0498f939a23acfcad4e49f8244d265a882fb670e6f9fa8dfc21",
       "size": 12517538,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.21.1/epicpanel-agent-v1.21.1-linux-arm64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.21.2/epicpanel-agent-v1.21.2-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-16T13:21:11Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.21.1",
-  "revision": 1797427271,
+  "published_at": "2026-12-16T14:42:22Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.21.2",
+  "revision": 1797432142,
   "schema_version": 1,
   "security_fixes": [
-    "Reject non-compiled Go start commands such as go run or raw .go source paths in API validation and systemd ExecStart resolution while enforcing pinned GOROOT, GOTOOLCHAIN=local, and secret redaction across dependency and compiler logs"
+    "Enforce process-group isolation (Setpgid) and -pgid SIGKILL termination with WaitDelay on agent command execution and runtime health probes so hung child processes holding pipes cannot leak or stall job slots",
+    "Force GIT_TERMINAL_PROMPT=0 on Go dependency resolution and compilation to prevent interactive credential prompts or indefinite waits"
   ],
-  "severity": "recommended",
+  "severity": "high",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-16T13:21:11Z",
-    "value": "rqvb0RsACPlSGyDLb3PNv2TTEXY+8XTN71979n1g/Cdx+8eAcvgXpPYSFIaFnY9F8wenK5O7EfTozwpAorc9Aw=="
+    "signed_at": "2026-12-16T14:42:22Z",
+    "value": "WeEalHctUgSSJ5ssxpvoJk4Vf9qY4CjGg2a6C51nmsEH10yDsFOCCJiT/pQoDAMdgiIaNa593i0MMMIHAbpVAQ=="
   },
-  "summary": "Automatic Go module resolution, missing go.sum generation, isolated compilation, and optional Start Command auto-generation in Deploy Managed Application.",
-  "version": "1.21.1"
+  "summary": "Eliminate >10 minute Go deployment hangs, enforce process-group timeout cancellation, preserve job results across WebSocket reconnects, and add periodic API stale-job recovery.",
+  "version": "1.21.2"
 }
