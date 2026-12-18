@@ -1,38 +1,48 @@
 {
   "bug_fixes": [
-    "Create missing Nginx access and error log directories safely with tenant ownership before staging or validating vhosts, and preserve AppBaseDir and HostingAccount metadata in suspension payloads so Nginx config tests no longer fail with missing logs/<site>-access.log paths",
-    "Restore the previous website status when disable_website jobs report failure or timeout instead of leaving websites stuck as disabled while the active vhost continues serving"
+    "Restrict the agent WebSocket upgrade endpoint to HTTP GET",
+    "Fail closed when an idempotency reservation cannot be stored and preserve complete request bodies for large idempotent uploads"
   ],
   "channel": "stable",
-  "expires_at": "2027-03-18T15:33:18Z",
+  "expires_at": "2027-03-18T17:06:47Z",
+  "features": [
+    "Expose EpicPanel management operations through the versioned /api/v1 REST API and publish a router-synchronized OpenAPI specification with self-hosted Swagger UI",
+    "Add owner-bound API keys with hashed secrets, granular permission scopes, expiration, IP/CIDR allowlists, per-key rate limits, last-used metadata, rotation, and immediate revocation",
+    "Add signed outbound webhooks with SSRF-safe delivery, retry scheduling, delivery inspection, and replay controls",
+    "Add API key management to account security and administrator settings"
+  ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.21.3-linux-amd64",
-      "sha256": "5c4e143c4f611d281ddfd04bc2e885501f9c9b77340d95397eb8d483521b4396",
+      "filename": "epicpanel-agent-v1.22.0-linux-amd64",
+      "sha256": "98284ebed86f77722d5fbd8349ca4589c47ad6b1c74cc1da13773327cdb8fa01",
       "size": 13656226,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.21.3/epicpanel-agent-v1.21.3-linux-amd64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.22.0/epicpanel-agent-v1.22.0-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.21.3-linux-arm64",
-      "sha256": "129a90343a14765e2f9f7bc2fc80fc8f7bc9ec08d140e8ff90ceb533d7cd8e61",
+      "filename": "epicpanel-agent-v1.22.0-linux-arm64",
+      "sha256": "d9343ca6c36e20810e560d22c741e83038e6be17fafd4ac3adc3fc845d3072d0",
       "size": 12517538,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.21.3/epicpanel-agent-v1.21.3-linux-arm64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.22.0/epicpanel-agent-v1.22.0-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-18T15:33:18Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.21.3",
-  "revision": 1797607998,
+  "published_at": "2026-12-18T17:06:47Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.22.0",
+  "revision": 1797613607,
   "schema_version": 1,
-  "severity": "high",
+  "security_fixes": [
+    "Enforce API key scopes against each owner's live permissions and isolate idempotency records by API key scope",
+    "Trust forwarded client IP headers only from configured reverse proxies, preserving API key IP restrictions against spoofing"
+  ],
+  "severity": "normal",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-18T15:33:18Z",
-    "value": "lX8rEPS5fBMIKkjLm0nYOg3XzbF4rrHGA135wlP0u/nkx2s50xgWNKaXzJcYT3tJ/Oc9BzQwe+IWRuIaW5xVDQ=="
+    "signed_at": "2026-12-18T17:06:47Z",
+    "value": "uz7PsbyEUJupzt6SmkTNpUJfi5pobTkzMmwzQLm7Bu1MQUOZ8jbEHi5nckWjVREgfjsyag1/tSqNXI4u9eXVBQ=="
   },
-  "summary": "Fix Nginx website suspension failures on missing log directories and roll back website status when disable jobs fail or time out.",
-  "version": "1.21.3"
+  "summary": "Add the versioned public REST API ecosystem with scoped API keys, signed webhooks, generated OpenAPI documentation, and in-panel API key management.",
+  "version": "1.22.0"
 }

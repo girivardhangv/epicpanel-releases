@@ -1,38 +1,48 @@
 {
   "bug_fixes": [
-    "Create missing Nginx access and error log directories safely with tenant ownership before staging or validating vhosts, and preserve AppBaseDir and HostingAccount metadata in suspension payloads so Nginx config tests no longer fail with missing logs/<site>-access.log paths",
-    "Restore the previous website status when disable_website jobs report failure or timeout instead of leaving websites stuck as disabled while the active vhost continues serving"
+    "Restrict the agent WebSocket upgrade endpoint to HTTP GET",
+    "Fail closed when an idempotency reservation cannot be stored and preserve complete request bodies for large idempotent uploads"
   ],
   "channel": "stable",
-  "expires_at": "2027-03-18T15:33:28Z",
+  "expires_at": "2027-03-18T17:07:03Z",
+  "features": [
+    "Expose EpicPanel management operations through the versioned /api/v1 REST API and publish a router-synchronized OpenAPI specification with self-hosted Swagger UI",
+    "Add owner-bound API keys with hashed secrets, granular permission scopes, expiration, IP/CIDR allowlists, per-key rate limits, last-used metadata, rotation, and immediate revocation",
+    "Add signed outbound webhooks with SSRF-safe delivery, retry scheduling, delivery inspection, and replay controls",
+    "Add API key management to account security and administrator settings"
+  ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-v1.21.3-linux-amd64.tar.gz",
-      "sha256": "d9dad00889d3539b36c142ecbb36334324911fc74ad33d7283eeb4c1e250e911",
-      "size": 27757004,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.21.3/epicpanel-v1.21.3-linux-amd64.tar.gz"
+      "filename": "epicpanel-v1.22.0-linux-amd64.tar.gz",
+      "sha256": "7ad6ea610770f34913e6db72301dc204b4f2359c94cfdbe191c9c352c4746ea0",
+      "size": 28494864,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.22.0/epicpanel-v1.22.0-linux-amd64.tar.gz"
     },
     "linux-arm64": {
-      "filename": "epicpanel-v1.21.3-linux-arm64.tar.gz",
-      "sha256": "8619965ca247105d3d8d0d5ea510d81a9f4ba5014d133ace6a41ed628356a5c5",
-      "size": 26026002,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.21.3/epicpanel-v1.21.3-linux-arm64.tar.gz"
+      "filename": "epicpanel-v1.22.0-linux-arm64.tar.gz",
+      "sha256": "df40eb6212a7e2cd06ad986b6b92b691f8d46fa926b7b4c5c89fbad5ae78d686",
+      "size": 26729244,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.22.0/epicpanel-v1.22.0-linux-arm64.tar.gz"
     }
   },
   "product": "epicpanel",
   "provider": "github-releases",
-  "published_at": "2026-12-18T15:33:28Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.21.3",
-  "revision": 1797608008,
+  "published_at": "2026-12-18T17:07:03Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.22.0",
+  "revision": 1797613623,
   "schema_version": 1,
-  "severity": "high",
+  "security_fixes": [
+    "Enforce API key scopes against each owner's live permissions and isolate idempotency records by API key scope",
+    "Trust forwarded client IP headers only from configured reverse proxies, preserving API key IP restrictions against spoofing"
+  ],
+  "severity": "normal",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-18T15:33:28Z",
-    "value": "NIoTEQ2U/mUTK4v+bIPlbb0uIYhsk+MWdbuEYGVUFpF2vNWSUrTLwOEEg+f611dEBC6z11gAA1FCfwfHZxGpAQ=="
+    "signed_at": "2026-12-18T17:07:03Z",
+    "value": "UtmMhFQyAJpXkyBRUX4eMo/2IQTTI2YTLiGrn5zeqRBsn9tuVyGdYUqNDIoUsRjqjI4J5P3BSVxrkr0FbpDxBA=="
   },
-  "summary": "Fix Nginx website suspension failures on missing log directories and roll back website status when disable jobs fail or time out.",
-  "version": "1.21.3"
+  "summary": "Add the versioned public REST API ecosystem with scoped API keys, signed webhooks, generated OpenAPI documentation, and in-panel API key management.",
+  "version": "1.22.0"
 }
