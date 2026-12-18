@@ -1,48 +1,38 @@
 {
   "bug_fixes": [
-    "Prevent cmd.Run() and CombinedOutput() from deadlocking indefinitely past context timeout when grandchild build or download processes keep stdout/stderr pipes open",
-    "Decouple agent job execution context and job_result delivery from transient WebSocket connection disconnects and preserve queued job_result envelopes across reconnects",
-    "Make managed language runtime install lock acquisition (acquireLock) and HTTP transport Dial/TLS/ResponseHeader timeouts context-aware and bounded",
-    "Remove redundant go mod download all and duplicate post-tidy go mod download steps when resolving Go dependencies and missing go.sum checksums"
+    "Create missing Nginx access and error log directories safely with tenant ownership before staging or validating vhosts, and preserve AppBaseDir and HostingAccount metadata in suspension payloads so Nginx config tests no longer fail with missing logs/<site>-access.log paths",
+    "Restore the previous website status when disable_website jobs report failure or timeout instead of leaving websites stuck as disabled while the active vhost continues serving"
   ],
   "channel": "stable",
-  "expires_at": "2027-03-16T14:42:22Z",
-  "features": [
-    "Add periodic stale/timed-out running job reaper in the API dispatcher (every 30s) that marks orphaned jobs failed, updates Redis status, wakes pending callers, and triggers application completion hooks so failed deploys transition cleanly out of deploying",
-    "Extend web UI job polling timeout for application deployments to 6 minutes so cold runtime installs and Go compilations complete cleanly or surface final diagnostics"
-  ],
+  "expires_at": "2027-03-18T15:33:18Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.21.2-linux-amd64",
-      "sha256": "666a7ccf824bc0a13de9c75477834187c7dfaed2f3b727a928805d5154c40704",
+      "filename": "epicpanel-agent-v1.21.3-linux-amd64",
+      "sha256": "5c4e143c4f611d281ddfd04bc2e885501f9c9b77340d95397eb8d483521b4396",
       "size": 13656226,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.21.2/epicpanel-agent-v1.21.2-linux-amd64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.21.3/epicpanel-agent-v1.21.3-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.21.2-linux-arm64",
-      "sha256": "5db1c7193182a0498f939a23acfcad4e49f8244d265a882fb670e6f9fa8dfc21",
+      "filename": "epicpanel-agent-v1.21.3-linux-arm64",
+      "sha256": "129a90343a14765e2f9f7bc2fc80fc8f7bc9ec08d140e8ff90ceb533d7cd8e61",
       "size": 12517538,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.21.2/epicpanel-agent-v1.21.2-linux-arm64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.21.3/epicpanel-agent-v1.21.3-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-16T14:42:22Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.21.2",
-  "revision": 1797432142,
+  "published_at": "2026-12-18T15:33:18Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.21.3",
+  "revision": 1797607998,
   "schema_version": 1,
-  "security_fixes": [
-    "Enforce process-group isolation (Setpgid) and -pgid SIGKILL termination with WaitDelay on agent command execution and runtime health probes so hung child processes holding pipes cannot leak or stall job slots",
-    "Force GIT_TERMINAL_PROMPT=0 on Go dependency resolution and compilation to prevent interactive credential prompts or indefinite waits"
-  ],
   "severity": "high",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-16T14:42:22Z",
-    "value": "WeEalHctUgSSJ5ssxpvoJk4Vf9qY4CjGg2a6C51nmsEH10yDsFOCCJiT/pQoDAMdgiIaNa593i0MMMIHAbpVAQ=="
+    "signed_at": "2026-12-18T15:33:18Z",
+    "value": "lX8rEPS5fBMIKkjLm0nYOg3XzbF4rrHGA135wlP0u/nkx2s50xgWNKaXzJcYT3tJ/Oc9BzQwe+IWRuIaW5xVDQ=="
   },
-  "summary": "Eliminate >10 minute Go deployment hangs, enforce process-group timeout cancellation, preserve job results across WebSocket reconnects, and add periodic API stale-job recovery.",
-  "version": "1.21.2"
+  "summary": "Fix Nginx website suspension failures on missing log directories and roll back website status when disable jobs fail or time out.",
+  "version": "1.21.3"
 }
