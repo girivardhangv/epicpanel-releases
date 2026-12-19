@@ -1,42 +1,38 @@
 {
   "bug_fixes": [
-    "Stop and remove an account PHP-FPM master after its final website pool is deleted, while reloading it when other pools remain.",
-    "Build and validate managed Apache with mod_logio for exact HTTP byte accounting."
+    "Store managed runtime builds by semantic version and signed revision so Apache can update between builds that both report version 2.4.72.",
+    "Show installed runtime semantic versions and revisions accurately, and allow rollback between revisions of the same version."
   ],
   "channel": "beta",
-  "expires_at": "2027-03-19T09:47:22Z",
-  "features": [
-    "Keep Apache site configuration valid when the managed runtime does not yet provide mod_logio.",
-    "Enable request and response byte accounting when the managed Apache runtime includes mod_logio."
-  ],
+  "expires_at": "2027-03-19T10:30:16Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-v1.23.0-beta.2-linux-amd64.tar.gz",
-      "sha256": "d9caed74466fa63b0ee610076eb19affa8380c83e206f1c33e70297965ee2358",
-      "size": 28707194,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-beta.2/epicpanel-v1.23.0-beta.2-linux-amd64.tar.gz"
+      "filename": "epicpanel-v1.23.0-beta.3-linux-amd64.tar.gz",
+      "sha256": "6b8c791c07814bfd3f6fb7b793d884ca29fff34280b6afb96dd987bd789140d2",
+      "size": 28718577,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-beta.3/epicpanel-v1.23.0-beta.3-linux-amd64.tar.gz"
     },
     "linux-arm64": {
-      "filename": "epicpanel-v1.23.0-beta.2-linux-arm64.tar.gz",
-      "sha256": "64a4c7e2ce097ccfb8cde6b5dccc6e91ae0dcb0f5536d737e08779f97aaf0dcf",
-      "size": 26937286,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-beta.2/epicpanel-v1.23.0-beta.2-linux-arm64.tar.gz"
+      "filename": "epicpanel-v1.23.0-beta.3-linux-arm64.tar.gz",
+      "sha256": "d396b516b43c90cbbc3187fab8011f4794b4c20bc6fdb75b56ac984b1c6972e9",
+      "size": 26940369,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-beta.3/epicpanel-v1.23.0-beta.3-linux-arm64.tar.gz"
     }
   },
   "product": "epicpanel",
   "provider": "github-releases",
-  "published_at": "2026-12-19T09:47:22Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.23.0-beta.2",
-  "revision": 1797673642,
+  "published_at": "2026-12-19T10:30:16Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.23.0-beta.3",
+  "revision": 1797676216,
   "schema_version": 1,
   "severity": "high",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-19T09:47:22Z",
-    "value": "TiWXjkkcAn3dG8U43m1SQw2E9KSsC9q+8lya0P/CGku7AaRTnlQNI6JfAUEyQUwHjIFmGWuGmIw7BiVbW/iHAw=="
+    "signed_at": "2026-12-19T10:30:16Z",
+    "value": "d8EQnRNcxb3S2nO5vzWjI7L111erCJtNySRSf+p8v+0vvW2NyHLCuqH6NeOY/OdnvD1XNYQG0UGQqAkIlm9TBQ=="
   },
-  "summary": "Fix Apache and PHP-FPM regressions in the account accounting beta.",
-  "version": "1.23.0-beta.2"
+  "summary": "Allow managed runtimes to install newer signed revisions of the same upstream version.",
+  "version": "1.23.0-beta.3"
 }
