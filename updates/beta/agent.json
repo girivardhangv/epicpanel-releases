@@ -1,44 +1,42 @@
 {
   "bug_fixes": [
-    "Validate OpenLiteSpeed access-log configuration and require exact incoming and outgoing byte fields.",
-    "Avoid double-counting proxy backend traffic and prevent unavailable logs from being reported as zero usage."
+    "Stop and remove an account PHP-FPM master after its final website pool is deleted, while reloading it when other pools remain.",
+    "Build and validate managed Apache with mod_logio for exact HTTP byte accounting."
   ],
   "channel": "beta",
-  "expires_at": "2027-03-19T09:13:58Z",
+  "expires_at": "2027-03-19T09:47:12Z",
   "features": [
-    "Apply account CPU, memory, process, disk, and inode limits with OS-backed enforcement reporting.",
-    "Track HTTP bandwidth accounting through configuration validation, traffic observation, verification, and degraded states.",
-    "Expose account enforcement, usage, quota policy, and administrator override state through the API.",
-    "Attribute bandwidth to website access logs and preserve monthly totals when accounting logs are unavailable."
+    "Keep Apache site configuration valid when the managed runtime does not yet provide mod_logio.",
+    "Enable request and response byte accounting when the managed Apache runtime includes mod_logio."
   ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.23.0-beta.1-linux-amd64",
-      "sha256": "1eb61a60ad4db71ac50a798a0d6ed0f6185fc4db89a8734e7cd596dd41ebee9b",
-      "size": 13856930,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-beta.1/epicpanel-agent-v1.23.0-beta.1-linux-amd64"
+      "filename": "epicpanel-agent-v1.23.0-beta.2-linux-amd64",
+      "sha256": "15ab96e9c675df84734362cbe3774907d5736ede71bf250b85d188c26d1c7ee5",
+      "size": 13861026,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-beta.2/epicpanel-agent-v1.23.0-beta.2-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.23.0-beta.1-linux-arm64",
-      "sha256": "acfe1842480ae3f7cf341a90dbb1403041c30affd89e6daa81544c8eb57f8275",
+      "filename": "epicpanel-agent-v1.23.0-beta.2-linux-arm64",
+      "sha256": "ddd3847a451d5f5144eb0a9e207ab94c6447bca07cbfc949eb1dd81b2b451756",
       "size": 12648610,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-beta.1/epicpanel-agent-v1.23.0-beta.1-linux-arm64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-beta.2/epicpanel-agent-v1.23.0-beta.2-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-19T09:13:58Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.23.0-beta.1",
-  "revision": 1797671638,
+  "published_at": "2026-12-19T09:47:12Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.23.0-beta.2",
+  "revision": 1797673632,
   "schema_version": 1,
-  "severity": "normal",
+  "severity": "high",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-19T09:13:58Z",
-    "value": "HgzHPDasAIAGDBAlYyrJuAA4DZAcAWmP0FmkXC9Oeeg0Os3ZOZ6c8jz1L7+suNwlYYLyPIMIfXEg2nr4NfalBw=="
+    "signed_at": "2026-12-19T09:47:12Z",
+    "value": "Duj3+mtcLSqgNA4K7/tEw5O8eZPiMYb0n2CJBEUAhp8kPKWARux0pLmkbQ/a3X7sfms1iqK08LBxqxXBlkZxBw=="
   },
-  "summary": "Account-scoped quotas and verifiable HTTP bandwidth accounting",
-  "version": "1.23.0-beta.1"
+  "summary": "Fix Apache and PHP-FPM regressions in the account accounting beta.",
+  "version": "1.23.0-beta.2"
 }
