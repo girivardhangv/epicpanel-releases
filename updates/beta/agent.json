@@ -1,31 +1,44 @@
 {
+  "bug_fixes": [
+    "Validate OpenLiteSpeed access-log configuration and require exact incoming and outgoing byte fields.",
+    "Avoid double-counting proxy backend traffic and prevent unavailable logs from being reported as zero usage."
+  ],
   "channel": "beta",
-  "expires_at": "2027-03-06T18:46:42Z",
+  "expires_at": "2027-03-19T09:13:58Z",
+  "features": [
+    "Apply account CPU, memory, process, disk, and inode limits with OS-backed enforcement reporting.",
+    "Track HTTP bandwidth accounting through configuration validation, traffic observation, verification, and degraded states.",
+    "Expose account enforcement, usage, quota policy, and administrator override state through the API.",
+    "Attribute bandwidth to website access logs and preserve monthly totals when accounting logs are unavailable."
+  ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.0.3-beta.1-linux-amd64",
-      "sha256": "01b0b507d342d85a6ecdc7c883a3fac01fbd18d95aca5af7e1c1ae6cbc07709c",
-      "size": 11387042,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.0.3-beta.1/epicpanel-agent-v1.0.3-beta.1-linux-amd64"
+      "filename": "epicpanel-agent-v1.23.0-beta.1-linux-amd64",
+      "sha256": "1eb61a60ad4db71ac50a798a0d6ed0f6185fc4db89a8734e7cd596dd41ebee9b",
+      "size": 13856930,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-beta.1/epicpanel-agent-v1.23.0-beta.1-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.0.3-beta.1-linux-arm64",
-      "sha256": "29e1a63dc6f7a01fb4b58a61766e680c8c9b94932c6ff532570103159097a5ad",
-      "size": 10551458,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.0.3-beta.1/epicpanel-agent-v1.0.3-beta.1-linux-arm64"
+      "filename": "epicpanel-agent-v1.23.0-beta.1-linux-arm64",
+      "sha256": "acfe1842480ae3f7cf341a90dbb1403041c30affd89e6daa81544c8eb57f8275",
+      "size": 12648610,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-beta.1/epicpanel-agent-v1.23.0-beta.1-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-06T18:46:42Z",
-  "revision": 1796582802,
+  "published_at": "2026-12-19T09:13:58Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.23.0-beta.1",
+  "revision": 1797671638,
   "schema_version": 1,
+  "severity": "normal",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-06T18:46:42Z",
-    "value": "lYNgCaVkD2GDdyKdZXb2kQpzHzxy2K6PZNezDavZqZzztyjz/qHeJ2XthdrNvRU6rTl3tCfjrKObsszI75eRCg=="
+    "signed_at": "2026-12-19T09:13:58Z",
+    "value": "HgzHPDasAIAGDBAlYyrJuAA4DZAcAWmP0FmkXC9Oeeg0Os3ZOZ6c8jz1L7+suNwlYYLyPIMIfXEg2nr4NfalBw=="
   },
-  "version": "1.0.3-beta.1"
+  "summary": "Account-scoped quotas and verifiable HTTP bandwidth accounting",
+  "version": "1.23.0-beta.1"
 }
