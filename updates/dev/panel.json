@@ -1,42 +1,42 @@
 {
   "bug_fixes": [
-    "Fixed mobile navigation visibility and linked node selection to dashboard telemetry"
+    "Normalized select inputs and tightened modal and card layouts across management pages"
   ],
   "channel": "dev",
-  "expires_at": "2027-03-20T07:35:09Z",
+  "expires_at": "2027-03-20T12:03:42Z",
   "features": [
-    "Responsive role-aware navigation",
-    "Live node telemetry overview",
-    "Refreshed operational dashboard and quick search"
+    "Unified page headers across all control plane pages",
+    "Compact consistent form controls, badges, and spacing",
+    "Refined role dashboards, navigation shell, and customer portal views"
   ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-v1.23.0-dev.3-linux-amd64.tar.gz",
-      "sha256": "56aa37577efe6794e535b138cce0e0fb47e9cf0a6d80408acf96ed03cce10ffb",
-      "size": 28499762,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.3/epicpanel-v1.23.0-dev.3-linux-amd64.tar.gz"
+      "filename": "epicpanel-v1.23.0-dev.4-linux-amd64.tar.gz",
+      "sha256": "c731c6c02e7b7248c7c818206200944fd49f93ad0247a87a97d9d34655b28766",
+      "size": 28498421,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.4/epicpanel-v1.23.0-dev.4-linux-amd64.tar.gz"
     },
     "linux-arm64": {
-      "filename": "epicpanel-v1.23.0-dev.3-linux-arm64.tar.gz",
-      "sha256": "bfdcb3ece801b87c1eac461b4cdc34be52881eccbb39af574486d80964787f12",
-      "size": 26734287,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.3/epicpanel-v1.23.0-dev.3-linux-arm64.tar.gz"
+      "filename": "epicpanel-v1.23.0-dev.4-linux-arm64.tar.gz",
+      "sha256": "b7cd73945cbd7a95b6a0a8f54153b60e0fcb26abceb988f1fac1dfc05afdb64e",
+      "size": 26733156,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.4/epicpanel-v1.23.0-dev.4-linux-arm64.tar.gz"
     }
   },
   "product": "epicpanel",
   "provider": "github-releases",
-  "published_at": "2026-12-20T07:35:09Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.23.0-dev.3",
-  "revision": 1797752108,
+  "published_at": "2026-12-20T12:03:42Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.23.0-dev.4",
+  "revision": 1797768222,
   "schema_version": 1,
   "severity": "recommended",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-20T07:35:09Z",
-    "value": "Kz1tSlHYQrS0oOmdSMZq5KDVAhWxmJA8dnMKatOJ2JdF5uP7/23Zq1Gy8MORoIF6SfwCiFFg9wI8f23BAt2+Dw=="
+    "signed_at": "2026-12-20T12:03:42Z",
+    "value": "ug+zz6NE9tzJq80qLAerLz31x48VLfwmfZD3GP4tjw3nCue+pNmyzfT4uz5c/mZ8nt5aQCYxS1kB0n8zVF/TBQ=="
   },
-  "summary": "Redesigned EpicPanel control plane UI",
-  "version": "1.23.0-dev.3"
+  "summary": "Polished EpicPanel control plane UI with unified page headers and compact controls",
+  "version": "1.23.0-dev.4"
 }

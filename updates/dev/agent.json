@@ -1,42 +1,42 @@
 {
   "bug_fixes": [
-    "Fixed mobile navigation visibility and linked node selection to dashboard telemetry"
+    "Normalized select inputs and tightened modal and card layouts across management pages"
   ],
   "channel": "dev",
-  "expires_at": "2027-03-20T07:34:58Z",
+  "expires_at": "2027-03-20T12:03:32Z",
   "features": [
-    "Responsive role-aware navigation",
-    "Live node telemetry overview",
-    "Refreshed operational dashboard and quick search"
+    "Unified page headers across all control plane pages",
+    "Compact consistent form controls, badges, and spacing",
+    "Refined role dashboards, navigation shell, and customer portal views"
   ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.23.0-dev.3-linux-amd64",
-      "sha256": "04a6cef34ad755cd2397743c7d6920eb4d7412af00a11c1c5726895ff52af298",
+      "filename": "epicpanel-agent-v1.23.0-dev.4-linux-amd64",
+      "sha256": "67d5e1627194d8ddda83fe9472976f7ce692df56ba7169a5282c40e291408095",
       "size": 13656226,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.3/epicpanel-agent-v1.23.0-dev.3-linux-amd64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.4/epicpanel-agent-v1.23.0-dev.4-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.23.0-dev.3-linux-arm64",
-      "sha256": "d49e8ded5fa62c7adcac0dd1d60818fc76b88cdd5ad92fc042106be4bcca7c49",
+      "filename": "epicpanel-agent-v1.23.0-dev.4-linux-arm64",
+      "sha256": "cf360edf38e85a67fd107bbc13def1963fe4483066a19b3259518ef205f9e2ad",
       "size": 12517538,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.3/epicpanel-agent-v1.23.0-dev.3-linux-arm64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.4/epicpanel-agent-v1.23.0-dev.4-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-20T07:34:58Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.23.0-dev.3",
-  "revision": 1797752098,
+  "published_at": "2026-12-20T12:03:32Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.23.0-dev.4",
+  "revision": 1797768212,
   "schema_version": 1,
   "severity": "recommended",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-20T07:34:58Z",
-    "value": "HO4oC9lz0pQkh2MsylGW+Y1utkVZzOZaTpXy5z6nsuCk/67lKNLSWFqODDbJMBKUd2dsxazUxFUtJT8MtInYCw=="
+    "signed_at": "2026-12-20T12:03:32Z",
+    "value": "0RsvrB3kTU5LzJUprWffAaLfl0IHjLIddZmW8QgilrkO/Ik+usDL6WF8FKpdvUlVhWtllLMnIRiq8LyawiylCw=="
   },
-  "summary": "Redesigned EpicPanel control plane UI",
-  "version": "1.23.0-dev.3"
+  "summary": "Polished EpicPanel control plane UI with unified page headers and compact controls",
+  "version": "1.23.0-dev.4"
 }
