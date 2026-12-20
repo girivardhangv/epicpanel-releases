@@ -1,31 +1,48 @@
 {
+  "bug_fixes": [
+    "Validate OpenLiteSpeed access-log configuration and require exact incoming and outgoing byte fields.",
+    "Avoid double-counting proxy backend traffic and prevent unavailable logs from being reported as zero usage.",
+    "Keep Apache site configuration valid when mod_logio is unavailable, and enable byte accounting when it is present.",
+    "Stop and remove an account PHP-FPM master after its final website pool is deleted, while reloading it when other pools remain.",
+    "Show installed runtime semantic versions and revisions accurately, and allow rollback between revisions of the same version."
+  ],
   "channel": "dev",
-  "expires_at": "2027-03-06T18:40:12Z",
+  "expires_at": "2027-03-20T05:28:49Z",
+  "features": [
+    "Apply account CPU, memory, process, disk, and inode limits with OS-backed enforcement reporting.",
+    "Track HTTP bandwidth accounting through configuration validation, traffic observation, verification, and degraded states.",
+    "Expose account enforcement, usage, quota policy, and administrator override state through the API.",
+    "Attribute bandwidth to website access logs and preserve monthly totals when accounting logs are unavailable.",
+    "Allow managed runtimes to install newer signed revisions of the same upstream version."
+  ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-v1.0.3-dev.1-linux-amd64.tar.gz",
-      "sha256": "bdf4a6c2161aff1a8d6925cbdddce250dcf0a53af553cf04acb687e2e7a64ba5",
-      "size": 25334514,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.0.3-dev.1/epicpanel-v1.0.3-dev.1-linux-amd64.tar.gz"
+      "filename": "epicpanel-v1.23.0-dev.1-linux-amd64.tar.gz",
+      "sha256": "b2b2846f86fbe735ea48eabda0956935fe54ba986470dbbac78f6f1e5955e5ed",
+      "size": 28718657,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.1/epicpanel-v1.23.0-dev.1-linux-amd64.tar.gz"
     },
     "linux-arm64": {
-      "filename": "epicpanel-v1.0.3-dev.1-linux-arm64.tar.gz",
-      "sha256": "cf03f4510dcb6d4dc136296912a909e803a53168015f3e8b85c524a8d9498276",
-      "size": 23685769,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.0.3-dev.1/epicpanel-v1.0.3-dev.1-linux-arm64.tar.gz"
+      "filename": "epicpanel-v1.23.0-dev.1-linux-arm64.tar.gz",
+      "sha256": "dca16d4210b991ee8c1ab113c5a6637bedcb1ea4c57f27662a822efa164abf76",
+      "size": 26940183,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.1/epicpanel-v1.23.0-dev.1-linux-arm64.tar.gz"
     }
   },
   "product": "epicpanel",
   "provider": "github-releases",
-  "published_at": "2026-12-06T18:40:12Z",
-  "revision": 1796582411,
+  "published_at": "2026-12-20T05:28:49Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.23.0-dev.1",
+  "revision": 1797744529,
   "schema_version": 1,
+  "severity": "normal",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-06T18:40:12Z",
-    "value": "4Mk1V8pPh3D5A0z6YfP4F5GY+VeSsWonu3OUEwxaNwKiNsjPqpspHWhO5MJ66So+FI9xPvOQG5W2IKgxQv3uBw=="
+    "signed_at": "2026-12-20T05:28:49Z",
+    "value": "M+dowaJ3bClIm4sgWa26DUMU0JRHL2gV5JZaCDDtahVhMA+ttFj68FCLmYwd86anN9djcLhYNw3vR4ktCxknCA=="
   },
-  "version": "1.0.3-dev.1"
+  "summary": "Dev preview of verified account quotas, HTTP bandwidth accounting, and managed runtime reliability fixes.",
+  "version": "1.23.0-dev.1"
 }

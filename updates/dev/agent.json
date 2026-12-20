@@ -1,31 +1,48 @@
 {
+  "bug_fixes": [
+    "Validate OpenLiteSpeed access-log configuration and require exact incoming and outgoing byte fields.",
+    "Avoid double-counting proxy backend traffic and prevent unavailable logs from being reported as zero usage.",
+    "Keep Apache site configuration valid when mod_logio is unavailable, and enable byte accounting when it is present.",
+    "Stop and remove an account PHP-FPM master after its final website pool is deleted, while reloading it when other pools remain.",
+    "Show installed runtime semantic versions and revisions accurately, and allow rollback between revisions of the same version."
+  ],
   "channel": "dev",
-  "expires_at": "2027-03-06T18:39:18Z",
+  "expires_at": "2027-03-20T05:28:40Z",
+  "features": [
+    "Apply account CPU, memory, process, disk, and inode limits with OS-backed enforcement reporting.",
+    "Track HTTP bandwidth accounting through configuration validation, traffic observation, verification, and degraded states.",
+    "Expose account enforcement, usage, quota policy, and administrator override state through the API.",
+    "Attribute bandwidth to website access logs and preserve monthly totals when accounting logs are unavailable.",
+    "Allow managed runtimes to install newer signed revisions of the same upstream version."
+  ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.0.3-dev.1-linux-amd64",
-      "sha256": "3aae4cf46c243ca926efb0ea1e6122bb36adc0c5884b392431b37ebcb21a74d2",
-      "size": 11387042,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.0.3-dev.1/epicpanel-agent-v1.0.3-dev.1-linux-amd64"
+      "filename": "epicpanel-agent-v1.23.0-dev.1-linux-amd64",
+      "sha256": "6f1974ddf2bd3f6507c383bb53693aa24974d8663dd34d01f610019e8e483ff8",
+      "size": 13865122,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.1/epicpanel-agent-v1.23.0-dev.1-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.0.3-dev.1-linux-arm64",
-      "sha256": "113cb1f75b254ea5bd4189115980d556398b7c831487dbc4846dc9aed417b9b7",
-      "size": 10551458,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.0.3-dev.1/epicpanel-agent-v1.0.3-dev.1-linux-arm64"
+      "filename": "epicpanel-agent-v1.23.0-dev.1-linux-arm64",
+      "sha256": "4b4785d51d74580a611f590f6041a19107566771f765612fced4b5ef38208cce",
+      "size": 12648610,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.1/epicpanel-agent-v1.23.0-dev.1-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-06T18:39:18Z",
-  "revision": 1796582358,
+  "published_at": "2026-12-20T05:28:40Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.23.0-dev.1",
+  "revision": 1797744520,
   "schema_version": 1,
+  "severity": "normal",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-06T18:39:18Z",
-    "value": "pg9+DYDwKePyS7gRkzVf3YONfOXafXkCsNJxr8H4MhYfQicGQ3mrgZCpqgqIrvIOQsD4meZ0ScQDla2TDQKhAg=="
+    "signed_at": "2026-12-20T05:28:40Z",
+    "value": "HsrAeXHW7q13PbRsi57+WszH+5m2Re84yVrt5g1iU/fNf44LPvhq81D4iM7mMWvGK0MzlHxu7D6zjXJmNiemBA=="
   },
-  "version": "1.0.3-dev.1"
+  "summary": "Dev preview of verified account quotas, HTTP bandwidth accounting, and managed runtime reliability fixes.",
+  "version": "1.23.0-dev.1"
 }
