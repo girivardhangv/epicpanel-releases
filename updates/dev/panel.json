@@ -1,39 +1,42 @@
 {
   "bug_fixes": [
-    "Restore the v1.22.0 website deployment and managed PHP-FPM pool behavior so PHP sites are served instead of returning Bad Gateway.",
-    "Restore SSL certificate dashboard visibility for certificates that are already issued and deployed.",
-    "Remove the unverified account-scoped quota, isolation, and HTTP bandwidth accounting changes from the preview build."
+    "Fixed mobile navigation visibility and linked node selection to dashboard telemetry"
   ],
   "channel": "dev",
-  "expires_at": "2027-03-20T06:18:32Z",
+  "expires_at": "2027-03-20T07:35:09Z",
+  "features": [
+    "Responsive role-aware navigation",
+    "Live node telemetry overview",
+    "Refreshed operational dashboard and quick search"
+  ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-v1.23.0-dev.2-linux-amd64.tar.gz",
-      "sha256": "7cf6153a9b38bb37bbc486838d6a80b80d99a5841e8b105708b1351bc9544320",
-      "size": 28494326,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.2/epicpanel-v1.23.0-dev.2-linux-amd64.tar.gz"
+      "filename": "epicpanel-v1.23.0-dev.3-linux-amd64.tar.gz",
+      "sha256": "56aa37577efe6794e535b138cce0e0fb47e9cf0a6d80408acf96ed03cce10ffb",
+      "size": 28499762,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.3/epicpanel-v1.23.0-dev.3-linux-amd64.tar.gz"
     },
     "linux-arm64": {
-      "filename": "epicpanel-v1.23.0-dev.2-linux-arm64.tar.gz",
-      "sha256": "40f1077f8f8c634a378b8ac09c2cdd573bca04325bb7140f437f9eeea189d03b",
-      "size": 26729099,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.2/epicpanel-v1.23.0-dev.2-linux-arm64.tar.gz"
+      "filename": "epicpanel-v1.23.0-dev.3-linux-arm64.tar.gz",
+      "sha256": "bfdcb3ece801b87c1eac461b4cdc34be52881eccbb39af574486d80964787f12",
+      "size": 26734287,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.3/epicpanel-v1.23.0-dev.3-linux-arm64.tar.gz"
     }
   },
   "product": "epicpanel",
   "provider": "github-releases",
-  "published_at": "2026-12-20T06:18:32Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.23.0-dev.2",
-  "revision": 1797747512,
+  "published_at": "2026-12-20T07:35:09Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.23.0-dev.3",
+  "revision": 1797752108,
   "schema_version": 1,
-  "severity": "normal",
+  "severity": "recommended",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-20T06:18:32Z",
-    "value": "GJM8kSCJvpIeZ8vj96kfKCRpJFw6CigrnzcoZ2t/FRDt/2tMSUDX8qYhFEmGEkG1Y/EElnQYftvVl/34b/uRAw=="
+    "signed_at": "2026-12-20T07:35:09Z",
+    "value": "Kz1tSlHYQrS0oOmdSMZq5KDVAhWxmJA8dnMKatOJ2JdF5uP7/23Zq1Gy8MORoIF6SfwCiFFg9wI8f23BAt2+Dw=="
   },
-  "summary": "Roll back the v1.23.0 account isolation and accounting preview after website deployment and PHP-FPM regressions.",
-  "version": "1.23.0-dev.2"
+  "summary": "Redesigned EpicPanel control plane UI",
+  "version": "1.23.0-dev.3"
 }
