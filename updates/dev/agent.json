@@ -1,48 +1,39 @@
 {
   "bug_fixes": [
-    "Validate OpenLiteSpeed access-log configuration and require exact incoming and outgoing byte fields.",
-    "Avoid double-counting proxy backend traffic and prevent unavailable logs from being reported as zero usage.",
-    "Keep Apache site configuration valid when mod_logio is unavailable, and enable byte accounting when it is present.",
-    "Stop and remove an account PHP-FPM master after its final website pool is deleted, while reloading it when other pools remain.",
-    "Show installed runtime semantic versions and revisions accurately, and allow rollback between revisions of the same version."
+    "Restore the v1.22.0 website deployment and managed PHP-FPM pool behavior so PHP sites are served instead of returning Bad Gateway.",
+    "Restore SSL certificate dashboard visibility for certificates that are already issued and deployed.",
+    "Remove the unverified account-scoped quota, isolation, and HTTP bandwidth accounting changes from the preview build."
   ],
   "channel": "dev",
-  "expires_at": "2027-03-20T05:28:40Z",
-  "features": [
-    "Apply account CPU, memory, process, disk, and inode limits with OS-backed enforcement reporting.",
-    "Track HTTP bandwidth accounting through configuration validation, traffic observation, verification, and degraded states.",
-    "Expose account enforcement, usage, quota policy, and administrator override state through the API.",
-    "Attribute bandwidth to website access logs and preserve monthly totals when accounting logs are unavailable.",
-    "Allow managed runtimes to install newer signed revisions of the same upstream version."
-  ],
+  "expires_at": "2027-03-20T06:18:22Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.23.0-dev.1-linux-amd64",
-      "sha256": "6f1974ddf2bd3f6507c383bb53693aa24974d8663dd34d01f610019e8e483ff8",
-      "size": 13865122,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.1/epicpanel-agent-v1.23.0-dev.1-linux-amd64"
+      "filename": "epicpanel-agent-v1.23.0-dev.2-linux-amd64",
+      "sha256": "c32b0645fda56840c7d9ccb11d76fe1e3105e3323da7b641d5aa68a3feb8f51b",
+      "size": 13656226,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.2/epicpanel-agent-v1.23.0-dev.2-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.23.0-dev.1-linux-arm64",
-      "sha256": "4b4785d51d74580a611f590f6041a19107566771f765612fced4b5ef38208cce",
-      "size": 12648610,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.1/epicpanel-agent-v1.23.0-dev.1-linux-arm64"
+      "filename": "epicpanel-agent-v1.23.0-dev.2-linux-arm64",
+      "sha256": "db3eef335d9421fe48b1eed9c92b041c7ce3a4b9fbc3cca6fcf64ac209820963",
+      "size": 12517538,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0-dev.2/epicpanel-agent-v1.23.0-dev.2-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-20T05:28:40Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.23.0-dev.1",
-  "revision": 1797744520,
+  "published_at": "2026-12-20T06:18:22Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.23.0-dev.2",
+  "revision": 1797747502,
   "schema_version": 1,
   "severity": "normal",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-20T05:28:40Z",
-    "value": "HsrAeXHW7q13PbRsi57+WszH+5m2Re84yVrt5g1iU/fNf44LPvhq81D4iM7mMWvGK0MzlHxu7D6zjXJmNiemBA=="
+    "signed_at": "2026-12-20T06:18:22Z",
+    "value": "fNG+oXp/90L9PJ36Ap1Rg7oktCT0vmZRNEXwTnjJs2fBzFKy1KJnev4fAkId0cAyHC565bIA34pGUdTbsHmTBA=="
   },
-  "summary": "Dev preview of verified account quotas, HTTP bandwidth accounting, and managed runtime reliability fixes.",
-  "version": "1.23.0-dev.1"
+  "summary": "Roll back the v1.23.0 account isolation and accounting preview after website deployment and PHP-FPM regressions.",
+  "version": "1.23.0-dev.2"
 }
