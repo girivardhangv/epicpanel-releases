@@ -1,58 +1,41 @@
 {
-  "bug_fixes": [
-    "Fix bandwidth accounting for rotated logs, incomplete log lines, ingress and egress byte fields, and duplicate backend access log counting in dual-stack web server modes",
-    "Fix App Installer completion hooks to log and retry failed status updates so installations do not remain stuck",
-    "Fix stale job recovery to invoke completion hooks so dependent applications, websites, and databases transition cleanly",
-    "Fix managed runtime systemd conditions to use ConditionFileIsExecutable and wait for worker readiness during panel installation",
-    "Fix SSL certificate listing duplicates and sorting, application certificate redeployment, and deployment progress metadata persistence",
-    "Fix worker scheduler quota suspension dispatch error handling and pending domain verification scheduling",
-    "Fix file rename to verify the source exists before creating destination directories and fix backup extraction base path handling"
-  ],
   "channel": "stable",
-  "expires_at": "2027-03-21T11:45:21Z",
+  "expires_at": "2027-03-21T13:28:32Z",
   "features": [
-    "Add SSL target discovery and automatic certificate synchronization for deployed Node.js, Python, and Go applications alongside websites, with opt-in HTTPS reverse proxy configuration",
-    "Add live account quota enforcement for disk and bandwidth with explicit plan limit semantics (-1 unlimited, 0 disabled, positive cap) and real-time suspension dispatch",
-    "Add automatic DNS verification on domain creation and update plus a periodic worker sweep using shared A/AAAA and wildcard checks",
-    "Add agent-to-panel job progress reporting across application deployments and framework app installations, with live deployment progress in the web console",
-    "Expand the file manager with multi-file upload, search and sorting, archive and image icons, inline editing safeguards, permission controls, and drag-and-drop",
-    "Add the standalone public marketing site, About page, installation and troubleshooting guides, static export, and AWS Amplify hosting configuration",
-    "Refresh the control plane UI with a modern sidebar and topbar, updated sign-in experience, unified page headers, stat cards, and redesigned Files, Nginx, SSL, and Software pages"
+    "Redesign the Software Manager with server selection, catalog refresh, summary statistics for installed packages, running services, available updates, and managed runtimes, plus tabbed Installed software, Software catalog, and Installation activity views",
+    "Add search, category and status filters, normalized version labels, brand icons with fallback initials, inline update actions, and Explore software recommendations to the installed software view",
+    "Consolidate software installation and management into dedicated modals for package settings, PHP runtimes and extensions, language runtimes, web server backend ports, and database tools with start, stop, restart, update, repair, rollback, and uninstall controls",
+    "Add software activity tracking that combines session actions with recent backend software jobs",
+    "Unify console typography around Inter with updated base font sizing and fallback stacks"
   ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.23.0-linux-amd64",
-      "sha256": "3bdb7b5dda8034a218afc2f911341460454ccbd52c4df18d593f494c52eaef89",
+      "filename": "epicpanel-agent-v1.24.0-linux-amd64",
+      "sha256": "5c409cf5700e7a517003919b35772e430a4ca2d910ea5f11fdb9003fdfdc16ad",
       "size": 13688994,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0/epicpanel-agent-v1.23.0-linux-amd64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.24.0/epicpanel-agent-v1.24.0-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.23.0-linux-arm64",
-      "sha256": "c8f6810ce22faf19fa1469928625add20161b88f8ce151c3c5b1e4a8bd717c1e",
+      "filename": "epicpanel-agent-v1.24.0-linux-arm64",
+      "sha256": "0e2d81121a8c5da83440cabc1191435f32533964948ed2a464efcb3c41a3d511",
       "size": 12517538,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0/epicpanel-agent-v1.23.0-linux-arm64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.24.0/epicpanel-agent-v1.24.0-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-21T11:45:21Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.23.0",
-  "revision": 1797853521,
+  "published_at": "2026-12-21T13:28:32Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.24.0",
+  "revision": 1797859712,
   "schema_version": 1,
-  "security_fixes": [
-    "Make HSTS opt-in per site, default forced_https to false, and avoid HSTS includeSubDomains lockouts on staging or self-signed certificates",
-    "Harden account file operations with hard-link refusal when running as root, path traversal and null-byte validation, UTF-8 text editor checks, existing permission preservation, and host path redaction in client-facing errors",
-    "Apply account CPU, memory, process, and I/O limits to runtime slices immediately and enforce memory swap caps for hosted applications",
-    "Validate DNS verification and certificate synchronization against owner-scoped resources and canonical server IP addresses"
-  ],
-  "severity": "high",
+  "severity": "normal",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-21T11:45:21Z",
-    "value": "UDDO7VZ3QlrUubfIiFAmqCHeY2yC1rgadYVYM/GgJhZLTjzgVOs3ySdoDzKquiU5CDRPPd3UkQCv+dTp9g2JAw=="
+    "signed_at": "2026-12-21T13:28:32Z",
+    "value": "i+c0YBljlwhn4c/R71aBa9tMTtedoneoghwTkA4A0OOc9Ht58Rb5D4q+nUj1Iwyiojb6hdMnUsDVBegmbnMqBg=="
   },
-  "summary": "Deliver SSL management for deployed applications, live quota enforcement and bandwidth accounting, automatic DNS verification, deployment progress reporting, hardened file management, and a refreshed control plane UI.",
-  "version": "1.23.0"
+  "summary": "Refresh the Software Manager with a modern dashboard layout, consolidated install and management modals, catalog discovery, and live installation activity.",
+  "version": "1.24.0"
 }
