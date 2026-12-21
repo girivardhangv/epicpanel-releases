@@ -1,48 +1,58 @@
 {
   "bug_fixes": [
-    "Restrict the agent WebSocket upgrade endpoint to HTTP GET",
-    "Fail closed when an idempotency reservation cannot be stored and preserve complete request bodies for large idempotent uploads"
+    "Fix bandwidth accounting for rotated logs, incomplete log lines, ingress and egress byte fields, and duplicate backend access log counting in dual-stack web server modes",
+    "Fix App Installer completion hooks to log and retry failed status updates so installations do not remain stuck",
+    "Fix stale job recovery to invoke completion hooks so dependent applications, websites, and databases transition cleanly",
+    "Fix managed runtime systemd conditions to use ConditionFileIsExecutable and wait for worker readiness during panel installation",
+    "Fix SSL certificate listing duplicates and sorting, application certificate redeployment, and deployment progress metadata persistence",
+    "Fix worker scheduler quota suspension dispatch error handling and pending domain verification scheduling",
+    "Fix file rename to verify the source exists before creating destination directories and fix backup extraction base path handling"
   ],
   "channel": "stable",
-  "expires_at": "2027-03-18T17:07:03Z",
+  "expires_at": "2027-03-21T11:45:33Z",
   "features": [
-    "Expose EpicPanel management operations through the versioned /api/v1 REST API and publish a router-synchronized OpenAPI specification with self-hosted Swagger UI",
-    "Add owner-bound API keys with hashed secrets, granular permission scopes, expiration, IP/CIDR allowlists, per-key rate limits, last-used metadata, rotation, and immediate revocation",
-    "Add signed outbound webhooks with SSRF-safe delivery, retry scheduling, delivery inspection, and replay controls",
-    "Add API key management to account security and administrator settings"
+    "Add SSL target discovery and automatic certificate synchronization for deployed Node.js, Python, and Go applications alongside websites, with opt-in HTTPS reverse proxy configuration",
+    "Add live account quota enforcement for disk and bandwidth with explicit plan limit semantics (-1 unlimited, 0 disabled, positive cap) and real-time suspension dispatch",
+    "Add automatic DNS verification on domain creation and update plus a periodic worker sweep using shared A/AAAA and wildcard checks",
+    "Add agent-to-panel job progress reporting across application deployments and framework app installations, with live deployment progress in the web console",
+    "Expand the file manager with multi-file upload, search and sorting, archive and image icons, inline editing safeguards, permission controls, and drag-and-drop",
+    "Add the standalone public marketing site, About page, installation and troubleshooting guides, static export, and AWS Amplify hosting configuration",
+    "Refresh the control plane UI with a modern sidebar and topbar, updated sign-in experience, unified page headers, stat cards, and redesigned Files, Nginx, SSL, and Software pages"
   ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-v1.22.0-linux-amd64.tar.gz",
-      "sha256": "7ad6ea610770f34913e6db72301dc204b4f2359c94cfdbe191c9c352c4746ea0",
-      "size": 28494864,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.22.0/epicpanel-v1.22.0-linux-amd64.tar.gz"
+      "filename": "epicpanel-v1.23.0-linux-amd64.tar.gz",
+      "sha256": "f87c5b0361d165a19eb470bc931c9a1c0768b7ae91c10e56b83284a6bc790e69",
+      "size": 28549282,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0/epicpanel-v1.23.0-linux-amd64.tar.gz"
     },
     "linux-arm64": {
-      "filename": "epicpanel-v1.22.0-linux-arm64.tar.gz",
-      "sha256": "df40eb6212a7e2cd06ad986b6b92b691f8d46fa926b7b4c5c89fbad5ae78d686",
-      "size": 26729244,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.22.0/epicpanel-v1.22.0-linux-arm64.tar.gz"
+      "filename": "epicpanel-v1.23.0-linux-arm64.tar.gz",
+      "sha256": "9a17ac85c86212910aa993ef8607597dc0398ddb3343be3af61c4927e1a333ce",
+      "size": 26781640,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.23.0/epicpanel-v1.23.0-linux-arm64.tar.gz"
     }
   },
   "product": "epicpanel",
   "provider": "github-releases",
-  "published_at": "2026-12-18T17:07:03Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.22.0",
-  "revision": 1797613623,
+  "published_at": "2026-12-21T11:45:33Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.23.0",
+  "revision": 1797853533,
   "schema_version": 1,
   "security_fixes": [
-    "Enforce API key scopes against each owner's live permissions and isolate idempotency records by API key scope",
-    "Trust forwarded client IP headers only from configured reverse proxies, preserving API key IP restrictions against spoofing"
+    "Make HSTS opt-in per site, default forced_https to false, and avoid HSTS includeSubDomains lockouts on staging or self-signed certificates",
+    "Harden account file operations with hard-link refusal when running as root, path traversal and null-byte validation, UTF-8 text editor checks, existing permission preservation, and host path redaction in client-facing errors",
+    "Apply account CPU, memory, process, and I/O limits to runtime slices immediately and enforce memory swap caps for hosted applications",
+    "Validate DNS verification and certificate synchronization against owner-scoped resources and canonical server IP addresses"
   ],
-  "severity": "normal",
+  "severity": "high",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-18T17:07:03Z",
-    "value": "UtmMhFQyAJpXkyBRUX4eMo/2IQTTI2YTLiGrn5zeqRBsn9tuVyGdYUqNDIoUsRjqjI4J5P3BSVxrkr0FbpDxBA=="
+    "signed_at": "2026-12-21T11:45:33Z",
+    "value": "McUjZFhlVVtbZSr6zfj+o4yCfsN4k2oDcjcZyoqMkpN8UVDdlPpdUNexiGhbTLjNotWVuvefFKtCOR6xxYIeAA=="
   },
-  "summary": "Add the versioned public REST API ecosystem with scoped API keys, signed webhooks, generated OpenAPI documentation, and in-panel API key management.",
-  "version": "1.22.0"
+  "summary": "Deliver SSL management for deployed applications, live quota enforcement and bandwidth accounting, automatic DNS verification, deployment progress reporting, hardened file management, and a refreshed control plane UI.",
+  "version": "1.23.0"
 }
