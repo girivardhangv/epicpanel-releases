@@ -1,47 +1,56 @@
 {
   "bug_fixes": [
-    "Preserve app base directories and panel URL metadata when website lifecycle jobs are dispatched by the agent",
-    "Create website log and document root directories with the correct ownership when updating or suspending sites",
-    "Prevent stale app base directory mappings when a website document root is changed outside the existing base directory"
+    "Preserve task limits, I/O weights, account slice placement, and resource inspection metadata when rolling back Node.js application deployments",
+    "Clean up authoritative account, website, application, and legacy resource slices and systemd drop-ins during workload and account deletion",
+    "Run scheduled account cron jobs inside the authoritative account cgroup and report account resource usage from the correct cgroup hierarchy",
+    "Report missing cgroups as present with nil metrics instead of zero usage and preserve resource policy and telemetry data across agent outages"
   ],
   "channel": "stable",
-  "expires_at": "2027-03-22T16:08:21Z",
+  "expires_at": "2027-03-22T18:50:30Z",
   "features": [
-    "Add configurable webroot (document root) selection during website creation and editing with path presets, resolved path previews, and home-directory-scoped path validation that supports relative paths",
-    "Redesign the Websites page with search and status filters, clickable domains, copyable webroot paths, wider create and edit dialogs, and automatic document root creation when webroots change",
-    "Add a Control Panel Address setting so generated website landing and suspension pages link directly to the configured panel URL",
-    "Refresh default and suspended website page templates with updated EpicPanel branding, embedded brand assets, and context-aware panel links",
-    "Update the control plane brand identity with EpicPanel logo and favicon assets across the sidebar, topbar, login, registration, and setup screens",
-    "Recognize the redesigned generated website landing page reliably during app installation and cleanup"
+    "Introduce strict Linux cgroup v2 and systemd slice isolation for control-plane services, shared infrastructure, hosting accounts, websites, and managed applications with dynamic node capacity detection and reserved memory and CPU budgets",
+    "Isolate each website's PHP-FPM master in a dedicated systemd service and slice with safe migration from legacy shared PHP-FPM pools, automatic rollback on startup failure, and preserved socket compatibility for Nginx, Apache, and OpenLiteSpeed",
+    "Enforce hard CPU, memory, swap, process, and I/O limits through cpu.max, memory.max/memory.high, pids.max, memory.swap.max, and io.max with parent/child policy validation and configurable infrastructure budget overrides",
+    "Add a 1-second cgroup v2 telemetry collector with CPU percentage delta calculation, memory, I/O, process, and PSI pressure sampling, bounded recent-sample rings, and aggregated historical rollups",
+    "Persist validated resource policies locally on each node and reconcile missing slices, drifted limits, stale service placement, and orphaned units every 30 seconds and on demand across agent restarts, reboots, and backend outages",
+    "Add resource kernel event detection for OOM kills, throttling, PSI pressure spikes, and reconciliation drift with persisted event history",
+    "Add the Resources & Isolation REST API, Server-Sent Events telemetry stream, and per-account, per-website, and per-application resource inspection and policy management endpoints with OpenAPI documentation",
+    "Add web console resource overview, live workload telemetry, resource policy dialogs, account and application resource controls, and expanded monitoring and website resource views",
+    "Center the sidebar brand header and reposition the mobile navigation close button"
   ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.25.0-linux-amd64",
-      "sha256": "427ac6ccdea96fff5d5573374934d9cd5272b3f6b24973f2323a0fd144767f12",
-      "size": 13717666,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.25.0/epicpanel-agent-v1.25.0-linux-amd64"
+      "filename": "epicpanel-agent-v1.26.0-linux-amd64",
+      "sha256": "af86f56b2c063b65707c17ee9cdb7b980006c8ecd90fc698625e143d6ba4000b",
+      "size": 13938850,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.26.0/epicpanel-agent-v1.26.0-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.25.0-linux-arm64",
-      "sha256": "7dfb2f39753a72972efe8c445beaaf373a5b03dbe686fd06c5754caa0d92d7fd",
-      "size": 12583074,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.25.0/epicpanel-agent-v1.25.0-linux-arm64"
+      "filename": "epicpanel-agent-v1.26.0-linux-arm64",
+      "sha256": "e5a7fcae67a22406f38a128372559b932971186a72e899688aca404d0821d2fb",
+      "size": 12779682,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.26.0/epicpanel-agent-v1.26.0-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-22T16:08:21Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.25.0",
-  "revision": 1797955701,
+  "published_at": "2026-12-22T18:50:30Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.26.0",
+  "revision": 1797965430,
   "schema_version": 1,
-  "severity": "normal",
+  "security_fixes": [
+    "Scope resource overview telemetry to resources visible to the requesting user and redact internal host paths and systemd/cgroup identifiers from API responses",
+    "Validate child website and application resource limits against parent account and website capacity before persisting or dispatching enforcement",
+    "Escape systemd slice name segments so usernames containing hyphens cannot create unintended slice nesting levels"
+  ],
+  "severity": "high",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-22T16:08:21Z",
-    "value": "meL37/yAi3kcIm2ESktZF+1F3m5JdcIum5WMOI2KbEH/CPhnhdlJPOmF0nNLkLwhGEIvPOsoDCvwig7uYNpmDA=="
+    "signed_at": "2026-12-22T18:50:30Z",
+    "value": "A/hhhV3Yl76SuTZcaPZY5xfKyYcQMmsQrQ1kL3Ks4OdF9sjnIIH44v62nr8OZCece/9UY6/migR5Uey5xX+LCw=="
   },
-  "summary": "Improve website management with configurable webroot paths, refreshed landing and suspended pages linked to the Control Panel, updated EpicPanel branding, and a configurable panel public URL.",
-  "version": "1.25.0"
+  "summary": "Introduce strict cgroup v2 resource isolation with per-account, per-website, and per-application systemd slices, hard CPU/memory/swap/PID/I/O enforcement, real-time telemetry, and resilient policy reconciliation across the API, agent, and web console.",
+  "version": "1.26.0"
 }
