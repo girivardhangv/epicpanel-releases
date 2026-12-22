@@ -1,41 +1,47 @@
 {
+  "bug_fixes": [
+    "Preserve app base directories and panel URL metadata when website lifecycle jobs are dispatched by the agent",
+    "Create website log and document root directories with the correct ownership when updating or suspending sites",
+    "Prevent stale app base directory mappings when a website document root is changed outside the existing base directory"
+  ],
   "channel": "stable",
-  "expires_at": "2027-03-21T13:28:32Z",
+  "expires_at": "2027-03-22T16:08:21Z",
   "features": [
-    "Redesign the Software Manager with server selection, catalog refresh, summary statistics for installed packages, running services, available updates, and managed runtimes, plus tabbed Installed software, Software catalog, and Installation activity views",
-    "Add search, category and status filters, normalized version labels, brand icons with fallback initials, inline update actions, and Explore software recommendations to the installed software view",
-    "Consolidate software installation and management into dedicated modals for package settings, PHP runtimes and extensions, language runtimes, web server backend ports, and database tools with start, stop, restart, update, repair, rollback, and uninstall controls",
-    "Add software activity tracking that combines session actions with recent backend software jobs",
-    "Unify console typography around Inter with updated base font sizing and fallback stacks"
+    "Add configurable webroot (document root) selection during website creation and editing with path presets, resolved path previews, and home-directory-scoped path validation that supports relative paths",
+    "Redesign the Websites page with search and status filters, clickable domains, copyable webroot paths, wider create and edit dialogs, and automatic document root creation when webroots change",
+    "Add a Control Panel Address setting so generated website landing and suspension pages link directly to the configured panel URL",
+    "Refresh default and suspended website page templates with updated EpicPanel branding, embedded brand assets, and context-aware panel links",
+    "Update the control plane brand identity with EpicPanel logo and favicon assets across the sidebar, topbar, login, registration, and setup screens",
+    "Recognize the redesigned generated website landing page reliably during app installation and cleanup"
   ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.24.0-linux-amd64",
-      "sha256": "5c409cf5700e7a517003919b35772e430a4ca2d910ea5f11fdb9003fdfdc16ad",
-      "size": 13688994,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.24.0/epicpanel-agent-v1.24.0-linux-amd64"
+      "filename": "epicpanel-agent-v1.25.0-linux-amd64",
+      "sha256": "427ac6ccdea96fff5d5573374934d9cd5272b3f6b24973f2323a0fd144767f12",
+      "size": 13717666,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.25.0/epicpanel-agent-v1.25.0-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.24.0-linux-arm64",
-      "sha256": "0e2d81121a8c5da83440cabc1191435f32533964948ed2a464efcb3c41a3d511",
-      "size": 12517538,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.24.0/epicpanel-agent-v1.24.0-linux-arm64"
+      "filename": "epicpanel-agent-v1.25.0-linux-arm64",
+      "sha256": "7dfb2f39753a72972efe8c445beaaf373a5b03dbe686fd06c5754caa0d92d7fd",
+      "size": 12583074,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.25.0/epicpanel-agent-v1.25.0-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-21T13:28:32Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.24.0",
-  "revision": 1797859712,
+  "published_at": "2026-12-22T16:08:21Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.25.0",
+  "revision": 1797955701,
   "schema_version": 1,
   "severity": "normal",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-21T13:28:32Z",
-    "value": "i+c0YBljlwhn4c/R71aBa9tMTtedoneoghwTkA4A0OOc9Ht58Rb5D4q+nUj1Iwyiojb6hdMnUsDVBegmbnMqBg=="
+    "signed_at": "2026-12-22T16:08:21Z",
+    "value": "meL37/yAi3kcIm2ESktZF+1F3m5JdcIum5WMOI2KbEH/CPhnhdlJPOmF0nNLkLwhGEIvPOsoDCvwig7uYNpmDA=="
   },
-  "summary": "Refresh the Software Manager with a modern dashboard layout, consolidated install and management modals, catalog discovery, and live installation activity.",
-  "version": "1.24.0"
+  "summary": "Improve website management with configurable webroot paths, refreshed landing and suspended pages linked to the Control Panel, updated EpicPanel branding, and a configurable panel public URL.",
+  "version": "1.25.0"
 }
