@@ -372,6 +372,13 @@ detect_os_and_arch() {
             fi
             OS_FAMILY="rhel"
             ;;
+        amzn)
+            if ! is_major_at_least "${OS_VERSION_ID}" 2023; then
+                log_error "Unsupported Amazon Linux version ${OS_VERSION_ID}. Minimum supported: Amazon Linux 2023."
+                exit 1
+            fi
+            OS_FAMILY="rhel"
+            ;;
         *)
             if [[ " ${id_like} " == *" ubuntu "* || "${upstream_id}" == "ubuntu" ]]; then
                 base_ver=""
@@ -409,7 +416,7 @@ detect_os_and_arch() {
                 fi
                 OS_FAMILY="debian"
             else
-                log_error "Unsupported Linux distribution '${OS_ID} ${OS_VERSION_ID}'. Supported: Ubuntu >=22.04 (and derivatives like Linux Mint 21+), Debian >=12 (and LMDE 6+), Rocky Linux >=9, AlmaLinux >=9."
+                log_error "Unsupported Linux distribution '${OS_ID} ${OS_VERSION_ID}'. Supported: Ubuntu >=22.04 (22.04/24.04/26.04+ and derivatives like Linux Mint 21+), Debian >=12 (and LMDE 6+), Rocky Linux >=9, AlmaLinux >=9, Amazon Linux >=2023."
                 exit 1
             fi
             ;;

@@ -1,56 +1,49 @@
 {
   "bug_fixes": [
-    "Preserve task limits, I/O weights, account slice placement, and resource inspection metadata when rolling back Node.js application deployments",
-    "Clean up authoritative account, website, application, and legacy resource slices and systemd drop-ins during workload and account deletion",
-    "Run scheduled account cron jobs inside the authoritative account cgroup and report account resource usage from the correct cgroup hierarchy",
-    "Report missing cgroups as present with nil metrics instead of zero usage and preserve resource policy and telemetry data across agent outages"
+    "Fix isolated PHP-FPM pool workers (pm.max_children) clamping to 2 on unbounded accounts and automatically resync account PHP websites when memory quotas, plans, or resource policies change",
+    "Pass CPU, memory, and process limits when restoring suspended websites with isolated PHP-FPM pools",
+    "Support asChild rendering on the UI Button component via Radix Slot so navigation link buttons render valid anchor markup without nested buttons",
+    "Avoid curl/curl-minimal conflicts and handle missing EPEL/PostgreSQL module streams cleanly on Amazon Linux 2023 and EL10 during dependency installation",
+    "Override container entrypoint cleanly when invoking PHP and Node.js OCI builders and fix nginx-builder AlmaLinux OS case matching and libssl3t64 detection"
   ],
   "channel": "stable",
-  "expires_at": "2027-03-22T18:50:30Z",
+  "expires_at": "2027-03-23T13:06:52Z",
   "features": [
-    "Introduce strict Linux cgroup v2 and systemd slice isolation for control-plane services, shared infrastructure, hosting accounts, websites, and managed applications with dynamic node capacity detection and reserved memory and CPU budgets",
-    "Isolate each website's PHP-FPM master in a dedicated systemd service and slice with safe migration from legacy shared PHP-FPM pools, automatic rollback on startup failure, and preserved socket compatibility for Nginx, Apache, and OpenLiteSpeed",
-    "Enforce hard CPU, memory, swap, process, and I/O limits through cpu.max, memory.max/memory.high, pids.max, memory.swap.max, and io.max with parent/child policy validation and configurable infrastructure budget overrides",
-    "Add a 1-second cgroup v2 telemetry collector with CPU percentage delta calculation, memory, I/O, process, and PSI pressure sampling, bounded recent-sample rings, and aggregated historical rollups",
-    "Persist validated resource policies locally on each node and reconcile missing slices, drifted limits, stale service placement, and orphaned units every 30 seconds and on demand across agent restarts, reboots, and backend outages",
-    "Add resource kernel event detection for OOM kills, throttling, PSI pressure spikes, and reconciliation drift with persisted event history",
-    "Add the Resources & Isolation REST API, Server-Sent Events telemetry stream, and per-account, per-website, and per-application resource inspection and policy management endpoints with OpenAPI documentation",
-    "Add web console resource overview, live workload telemetry, resource policy dialogs, account and application resource controls, and expanded monitoring and website resource views",
-    "Center the sidebar brand header and reposition the mobile navigation close button"
+    "Add Amazon Linux 2023+ (amzn-2023) support to the Control Plane and Node Agent installers as well as runtime platform detection",
+    "Add Ubuntu 26.04 (Resolute) and Rocky Linux 10 / AlmaLinux 10 (rocky-10) platform support across installers, managed app detection, and all runtime CI builders and release workflows",
+    "Add PHP 8.6 (8.6.1) runtime build support with PHP-8.6-compatible PECL extensions (igbinary, apcu 5.2.0, redis 6.4.0, imagick, memcached, xdebug 3.6.0alpha1) and fallback catalog options",
+    "Update Node.js runtime builder to GCC Toolset 13 and Python 3.12 with Node.js 26 LTS (26.15.1) support and public builder staging integration",
+    "Add application and website deployment lifecycle support (package_manager, build_command, output_dir, active_deployment_id, last_deployment_status, last_deployed_at) across API, agent executors, OpenAPI docs, and web console",
+    "Integrate public epicpanel-runtime-builders artifact collection across Nginx, Redis, OpenLiteSpeed, Apache, PHP, and Node.js release workflows"
   ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.26.0-linux-amd64",
-      "sha256": "af86f56b2c063b65707c17ee9cdb7b980006c8ecd90fc698625e143d6ba4000b",
-      "size": 13938850,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.26.0/epicpanel-agent-v1.26.0-linux-amd64"
+      "filename": "epicpanel-agent-v1.27.0-linux-amd64",
+      "sha256": "0903bfaee2565f328557ee3a77721b9b0f641509f2b00e00ad428826875af9ed",
+      "size": 14123170,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.27.0/epicpanel-agent-v1.27.0-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.26.0-linux-arm64",
-      "sha256": "e5a7fcae67a22406f38a128372559b932971186a72e899688aca404d0821d2fb",
-      "size": 12779682,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.26.0/epicpanel-agent-v1.26.0-linux-arm64"
+      "filename": "epicpanel-agent-v1.27.0-linux-arm64",
+      "sha256": "b0f606c45fd4990cb4dcbb1ff0c0ea75547e9f28b7a18188cd5cd8149d457a45",
+      "size": 12910754,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.27.0/epicpanel-agent-v1.27.0-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-22T18:50:30Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.26.0",
-  "revision": 1797965430,
+  "published_at": "2026-12-23T13:06:52Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.27.0",
+  "revision": 1798031212,
   "schema_version": 1,
-  "security_fixes": [
-    "Scope resource overview telemetry to resources visible to the requesting user and redact internal host paths and systemd/cgroup identifiers from API responses",
-    "Validate child website and application resource limits against parent account and website capacity before persisting or dispatching enforcement",
-    "Escape systemd slice name segments so usernames containing hyphens cannot create unintended slice nesting levels"
-  ],
-  "severity": "high",
+  "severity": "recommended",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-22T18:50:30Z",
-    "value": "A/hhhV3Yl76SuTZcaPZY5xfKyYcQMmsQrQ1kL3Ks4OdF9sjnIIH44v62nr8OZCece/9UY6/migR5Uey5xX+LCw=="
+    "signed_at": "2026-12-23T13:06:52Z",
+    "value": "7ZCJPLn1665KrL7V/f63bRr33yqldlz5WawzyCk/35B3MFbLFjNwy+xej1c/UtHSHZGizNzQoHo/u6xhEFCUCQ=="
   },
-  "summary": "Introduce strict cgroup v2 resource isolation with per-account, per-website, and per-application systemd slices, hard CPU/memory/swap/PID/I/O enforcement, real-time telemetry, and resilient policy reconciliation across the API, agent, and web console.",
-  "version": "1.26.0"
+  "summary": "Expand Linux distribution support to Ubuntu 26.04, Rocky/AlmaLinux 10+, and Amazon Linux 2023+, add PHP 8.6 and Node.js 26 runtime build pipelines, add full application and website deployment lifecycle management, and fix PHP-FPM pool resyncing.",
+  "version": "1.27.0"
 }
