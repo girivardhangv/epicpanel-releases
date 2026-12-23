@@ -29,7 +29,7 @@
   },
   "channel": "stable",
   "component": "postgresql",
-  "expires_at": "2027-03-14T15:43:38Z",
+  "expires_at": "2027-03-23T13:31:34Z",
   "maximum_updater_protocol_version": 1,
   "minimum_updater_protocol_version": 1,
   "minimum_updater_version": "1.0.0",
@@ -47,7 +47,7 @@
       ],
       "sha256": "e9072e4a1674da8db0cc28d7c28560cd3b96e028cf36c56e198f58141ce9e3c2",
       "size": 22979538,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12/epicpanel-postgresql-17.12-amzn-2023-amd64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12-r2/epicpanel-postgresql-17.12-amzn-2023-amd64.tar.gz"
     },
     "amzn-2023-arm64": {
       "architecture": "arm64",
@@ -62,7 +62,7 @@
       ],
       "sha256": "9a8bead958f567323476b958f0e8e2e87953993c160fb1acae53cef3ebaf88a9",
       "size": 22842791,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12/epicpanel-postgresql-17.12-amzn-2023-arm64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12-r2/epicpanel-postgresql-17.12-amzn-2023-arm64.tar.gz"
     },
     "debian-12-amd64": {
       "architecture": "amd64",
@@ -75,9 +75,9 @@
         "libssl3",
         "zlib1g"
       ],
-      "sha256": "164b95b97af858a6fcff2c375f258f2cabff99abdb287b22ca2290030563720a",
-      "size": 24362508,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12/epicpanel-postgresql-17.12-debian-12-amd64.tar.gz"
+      "sha256": "fdf47361d09082529dcf05de4c722ccf84704ec034b20bcb1a193d503e7a9fdc",
+      "size": 24362814,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12-r2/epicpanel-postgresql-17.12-debian-12-amd64.tar.gz"
     },
     "debian-12-arm64": {
       "architecture": "arm64",
@@ -92,7 +92,7 @@
       ],
       "sha256": "5418d4922321bfab031807c138cf31966b68e97cba620c0097c5bf6ce9007a5b",
       "size": 24083136,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12/epicpanel-postgresql-17.12-debian-12-arm64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12-r2/epicpanel-postgresql-17.12-debian-12-arm64.tar.gz"
     },
     "debian-13-amd64": {
       "architecture": "amd64",
@@ -107,7 +107,7 @@
       ],
       "sha256": "f65282e4bc4190df158d8938aa5819a664423c2cceb042e4d1b4650e8b771d1f",
       "size": 24883447,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12/epicpanel-postgresql-17.12-debian-13-amd64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12-r2/epicpanel-postgresql-17.12-debian-13-amd64.tar.gz"
     },
     "debian-13-arm64": {
       "architecture": "arm64",
@@ -122,7 +122,37 @@
       ],
       "sha256": "5fdc644d189610e9ad263f3accdc89ef64573cf19b655e618c795dfa7713547f",
       "size": 24588489,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12/epicpanel-postgresql-17.12-debian-13-arm64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12-r2/epicpanel-postgresql-17.12-debian-13-arm64.tar.gz"
+    },
+    "rocky-10-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-postgresql-17.12-rocky-10-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.39",
+      "os": "rocky-10",
+      "required_dependencies": [
+        "glibc",
+        "openssl-libs",
+        "zlib"
+      ],
+      "sha256": "f60e9b54536d1204d163d1664164d176f0e20f9887f2adb5b12df08f5523fc61",
+      "size": 24080349,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12-r2/epicpanel-postgresql-17.12-rocky-10-amd64.tar.gz"
+    },
+    "rocky-10-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-postgresql-17.12-rocky-10-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.39",
+      "os": "rocky-10",
+      "required_dependencies": [
+        "glibc",
+        "openssl-libs",
+        "zlib"
+      ],
+      "sha256": "4acfc06e95a7f24a3330c22fae9488d8f57ae3a3ed4cc7d4278cf5e7c015da79",
+      "size": 23937977,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12-r2/epicpanel-postgresql-17.12-rocky-10-arm64.tar.gz"
     },
     "rocky-9-amd64": {
       "architecture": "amd64",
@@ -135,9 +165,9 @@
         "openssl-libs",
         "zlib"
       ],
-      "sha256": "c56d00827bb0787afdeb248cf46dc35f7bebcccd335f691f973c8d4c84967c4e",
-      "size": 22981028,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12/epicpanel-postgresql-17.12-rocky-9-amd64.tar.gz"
+      "sha256": "6e5de8c9505041384c13b400c02939a7aea836c0b522aebdc859f57ee2918928",
+      "size": 22980267,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12-r2/epicpanel-postgresql-17.12-rocky-9-amd64.tar.gz"
     },
     "rocky-9-arm64": {
       "architecture": "arm64",
@@ -150,9 +180,9 @@
         "openssl-libs",
         "zlib"
       ],
-      "sha256": "3835c93acd79ae3919985295b41fb4a070cf9a2695b6b55912f3aa645504ed5a",
-      "size": 22889279,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12/epicpanel-postgresql-17.12-rocky-9-arm64.tar.gz"
+      "sha256": "54a4cd6298db2ab345d14a4b1e372fa919d17ec3d2d2a6490b26128f50ff9bdb",
+      "size": 22889233,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12-r2/epicpanel-postgresql-17.12-rocky-9-arm64.tar.gz"
     },
     "ubuntu-22.04-amd64": {
       "architecture": "amd64",
@@ -165,9 +195,9 @@
         "libssl3",
         "zlib1g"
       ],
-      "sha256": "47bfaefa527e3f0ab8369fb26d9a2939fa4a15c1a2a9f5e3d4260bba09d3bbfc",
-      "size": 24105927,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12/epicpanel-postgresql-17.12-ubuntu-22.04-amd64.tar.gz"
+      "sha256": "24208591547857f454d4fd5a0ad338236e465fac9f3956a2f0cec7dc8eeca7a5",
+      "size": 24106051,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12-r2/epicpanel-postgresql-17.12-ubuntu-22.04-amd64.tar.gz"
     },
     "ubuntu-22.04-arm64": {
       "architecture": "arm64",
@@ -180,9 +210,9 @@
         "libssl3",
         "zlib1g"
       ],
-      "sha256": "393253ad2dca321e7f59824ad7ded65add25d4e941ae00e30064f51ff6f4a0f9",
-      "size": 23842121,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12/epicpanel-postgresql-17.12-ubuntu-22.04-arm64.tar.gz"
+      "sha256": "b575dcd19c784360c25842876b53e292c4a59df78929c756b474ceb3a62cf957",
+      "size": 23842393,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12-r2/epicpanel-postgresql-17.12-ubuntu-22.04-arm64.tar.gz"
     },
     "ubuntu-24.04-amd64": {
       "architecture": "amd64",
@@ -195,9 +225,9 @@
         "libssl3t64",
         "zlib1g"
       ],
-      "sha256": "9d87528b6f7b09d52b6b639fdccddf66213b9868f3fc4f037f28614b7724295d",
-      "size": 24603552,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12/epicpanel-postgresql-17.12-ubuntu-24.04-amd64.tar.gz"
+      "sha256": "409440c2e3bb555335813ad1b670660d014a16559efd7ff5d794285874a14417",
+      "size": 24603579,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12-r2/epicpanel-postgresql-17.12-ubuntu-24.04-amd64.tar.gz"
     },
     "ubuntu-24.04-arm64": {
       "architecture": "arm64",
@@ -210,27 +240,57 @@
         "libssl3t64",
         "zlib1g"
       ],
-      "sha256": "42e00bf68f550de69017c9f6f5547b1dc2181fa5d20b2dec52c764aef039f40c",
-      "size": 24412547,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12/epicpanel-postgresql-17.12-ubuntu-24.04-arm64.tar.gz"
+      "sha256": "8fc0a11ca1931951bec1de8a44a6fa1bf460be2f9d79710c8d7f231a12327ede",
+      "size": 24413778,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12-r2/epicpanel-postgresql-17.12-ubuntu-24.04-arm64.tar.gz"
+    },
+    "ubuntu-26.04-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-postgresql-17.12-ubuntu-26.04-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.43",
+      "os": "ubuntu-26.04",
+      "required_dependencies": [
+        "libc6",
+        "libssl3t64",
+        "zlib1g"
+      ],
+      "sha256": "38fd8830a4e930103ddaa0685dd861f408e88902976ea2d1d63b91dc98a55a37",
+      "size": 25350831,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12-r2/epicpanel-postgresql-17.12-ubuntu-26.04-amd64.tar.gz"
+    },
+    "ubuntu-26.04-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-postgresql-17.12-ubuntu-26.04-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.43",
+      "os": "ubuntu-26.04",
+      "required_dependencies": [
+        "libc6",
+        "libssl3t64",
+        "zlib1g"
+      ],
+      "sha256": "2f5dd1cccb9f91838f185a41f25dedf0374cb3a5a4226915ac467005059c7bcd",
+      "size": 25023915,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/postgresql-stable-v17.12-r2/epicpanel-postgresql-17.12-ubuntu-26.04-arm64.tar.gz"
     }
   },
   "product": "epicpanel-runtimes",
-  "published_at": "2026-12-14T15:43:38Z",
-  "release_id": "postgresql-stable-v17.12-49324632309001",
-  "release_notes": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/postgresql-stable-v17.12",
+  "published_at": "2026-12-23T13:31:34Z",
+  "release_id": "postgresql-stable-v17.12-r2-51341762717001",
+  "release_notes": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/postgresql-stable-v17.12-r2",
   "required_configuration_schema_level": 1,
   "required_database_migration_level": 0,
   "required_dependencies": [],
-  "revision": 49324632309001,
+  "revision": 51341762717001,
   "rollback_compatible": true,
   "runtime_compatibility": {},
   "schema_version": 1,
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-14T15:43:38Z",
-    "value": "dkQDt9E4ZJYQ+eLqOuBvBdWWhhKZ8ABR7+DRp1aa3Xj2iMmpHWVXihgV9d2ms/YEM7SPz93N178dxJJpzZjACA=="
+    "signed_at": "2026-12-23T13:31:34Z",
+    "value": "/EC13cavL3jBP0I4rieESqM6IAdvHMhMA4WxJpHRA8xKVVY3mhKe0VJfUgR5eDLr7QKxYJrUBbGgDJeU58tUBA=="
   },
   "supported_architectures": [
     "amd64",
@@ -240,9 +300,11 @@
     "amzn-2023",
     "debian-12",
     "debian-13",
+    "rocky-10",
     "rocky-9",
     "ubuntu-22.04",
-    "ubuntu-24.04"
+    "ubuntu-24.04",
+    "ubuntu-26.04"
   ],
   "version": "17.12.0"
 }
