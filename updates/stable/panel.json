@@ -1,49 +1,37 @@
 {
   "bug_fixes": [
-    "Fix isolated PHP-FPM pool workers (pm.max_children) clamping to 2 on unbounded accounts and automatically resync account PHP websites when memory quotas, plans, or resource policies change",
-    "Pass CPU, memory, and process limits when restoring suspended websites with isolated PHP-FPM pools",
-    "Support asChild rendering on the UI Button component via Radix Slot so navigation link buttons render valid anchor markup without nested buttons",
-    "Avoid curl/curl-minimal conflicts and handle missing EPEL/PostgreSQL module streams cleanly on Amazon Linux 2023 and EL10 during dependency installation",
-    "Override container entrypoint cleanly when invoking PHP and Node.js OCI builders and fix nginx-builder AlmaLinux OS case matching and libssl3t64 detection"
+    "Support RPM --whatprovides fallback in updater dependency checks so EL10 zlib-ng-compat satisfies zlib"
   ],
   "channel": "stable",
-  "expires_at": "2027-03-23T13:07:01Z",
-  "features": [
-    "Add Amazon Linux 2023+ (amzn-2023) support to the Control Plane and Node Agent installers as well as runtime platform detection",
-    "Add Ubuntu 26.04 (Resolute) and Rocky Linux 10 / AlmaLinux 10 (rocky-10) platform support across installers, managed app detection, and all runtime CI builders and release workflows",
-    "Add PHP 8.6 (8.6.1) runtime build support with PHP-8.6-compatible PECL extensions (igbinary, apcu 5.2.0, redis 6.4.0, imagick, memcached, xdebug 3.6.0alpha1) and fallback catalog options",
-    "Update Node.js runtime builder to GCC Toolset 13 and Python 3.12 with Node.js 26 LTS (26.15.1) support and public builder staging integration",
-    "Add application and website deployment lifecycle support (package_manager, build_command, output_dir, active_deployment_id, last_deployment_status, last_deployed_at) across API, agent executors, OpenAPI docs, and web console",
-    "Integrate public epicpanel-runtime-builders artifact collection across Nginx, Redis, OpenLiteSpeed, Apache, PHP, and Node.js release workflows"
-  ],
+  "expires_at": "2027-03-23T14:22:21Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-v1.27.0-linux-amd64.tar.gz",
-      "sha256": "7cb93e2f66cf09b22ff443689aa98e9ae6a159b6f1d99acd6e72be129ab730a1",
-      "size": 29050942,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.27.0/epicpanel-v1.27.0-linux-amd64.tar.gz"
+      "filename": "epicpanel-v1.27.1-linux-amd64.tar.gz",
+      "sha256": "58a3ebe23855334f37442d1a484b9089f6a9178d03cec30b5fa4a0b5535eabbc",
+      "size": 29051304,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.27.1/epicpanel-v1.27.1-linux-amd64.tar.gz"
     },
     "linux-arm64": {
-      "filename": "epicpanel-v1.27.0-linux-arm64.tar.gz",
-      "sha256": "fd0f35bed67288317d7184a460c73441d299cab2485204f497983291db8be912",
-      "size": 27267294,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.27.0/epicpanel-v1.27.0-linux-arm64.tar.gz"
+      "filename": "epicpanel-v1.27.1-linux-arm64.tar.gz",
+      "sha256": "05e1f28ef0152da485a225b78aeab0ca83a2eaa45900a213e1bc2e0a9055faf9",
+      "size": 27267591,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.27.1/epicpanel-v1.27.1-linux-arm64.tar.gz"
     }
   },
   "product": "epicpanel",
   "provider": "github-releases",
-  "published_at": "2026-12-23T13:07:01Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.27.0",
-  "revision": 1798031221,
+  "published_at": "2026-12-23T14:22:21Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.27.1",
+  "revision": 1798035741,
   "schema_version": 1,
-  "severity": "recommended",
+  "severity": "normal",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-23T13:07:01Z",
-    "value": "ampRWXY85b4ztH6xOwjVYAf8JXaHBcyXbpl5zQgGRi6Qcr0uoaaAoWnqIaEnCZKxQg3KAdAlDuwHnAUp3MOoCg=="
+    "signed_at": "2026-12-23T14:22:21Z",
+    "value": "bdq91rDZ1UMYfDFaGFtR86YWywEVSzqBeGdp+PaY0VHiS7Tc3Dtrg6Gsk1gZ+hSE/EozgHeWgLCNuQVnJ8sODw=="
   },
-  "summary": "Expand Linux distribution support to Ubuntu 26.04, Rocky/AlmaLinux 10+, and Amazon Linux 2023+, add PHP 8.6 and Node.js 26 runtime build pipelines, add full application and website deployment lifecycle management, and fix PHP-FPM pool resyncing.",
-  "version": "1.27.0"
+  "summary": "Support EL10/AlmaLinux 10 RPM virtual provides in dependency verification",
+  "version": "1.27.1"
 }
