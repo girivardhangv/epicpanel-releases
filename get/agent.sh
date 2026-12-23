@@ -339,8 +339,12 @@ detect_os_and_arch() {
             is_major_at_least "${base_ver}" 12 || { log_error "Debian >= 12 required (detected '${OS_VERSION_ID}')."; exit 1; }
             OS_FAMILY="debian"
             ;;
-        rocky|almalinux)
+        rocky|almalinux|rhel|ol|cloudlinux|centos)
             is_major_at_least "${OS_VERSION_ID}" 9 || { log_error "${OS_ID} >= 9 required (detected '${OS_VERSION_ID}')."; exit 1; }
+            OS_FAMILY="rhel"
+            ;;
+        fedora)
+            is_major_at_least "${OS_VERSION_ID}" 40 || { log_error "Fedora >= 40 required (detected '${OS_VERSION_ID}')."; exit 1; }
             OS_FAMILY="rhel"
             ;;
         amzn)
@@ -378,13 +382,22 @@ detect_os_and_arch() {
                 elif [[ -n "${version_codename}" ]]; then
                     base_ver="$(map_debian_codename_version "${version_codename}")"
                 fi
+                if [[ -z "${base_ver}" && ( "${OS_ID}" == "kali" || "${version_codename}" == "kali-rolling" ) ]]; then
+                    base_ver="13"
+                fi
                 is_major_at_least "${base_ver}" 12 || {
                     log_error "Unsupported Debian-based distribution '${OS_ID} ${OS_VERSION_ID}' (Debian base '${base_ver:-unknown}'; Debian >= 12 required)."
                     exit 1
                 }
                 OS_FAMILY="debian"
+            elif [[ " ${id_like} " == *" rhel "* || " ${id_like} " == *" centos "* ]]; then
+                is_major_at_least "${OS_VERSION_ID}" 9 || {
+                    log_error "Unsupported RHEL-based distribution '${OS_ID} ${OS_VERSION_ID}' (RHEL >= 9 required)."
+                    exit 1
+                }
+                OS_FAMILY="rhel"
             else
-                log_error "Unsupported Linux distribution '${OS_ID} ${OS_VERSION_ID}'. Supported: Ubuntu >=22.04 (22.04/24.04/26.04+ and derivatives like Linux Mint 21+), Debian >=12 (and LMDE 6+), Rocky Linux >=9, AlmaLinux >=9, Amazon Linux >=2023."
+                log_error "Unsupported Linux distribution '${OS_ID} ${OS_VERSION_ID}'. Supported: Ubuntu >=22.04 (22.04/24.04/26.04+ and derivatives like Linux Mint 21+), Debian >=12 (and LMDE 6+, Kali), Rocky/AlmaLinux/RHEL/Oracle/CloudLinux/CentOS Stream >=9, Fedora >=40, Amazon Linux >=2023."
                 exit 1
             fi
             ;;
@@ -598,15 +611,41 @@ ProtectClock=true
 LockPersonality=true
 RestrictRealtime=true
 # MemoryDenyWriteExecute omitted: managed Node.js/V8 and runtime child processes require JIT W^X mappings.
-ReadWritePaths=${ROOT_PREFIX}/etc ${ROOT_PREFIX}/etc/epicpanel -${ROOT_PREFIX}/etc/nginx -${ROOT_PREFIX}/etc/php -${ROOT_PREFIX}/etc/php-fpm.d -${ROOT_PREFIX}/etc/httpd -${ROOT_PREFIX}/etc/apache2 -${ROOT_PREFIX}/usr/local/lsws -${ROOT_PREFIX}/etc/bind -${ROOT_PREFIX}/var/cache/bind -${ROOT_PREFIX}/etc/ufw -${ROOT_PREFIX}/etc/default/ufw -${ROOT_PREFIX}/etc/nftables.conf -${ROOT_PREFIX}/etc/firewalld -${ROOT_PREFIX}/etc/cron.d -${ROOT_PREFIX}/etc/letsencrypt -${ROOT_PREFIX}/etc/ssl/epicpanel ${ROOT_PREFIX}/etc/systemd/system -${ROOT_PREFIX}/run -${ROOT_PREFIX}/run/php -${ROOT_PREFIX}/run/epicpanel -${ROOT_PREFIX}/run/mysqld -${ROOT_PREFIX}/run/postgresql -${ROOT_PREFIX}/run/redis ${ROOT_PREFIX}/opt/epicpanel ${ROOT_PREFIX}/var/lib/epicpanel ${ROOT_PREFIX}/var/www -${ROOT_PREFIX}/var/log/epicpanel -${ROOT_PREFIX}/var/log/nginx -${ROOT_PREFIX}/var/log/lastlog -${ROOT_PREFIX}/var/log/faillog -${ROOT_PREFIX}/var/mail -${ROOT_PREFIX}/var/spool/mail -${ROOT_PREFIX}/var/backups ${ROOT_PREFIX}/home -${ROOT_PREFIX}/usr/bin -${ROOT_PREFIX}/usr/sbin -${ROOT_PREFIX}/usr/lib -${ROOT_PREFIX}/usr/share -${ROOT_PREFIX}/usr/local -${ROOT_PREFIX}/var/lib/apt -${ROOT_PREFIX}/var/cache/apt -${ROOT_PREFIX}/var/lib/dpkg -${ROOT_PREFIX}/var/log/apt -${ROOT_PREFIX}/var/lib/dnf -${ROOT_PREFIX}/var/cache/dnf -${ROOT_PREFIX}/var/lib/rpm -${ROOT_PREFIX}/var/lib/mysql -${ROOT_PREFIX}/var/lib/postgresql -${ROOT_PREFIX}/var/lib/redis -${ROOT_PREFIX}/var/lib/valkey
+ReadWritePaths=${ROOT_PREFIX}/etc ${ROOT_PREFIX}/etc/epicpanel -${ROOT_PREFIX}/etc/ssh/sshd_config.d -${ROOT_PREFIX}/etc/nginx -${ROOT_PREFIX}/etc/php -${ROOT_PREFIX}/etc/php-fpm.d -${ROOT_PREFIX}/etc/httpd -${ROOT_PREFIX}/etc/apache2 -${ROOT_PREFIX}/usr/local/lsws -${ROOT_PREFIX}/etc/bind -${ROOT_PREFIX}/var/cache/bind -${ROOT_PREFIX}/etc/ufw -${ROOT_PREFIX}/etc/default/ufw -${ROOT_PREFIX}/etc/nftables.conf -${ROOT_PREFIX}/etc/firewalld -${ROOT_PREFIX}/etc/cron.d -${ROOT_PREFIX}/etc/letsencrypt -${ROOT_PREFIX}/etc/ssl/epicpanel ${ROOT_PREFIX}/etc/systemd/system -${ROOT_PREFIX}/run -${ROOT_PREFIX}/run/php -${ROOT_PREFIX}/run/epicpanel -${ROOT_PREFIX}/run/mysqld -${ROOT_PREFIX}/run/postgresql -${ROOT_PREFIX}/run/redis ${ROOT_PREFIX}/opt/epicpanel ${ROOT_PREFIX}/var/lib/epicpanel ${ROOT_PREFIX}/var/www -${ROOT_PREFIX}/var/log/epicpanel -${ROOT_PREFIX}/var/log/nginx -${ROOT_PREFIX}/var/log/lastlog -${ROOT_PREFIX}/var/log/faillog -${ROOT_PREFIX}/var/mail -${ROOT_PREFIX}/var/spool/mail -${ROOT_PREFIX}/var/backups ${ROOT_PREFIX}/home -${ROOT_PREFIX}/usr/bin -${ROOT_PREFIX}/usr/sbin -${ROOT_PREFIX}/usr/lib -${ROOT_PREFIX}/usr/share -${ROOT_PREFIX}/usr/local -${ROOT_PREFIX}/var/lib/apt -${ROOT_PREFIX}/var/cache/apt -${ROOT_PREFIX}/var/lib/dpkg -${ROOT_PREFIX}/var/log/apt -${ROOT_PREFIX}/var/lib/dnf -${ROOT_PREFIX}/var/cache/dnf -${ROOT_PREFIX}/var/lib/rpm -${ROOT_PREFIX}/var/lib/mysql -${ROOT_PREFIX}/var/lib/postgresql -${ROOT_PREFIX}/var/lib/redis -${ROOT_PREFIX}/var/lib/valkey
 ReadOnlyPaths=-${ROOT_PREFIX}/etc/ssh -${ROOT_PREFIX}/etc/sudoers -${ROOT_PREFIX}/etc/sudoers.d -${ROOT_PREFIX}/etc/pam.d -${ROOT_PREFIX}/etc/security -${ROOT_PREFIX}/etc/polkit-1 -${ROOT_PREFIX}/etc/sysctl.d -${ROOT_PREFIX}/etc/apt -${ROOT_PREFIX}/etc/dnf -${ROOT_PREFIX}/etc/yum.repos.d
 
 [Install]
 WantedBy=multi-user.target
 EOF
 
+    mkdir -p "${ROOT_PREFIX}/etc/ssh/sshd_config.d" "${ROOT_PREFIX}/var/lib/epicpanel/jails" "${ROOT_PREFIX}/var/lib/epicpanel/jail-base"
+    chmod 0755 "${ROOT_PREFIX}/etc/ssh/sshd_config.d"
+    chmod 0711 "${ROOT_PREFIX}/var/lib/epicpanel/jails"
+    chmod 0755 "${ROOT_PREFIX}/var/lib/epicpanel/jail-base"
+    if [[ -f "${ROOT_PREFIX}/etc/ssh/sshd_config" ]] && ! grep -qE '^[[:space:]]*Include[[:space:]]+/etc/ssh/sshd_config\.d/\*\.conf' "${ROOT_PREFIX}/etc/ssh/sshd_config"; then
+        printf '\nInclude /etc/ssh/sshd_config.d/*.conf\n' >> "${ROOT_PREFIX}/etc/ssh/sshd_config"
+    fi
+
+    cat > "${svc_dir}/epicpanel-ssh-jails.service" <<EOF
+[Unit]
+Description=EpicPanel Jailed SSH Bind Mounts
+After=local-fs.target
+Before=ssh.service sshd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/epicpanel/agent/current/epicpanel-agent ssh-jail mount-all
+ExecStop=/opt/epicpanel/agent/current/epicpanel-agent ssh-jail unmount-all
+
+[Install]
+WantedBy=multi-user.target
+EOF
+    chmod 0644 "${svc_dir}/epicpanel-ssh-jails.service"
+
     if [[ -z "${ROOT_PREFIX}" ]] && command -v systemctl >/dev/null 2>&1; then
         systemctl daemon-reload
+        systemctl enable epicpanel-ssh-jails >/dev/null 2>&1 || true
         systemctl enable epicpanel-agent >/dev/null 2>&1 || true
         systemctl restart epicpanel-agent
         local tries=15 ready_ok=false

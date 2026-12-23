@@ -365,9 +365,16 @@ detect_os_and_arch() {
             fi
             OS_FAMILY="debian"
             ;;
-        rocky|almalinux)
+        rocky|almalinux|rhel|ol|cloudlinux|centos)
             if ! is_major_at_least "${OS_VERSION_ID}" 9; then
                 log_error "Unsupported ${OS_ID} version ${OS_VERSION_ID}. Minimum supported: version 9."
+                exit 1
+            fi
+            OS_FAMILY="rhel"
+            ;;
+        fedora)
+            if ! is_major_at_least "${OS_VERSION_ID}" 40; then
+                log_error "Unsupported Fedora version ${OS_VERSION_ID}. Minimum supported: Fedora Server 40."
                 exit 1
             fi
             OS_FAMILY="rhel"
@@ -410,13 +417,22 @@ detect_os_and_arch() {
                 elif [[ -n "${version_codename}" ]]; then
                     base_ver="$(map_debian_codename_version "${version_codename}")"
                 fi
+                if [[ -z "${base_ver}" && ( "${OS_ID}" == "kali" || "${version_codename}" == "kali-rolling" ) ]]; then
+                    base_ver="13"
+                fi
                 if ! is_major_at_least "${base_ver}" 12; then
                     log_error "Unsupported Debian-based distribution '${OS_ID} ${OS_VERSION_ID}' (resolved Debian base '${base_ver:-unknown}'). Minimum supported: Debian 12."
                     exit 1
                 fi
                 OS_FAMILY="debian"
+            elif [[ " ${id_like} " == *" rhel "* || " ${id_like} " == *" centos "* ]]; then
+                if ! is_major_at_least "${OS_VERSION_ID}" 9; then
+                    log_error "Unsupported RHEL-based distribution '${OS_ID} ${OS_VERSION_ID}'. Minimum supported: RHEL base 9."
+                    exit 1
+                fi
+                OS_FAMILY="rhel"
             else
-                log_error "Unsupported Linux distribution '${OS_ID} ${OS_VERSION_ID}'. Supported: Ubuntu >=22.04 (22.04/24.04/26.04+ and derivatives like Linux Mint 21+), Debian >=12 (and LMDE 6+), Rocky Linux >=9, AlmaLinux >=9, Amazon Linux >=2023."
+                log_error "Unsupported Linux distribution '${OS_ID} ${OS_VERSION_ID}'. Supported: Ubuntu >=22.04 (22.04/24.04/26.04+ and derivatives like Linux Mint 21+), Debian >=12 (and LMDE 6+, Kali), Rocky/AlmaLinux/RHEL/Oracle/CloudLinux/CentOS Stream >=9, Fedora >=40, Amazon Linux >=2023."
                 exit 1
             fi
             ;;
@@ -459,14 +475,18 @@ check_system_resources() {
         return 0
     fi
     if [[ -r /proc/meminfo ]]; then
-        local mem_kb mem_mb
+        local mem_kb mem_mb swap_kb swap_mb
         mem_kb="$(awk '/MemTotal:/ {print $2}' /proc/meminfo)"
+        swap_kb="$(awk '/SwapTotal:/ {print $2}' /proc/meminfo)"
         mem_mb="$((mem_kb / 1024))"
+        swap_mb="$(( ${swap_kb:-0} / 1024 ))"
         if [[ "${mem_mb}" -lt 900 ]]; then
             log_error "Insufficient RAM (${mem_mb} MiB detected). EpicPanel requires at least 1024 MiB RAM."
             exit 1
         elif [[ "${mem_mb}" -lt 1800 ]]; then
-            log_warn "Detected ${mem_mb} MiB RAM (2048+ MiB recommended for PostgreSQL, Redis, Nginx, and PHP runtimes)."
+            log_warn "LOW MEMORY WARNING: Detected ${mem_mb} MiB RAM and ${swap_mb} MiB swap."
+            log_warn "Running the full Control Plane stack (API, Worker, PostgreSQL, Redis, Nginx, and PHP/Agent) below 2048 MiB RAM risks OOM kills under load."
+            log_warn "Recommended: 2048+ MiB RAM (4096+ MiB for production), or add 1-2 GiB swap if testing on a 1 GB VPS."
         fi
     fi
 

@@ -1,37 +1,67 @@
 {
   "bug_fixes": [
-    "Support RPM --whatprovides fallback in updater dependency checks so EL10 zlib-ng-compat satisfies zlib"
+    "Correct operating-system family and version detection for Oracle Linux, CloudLinux, CentOS Stream, Fedora, Kali, Linux Mint, and other RHEL or Debian derivatives across installers, agents, and managed apps",
+    "Handle EPEL repository availability and PostgreSQL module streams cleanly on RHEL, Oracle Linux, Fedora, and Amazon Linux during installer setup",
+    "Omit HSTS from self-signed panel TLS configurations so browsers do not lock users out of the setup screen, while preserving HSTS for trusted certificates and validating public DNS names before offering Let's Encrypt",
+    "Remove default hard memory and swap caps from control-plane and infrastructure slices while keeping hosting workloads bounded, and raise the minimum control-plane reserve to 320 MB to prevent cgroup OOM kills on small VPS hosts",
+    "Support RPM virtual provides and dpkg install-state checks when validating runtime dependencies on EL10 and other distributions",
+    "Run scheduled account cron jobs and manual cron executions with the account HOME, managed runtime PATH, GOROOT, COMPOSER_HOME, and TMPDIR inside the authoritative account cgroup",
+    "Resync jailed SSH runtime mounts and wrappers when PHP, Node.js, Python, Go, or software runtimes are installed, updated, rolled back, or uninstalled",
+    "Extend the agent systemd unit with write access to /etc/ssh/sshd_config.d during installer setup and automatic updater compatibility migrations",
+    "Fix fixed-position page animations and Software Manager modals by using opacity-only transitions and body-level portals, and close modals when navigating to in-app pages",
+    "Add confirmation prompts before deleting plans, DNS zones and records, firewall rules, database users, alert rules, and PHP runtimes",
+    "Support optional release_tag_suffix inputs in runtime and tool release workflows and preserve the PHP catalog during workflow runs"
   ],
   "channel": "stable",
-  "expires_at": "2027-03-23T14:22:12Z",
+  "expires_at": "2027-03-23T17:52:03Z",
+  "features": [
+    "Add supported platform coverage for RHEL 9/10, Oracle Linux 9/10, CloudLinux 9/10, CentOS Stream 9/10, Fedora Server 40+, and Kali Linux across the control plane and agent installers, managed application detection, Nginx platform mapping, runtime compatibility manifests, and documentation",
+    "Resolve Ubuntu, Debian, RHEL, and Fedora derivatives to ABI-compatible Ubuntu, Debian, and Rocky Linux runtime targets using distro codenames and base-version metadata, and extend PHP, Node.js, Python, and Go runtime catalogs with RHEL, Oracle, CloudLinux, CentOS, and Fedora compatibility entries",
+    "Update runtime CI builders to install dependencies, detect platforms, and package artifacts for additional RPM-based distributions including RHEL, Oracle Linux, CloudLinux, CentOS Stream, and Fedora",
+    "Add jailed SSH for hosting accounts with per-account chroot bind mounts, sshd drop-in configuration, persistent jail state, startup reconciliation, and new epicpanel-agent ssh-jail mount-all, unmount-all, sync-runtimes, and status commands",
+    "Add account and server SSH jail inspection and reconciliation endpoints, OpenAPI documentation, account-details jailed SSH status, runtime badges, and reconcile actions",
+    "Expose managed PHP, Node.js, Python, Go, and Composer runtimes inside jailed SSH and cron environments through generated wrappers, host runtime exposure, and a new epic CLI with epic php use and epic php list commands",
+    "Mirror account CPU, memory, and process limits onto user-<uid>.slice so interactive SSH and SFTP sessions cannot bypass account quotas",
+    "Support /bin/rbash as an approved jailed restricted shell and provision, suspend, and restore jailed SSH environments across account lifecycle jobs",
+    "Add interactive Let's Encrypt setup prompts, low-memory and swap warnings, VPS security group port reminders, and clearer self-signed versus trusted TLS guidance to the panel installer",
+    "Redesign Updates & Releases with a compact status summary, critical update alert, channel cards, available-update and history views, signed release highlights, and streamlined panel and agent fleet controls",
+    "Refresh Plans, account details, and Software Manager layouts with compact plan cards, a unified plan edit dialog, modal portals with scroll locking, and clearer runtime labels and destructive-action confirmations",
+    "Show human-readable server and account names in Backups, Databases, and Accounts views, use in-app navigation links, and remove internal identifiers and paths from the web console",
+    "Migrate the public marketing site to a Next.js static export with AVIF branding, curated how-to documentation, walkthrough images, and updated Amplify publishing configuration"
+  ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.27.1-linux-amd64",
-      "sha256": "deaee28a8e249e4d906cf4583bb333dad7ebc399ea3f9d6b4b98e613e720e808",
-      "size": 14119074,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.27.1/epicpanel-agent-v1.27.1-linux-amd64"
+      "filename": "epicpanel-agent-v1.28.0-linux-amd64",
+      "sha256": "e63eaa3f83fdce855b58bdca924e00acae9d5284ab17408dd7f55202a1cfa700",
+      "size": 14397602,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.0/epicpanel-agent-v1.28.0-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.27.1-linux-arm64",
-      "sha256": "9230e6c445fec231b28bc29abe3e0ffb8ecde53316c01a572f19c3950a328c43",
-      "size": 12910754,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.27.1/epicpanel-agent-v1.27.1-linux-arm64"
+      "filename": "epicpanel-agent-v1.28.0-linux-arm64",
+      "sha256": "eb8fab952c1c543af4065184cf3ce32545313496214f6af46d212a91f15cbba5",
+      "size": 13172898,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.0/epicpanel-agent-v1.28.0-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-23T14:22:12Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.27.1",
-  "revision": 1798035732,
+  "published_at": "2026-12-23T17:52:03Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.28.0",
+  "revision": 1798048323,
   "schema_version": 1,
-  "severity": "normal",
+  "security_fixes": [
+    "Isolate interactive SSH accounts inside per-account jailed environments that expose only the account home directory, approved runtimes, and generated helper binaries",
+    "Apply account CPU, memory, and process quotas to interactive SSH and SFTP sessions by writing systemd user slice drop-ins and applying limits to user-<uid>.slice",
+    "Validate jailed SSH status RPC usernames against account naming rules and reserved system users, and restrict account shells to an explicit allowlist"
+  ],
+  "severity": "recommended",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-23T14:22:12Z",
-    "value": "szzpU2oFEPsoX2i1TgvAX9YEJF8WttiDT6NzIZurJALdG5vvf4ZX87iEgObVDscKcfmS05EPHBBJaxpiQsCjAA=="
+    "signed_at": "2026-12-23T17:52:03Z",
+    "value": "NvPBUA4SxDb+Uj1MzppRdSvW5uyN4dwjK5atSo84UGLHrfD96a7i8ijN/TlGPVzu42HT4bdy4MFkjjS8QPYNAw=="
   },
-  "summary": "Support EL10/AlmaLinux 10 RPM virtual provides in dependency verification",
-  "version": "1.27.1"
+  "summary": "Introduce jailed SSH with per-account chroot isolation and managed runtime access, enforce quotas on interactive sessions, expand Linux distribution support to RHEL-family, Fedora, and Kali platforms, refresh the Updates, Plans, and Software interfaces, and migrate the public marketing site to Next.js with an expanded documentation library.",
+  "version": "1.28.0"
 }
