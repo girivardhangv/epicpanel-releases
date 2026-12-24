@@ -524,8 +524,10 @@ install_verified_binary() {
     mv -Tf "${tmp_link}" "${agent_root}/current"
 
     ln -sf "/opt/epicpanel/agent/current/epicpanel-agent" "${bin_link_dir}/epicpanel-agent"
+    ln -sf "/opt/epicpanel/agent/current/epicpanel-agent" "${bin_link_dir}/epicpanel-shell"
     if [[ -n "${ROOT_PREFIX}" ]]; then
         ln -sf "${agent_root}/current/epicpanel-agent" "${bin_link_dir}/epicpanel-agent"
+        ln -sf "${agent_root}/current/epicpanel-agent" "${bin_link_dir}/epicpanel-shell"
     fi
     log_ok "Installed epicpanel-agent v${version} to ${rel_dir}"
 }
@@ -618,10 +620,16 @@ ReadOnlyPaths=-${ROOT_PREFIX}/etc/ssh -${ROOT_PREFIX}/etc/sudoers -${ROOT_PREFIX
 WantedBy=multi-user.target
 EOF
 
-    mkdir -p "${ROOT_PREFIX}/etc/ssh/sshd_config.d" "${ROOT_PREFIX}/var/lib/epicpanel/jails" "${ROOT_PREFIX}/var/lib/epicpanel/jail-base"
+    mkdir -p "${ROOT_PREFIX}/etc/ssh/sshd_config.d" "${ROOT_PREFIX}/etc/sysctl.d" "${ROOT_PREFIX}/var/lib/epicpanel/jails" "${ROOT_PREFIX}/var/lib/epicpanel/jail-base"
     chmod 0755 "${ROOT_PREFIX}/etc/ssh/sshd_config.d"
     chmod 0711 "${ROOT_PREFIX}/var/lib/epicpanel/jails"
     chmod 0755 "${ROOT_PREFIX}/var/lib/epicpanel/jail-base"
+    cat > "${ROOT_PREFIX}/etc/sysctl.d/99-epicpanel-jail.conf" <<'EOF'
+# Managed by EpicPanel Jailed SSH — prevent symlink/hardlink race escapes
+fs.protected_symlinks = 1
+fs.protected_hardlinks = 1
+EOF
+    chmod 0644 "${ROOT_PREFIX}/etc/sysctl.d/99-epicpanel-jail.conf"
     if [[ -f "${ROOT_PREFIX}/etc/ssh/sshd_config" ]] && ! grep -qE '^[[:space:]]*Include[[:space:]]+/etc/ssh/sshd_config\.d/\*\.conf' "${ROOT_PREFIX}/etc/ssh/sshd_config"; then
         printf '\nInclude /etc/ssh/sshd_config.d/*.conf\n' >> "${ROOT_PREFIX}/etc/ssh/sshd_config"
     fi
@@ -644,6 +652,20 @@ EOF
     chmod 0644 "${svc_dir}/epicpanel-ssh-jails.service"
 
     if [[ -z "${ROOT_PREFIX}" ]] && command -v systemctl >/dev/null 2>&1; then
+        if ! command -v sshd >/dev/null 2>&1; then
+            if [[ "${OS_FAMILY}" == "debian" ]] && command -v apt-get >/dev/null 2>&1; then
+                DEBIAN_FRONTEND=noninteractive apt-get update -qq && apt-get install -y -qq openssh-server openssh-client
+            elif [[ "${OS_FAMILY}" == "rhel" ]] && command -v dnf >/dev/null 2>&1; then
+                dnf install -y -q openssh-server openssh-clients
+            fi
+        fi
+        sysctl -p "${ROOT_PREFIX}/etc/sysctl.d/99-epicpanel-jail.conf" >/dev/null 2>&1 || true
+        if ! /opt/epicpanel/agent/current/epicpanel-agent ssh-jail check >/dev/null 2>&1; then
+            /opt/epicpanel/agent/current/epicpanel-agent ssh-jail check || true
+            log_error "Host failed EpicPanel Jailed SSH preflight validation."
+            exit 1
+        fi
+        /opt/epicpanel/agent/current/epicpanel-agent ssh-jail sync-base >/dev/null 2>&1 || true
         systemctl daemon-reload
         systemctl enable epicpanel-ssh-jails >/dev/null 2>&1 || true
         systemctl enable epicpanel-agent >/dev/null 2>&1 || true

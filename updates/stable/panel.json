@@ -1,56 +1,51 @@
 {
   "bug_fixes": [
-    "Execute jailed SSH bind mounts, proc mounts, and mountinfo checks inside the host mount namespace (/proc/1/ns/mnt) when the agent runs under a child mount namespace, and heal restrictive umask permissions across jail-base and intermediate jail directories with /bin/rbash symlinks",
-    "Retain shared TLS certificate files when active Nginx, Apache, or OpenLiteSpeed vhosts still reference them, prefer non-self-signed certificates per website, and extend write deadlines to 120s for ACME certificate issuance and renewal",
-    "Disable HTTP write deadlines on long-lived metrics and cgroup resource SSE streams, lower keepalive interval to 15s, configure dedicated unbuffered Nginx SSE proxy locations, and increase default API/Nginx read and write timeouts",
-    "Apply and immediately sample per-application cgroup v2 resource policies during deployment and inspection without pruning existing collector snapshots",
-    "Resolve website PHP runtime root from configuration, support dot-preserving domain log filenames and isolated FPM master logs, and reload isolated website PHP-FPM units after PHP updates, rollbacks, or extension changes",
-    "Preserve bundled PHP extension .so files during extension uninstall, set RuntimeDirectoryPreserve=yes on PHP-FPM units, propagate root PHP-FPM restart failures on install, and default pdo_pgsql to disabled in the fallback PHP catalog",
-    "Terminate active sessions, revoke default privileges across databases, and reassign/drop owned objects before dropping PostgreSQL roles",
-    "Resolve firewall binaries across standard system sbin/bin directories, return 'none' instead of assuming ufw when absent, and handle uninitialized nftables filter tables gracefully",
-    "Update WordPress plugins and themes using available-update discovery with tolerance for benign WP-CLI version warnings, mark installed phpMyAdmin/Adminer tools enabled, and treat OpenLiteSpeed/Apache already-stopped states and SIGTERM/143 exits cleanly",
-    "Wait for delete_backup and delete_dns_zone agent confirmation before soft-deleting records, reject installing Nginx via the software install endpoint with 409 Conflict, enforce ValidateApplicationName on app creation, and widen webhooks.secret_hint via migration 019 with compatible hint slicing"
+    "Ensure /etc/ssh/sshd_config includes /etc/ssh/sshd_config.d/*.conf with automatic sshd -t validation and rollback if needed",
+    "Initialize SSH jail manager before constructing WebsiteExecutor and automatically reconcile account SSH jails after website creation",
+    "Default PIP_USER=1 and PIP_BREAK_SYSTEM_PACKAGES=1 inside managed pip wrappers when VIRTUAL_ENV is unset",
+    "Ensure OpenSSH server and client packages are installed and symlink /usr/local/bin/epicpanel-shell during panel and agent installation"
   ],
   "channel": "stable",
-  "expires_at": "2027-03-24T12:23:07Z",
+  "expires_at": "2027-03-24T14:18:21Z",
   "features": [
-    "Consolidate Nginx runtime management into Software Manager and redirect /admin/nginx to /admin/software",
-    "Support inspecting all installed PHP runtimes when calling php.health without a version parameter and pass optional version filters from the API",
-    "Refresh documentation screenshots for accounts, plans, websites, apps, databases, domains, backups, SSL, security, and users"
+    "Add hardened epicpanel-shell ForceCommand launcher for jailed SSH and SFTP sessions inside ChrootDirectory with jail-marker verification, environment sanitization, privilege dropping, PR_SET_NO_NEW_PRIVS, and amd64/arm64 seccomp-bpf syscall filtering",
+    "Add epicpanel-agent ssh-jail check, sync-base, repair, rebuild, and reset CLI subcommands plus ssh_jail.preflight RPC and host capability validation",
+    "Add /api/v1/accounts/{id}/ssh-jail/repair, rebuild, and reset endpoints, OpenAPI catalog entries, and Account Details UI isolation status and lifecycle actions",
+    "Filter exposed PHP runtime mounts and wrappers per account via BuildExposurePlanForAccount using allowed PHP versions"
   ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-v1.28.1-linux-amd64.tar.gz",
-      "sha256": "9d14eeb55fcc8d9653d477e1cb9990abfd2e5b24c16fcef5f7592c199a5a5242",
-      "size": 29299653,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.1/epicpanel-v1.28.1-linux-amd64.tar.gz"
+      "filename": "epicpanel-v1.28.2-linux-amd64.tar.gz",
+      "sha256": "e0577533410da8cdb176b348e6234034bce9addd01847af9e05b1f1d777b3280",
+      "size": 29403223,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.2/epicpanel-v1.28.2-linux-amd64.tar.gz"
     },
     "linux-arm64": {
-      "filename": "epicpanel-v1.28.1-linux-arm64.tar.gz",
-      "sha256": "1a302b1023a0bbb90f00d973954d1aa31e0ad72da0b38638c66593e64d12bc63",
-      "size": 27515222,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.1/epicpanel-v1.28.1-linux-arm64.tar.gz"
+      "filename": "epicpanel-v1.28.2-linux-arm64.tar.gz",
+      "sha256": "9d3e493434e6871328478a52f0d3650f6899b854d165caa676c91105d8daa147",
+      "size": 27616290,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.2/epicpanel-v1.28.2-linux-arm64.tar.gz"
     }
   },
   "product": "epicpanel",
   "provider": "github-releases",
-  "published_at": "2026-12-24T12:23:07Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.28.1",
-  "revision": 1798114987,
+  "published_at": "2026-12-24T14:18:21Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.28.2",
+  "revision": 1798121901,
   "schema_version": 1,
   "security_fixes": [
-    "Enable Redis aclfile (users.acl) with default user ACL credentials during managed Redis layout initialization and panel installation",
-    "Validate server ownership on alert rule updates and preserve server_id on partial alert rule updates",
-    "Verify active agent connectivity and safely promote replacement certificates or reconfigure websites and applications to HTTP-only before removing SSL certificate files"
+    "Enforce ForceCommand epicpanel-shell in OpenSSH jailed SSH configuration with AllowStreamLocalForwarding no, PermitUserEnvironment no, and PermitUserRC no across jailed and suspended groups",
+    "Block privilege-escalation, mount, namespace-creation, ptrace, keyring, io_uring, and module-loading syscalls inside jailed customer SSH sessions via seccomp-bpf and PR_SET_NO_NEW_PRIVS",
+    "Configure fs.protected_symlinks=1 and fs.protected_hardlinks=1 in /etc/sysctl.d/99-epicpanel-jail.conf and validate host jailed SSH capabilities during panel and agent installation"
   ],
   "severity": "recommended",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-24T12:23:07Z",
-    "value": "UYlBQ07eNbIenp7GhZax5ucp4xqR/LYAFveWnV4YizjBBWRUfUUHkBme20VxHACbJgtvJJ8982u2WgmNyjsqAw=="
+    "signed_at": "2026-12-24T14:18:21Z",
+    "value": "2yMV5XMB3R2m4qt7JtxCBvvbQqj+S3EZ/3C7MFSnRiJ66/PCfwL5+IPpcVWDS8IwCZ3oZzuYW5lhGsZfFEdqCA=="
   },
-  "summary": "Harden jailed SSH mounts across systemd mount namespaces and restrictive umasks, safeguard SSL certificate deletion and renewal deadlines, improve SSE streaming and API/Nginx timeouts, fix PostgreSQL role cleanup, firewall backend detection, PHP/OpenLiteSpeed/Redis/WordPress lifecycle edge cases, and consolidate Nginx management into Software Manager.",
-  "version": "1.28.1"
+  "summary": "Introduce the hardened epicpanel-shell chroot ForceCommand launcher with PR_SET_NO_NEW_PRIVS and seccomp-bpf syscall filtering, add host preflight validation and per-account jailed SSH repair/rebuild/reset controls, filter exposed PHP series per account, and enforce kernel symlink/hardlink protections in installers.",
+  "version": "1.28.2"
 }
