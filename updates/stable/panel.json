@@ -1,37 +1,39 @@
 {
   "bug_fixes": [
-    "Remove PermitUserEnvironment no from Match Group blocks in 50-epicpanel-jail.conf because OpenSSH rejects PermitUserEnvironment inside Match blocks while PermitUserRC no, forwarding restrictions, and epicpanel-shell environment sanitization remain active"
+    "Set LD_LIBRARY_PATH in isolated website PHP-FPM systemd units, shared PHP-FPM template units, PHP CLI/FPM command runners, and shell runtime wrappers with fallback to sibling installed PHP libsodium.so* directories",
+    "Stage bundled PHP runtime current/lib shared libraries into jail-base during jailed SSH sync so managed PHP CLI binaries resolve shared dependencies cleanly inside customer jails",
+    "Preserve existing public_html and logs permissions and webserver group ownership during jailed SSH workspace reconciliation while setting the detected webserver group on newly created web directories"
   ],
   "channel": "stable",
-  "expires_at": "2027-03-24T16:03:56Z",
+  "expires_at": "2027-03-24T16:49:42Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-v1.28.4-linux-amd64.tar.gz",
-      "sha256": "476f2d8f7487a947aa59936140f81fbbb2969360f4e74328db4ad34e08395552",
-      "size": 29404354,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.4/epicpanel-v1.28.4-linux-amd64.tar.gz"
+      "filename": "epicpanel-v1.28.5-linux-amd64.tar.gz",
+      "sha256": "e0e4054a542de494ec3c63d48368f327bb8b689190fd4623148e11946c04b8cc",
+      "size": 29416169,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.5/epicpanel-v1.28.5-linux-amd64.tar.gz"
     },
     "linux-arm64": {
-      "filename": "epicpanel-v1.28.4-linux-arm64.tar.gz",
-      "sha256": "0f05a4eda3ed8f3d3b47737338bfd6c179cc51c1380a2bb1fd8284d97dac8fd1",
-      "size": 27617841,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.4/epicpanel-v1.28.4-linux-arm64.tar.gz"
+      "filename": "epicpanel-v1.28.5-linux-arm64.tar.gz",
+      "sha256": "b88eef97de0be4b96423a45cec6d6ad6c5780ef241eb55fc4aca65c2278b9d75",
+      "size": 27630256,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.5/epicpanel-v1.28.5-linux-arm64.tar.gz"
     }
   },
   "product": "epicpanel",
   "provider": "github-releases",
-  "published_at": "2026-12-24T16:03:56Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.28.4",
-  "revision": 1798128236,
+  "published_at": "2026-12-24T16:49:42Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.28.5",
+  "revision": 1798130982,
   "schema_version": 1,
   "severity": "high",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-24T16:03:56Z",
-    "value": "cUCY3IAa+vlHRyxS5A9RtHY8ODzsf4S1o5Xb6OPb4uGD84fKD665R1EFAm3TqNJD+QtXGzkIAsIyXJNIdImADg=="
+    "signed_at": "2026-12-24T16:49:42Z",
+    "value": "l1aGvIqekbsRY9g5kA2BtIADJ4PLfsZWw2gu1qJT3YOD0eCxnKYFu3+0eYZqIdBfGeMLacSRDV12tlpnI7lxDw=="
   },
-  "summary": "Fix OpenSSH sshd -t validation failure on jailed SSH provisioning by removing PermitUserEnvironment from Match Group blocks.",
-  "version": "1.28.4"
+  "summary": "Fix bundled PHP shared library resolution (libsodium.so.26), stage PHP runtime libraries into SSH jails, and preserve web directory ownership during jail reconciliation.",
+  "version": "1.28.5"
 }
