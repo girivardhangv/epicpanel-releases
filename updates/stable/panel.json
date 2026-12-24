@@ -1,38 +1,37 @@
 {
   "bug_fixes": [
-    "Prefer the currently running agent executable when installing epicpanel-shell into the jailed SSH base instead of falling back to potentially stale binaries at /usr/local/bin",
-    "Avoid failing jailed SSH setup when /etc/ssh/sshd_config is read-only inside a systemd child mount namespace so 50-epicpanel-jail.conf in sshd_config.d can still be written"
+    "Remove PermitUserEnvironment no from Match Group blocks in 50-epicpanel-jail.conf because OpenSSH rejects PermitUserEnvironment inside Match blocks while PermitUserRC no, forwarding restrictions, and epicpanel-shell environment sanitization remain active"
   ],
   "channel": "stable",
-  "expires_at": "2027-03-24T15:01:53Z",
+  "expires_at": "2027-03-24T16:03:56Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-v1.28.3-linux-amd64.tar.gz",
-      "sha256": "555f750c2d57543748ef902ae472727eb634d6f2183842a125124a453f22609e",
-      "size": 29404306,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.3/epicpanel-v1.28.3-linux-amd64.tar.gz"
+      "filename": "epicpanel-v1.28.4-linux-amd64.tar.gz",
+      "sha256": "476f2d8f7487a947aa59936140f81fbbb2969360f4e74328db4ad34e08395552",
+      "size": 29404354,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.4/epicpanel-v1.28.4-linux-amd64.tar.gz"
     },
     "linux-arm64": {
-      "filename": "epicpanel-v1.28.3-linux-arm64.tar.gz",
-      "sha256": "227edd9d13bac9f37ab8ef15fb6408e7ff5fd941387a2f762334106dfce4a1cc",
-      "size": 27617666,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.3/epicpanel-v1.28.3-linux-arm64.tar.gz"
+      "filename": "epicpanel-v1.28.4-linux-arm64.tar.gz",
+      "sha256": "0f05a4eda3ed8f3d3b47737338bfd6c179cc51c1380a2bb1fd8284d97dac8fd1",
+      "size": 27617841,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.4/epicpanel-v1.28.4-linux-arm64.tar.gz"
     }
   },
   "product": "epicpanel",
   "provider": "github-releases",
-  "published_at": "2026-12-24T15:01:53Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.28.3",
-  "revision": 1798124513,
+  "published_at": "2026-12-24T16:03:56Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.28.4",
+  "revision": 1798128236,
   "schema_version": 1,
-  "severity": "recommended",
+  "severity": "high",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-24T15:01:53Z",
-    "value": "uwA2ll806hTk2zhY3TW6ZB1g/AKQtv2SvSnmWdAg7JSS2Xor8d93wTTIUbGYWBJTq3oeIUT3cgKkoMmAZTjYDQ=="
+    "signed_at": "2026-12-24T16:03:56Z",
+    "value": "cUCY3IAa+vlHRyxS5A9RtHY8ODzsf4S1o5Xb6OPb4uGD84fKD665R1EFAm3TqNJD+QtXGzkIAsIyXJNIdImADg=="
   },
-  "summary": "Fix jailed SSH epicpanel-shell binary resolution during upgrades and allow SSH jail drop-in setup when /etc/ssh/sshd_config is read-only under systemd.",
-  "version": "1.28.3"
+  "summary": "Fix OpenSSH sshd -t validation failure on jailed SSH provisioning by removing PermitUserEnvironment from Match Group blocks.",
+  "version": "1.28.4"
 }
