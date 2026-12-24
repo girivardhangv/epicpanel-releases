@@ -1,51 +1,38 @@
 {
   "bug_fixes": [
-    "Ensure /etc/ssh/sshd_config includes /etc/ssh/sshd_config.d/*.conf with automatic sshd -t validation and rollback if needed",
-    "Initialize SSH jail manager before constructing WebsiteExecutor and automatically reconcile account SSH jails after website creation",
-    "Default PIP_USER=1 and PIP_BREAK_SYSTEM_PACKAGES=1 inside managed pip wrappers when VIRTUAL_ENV is unset",
-    "Ensure OpenSSH server and client packages are installed and symlink /usr/local/bin/epicpanel-shell during panel and agent installation"
+    "Prefer the currently running agent executable when installing epicpanel-shell into the jailed SSH base instead of falling back to potentially stale binaries at /usr/local/bin",
+    "Avoid failing jailed SSH setup when /etc/ssh/sshd_config is read-only inside a systemd child mount namespace so 50-epicpanel-jail.conf in sshd_config.d can still be written"
   ],
   "channel": "stable",
-  "expires_at": "2027-03-24T14:18:12Z",
-  "features": [
-    "Add hardened epicpanel-shell ForceCommand launcher for jailed SSH and SFTP sessions inside ChrootDirectory with jail-marker verification, environment sanitization, privilege dropping, PR_SET_NO_NEW_PRIVS, and amd64/arm64 seccomp-bpf syscall filtering",
-    "Add epicpanel-agent ssh-jail check, sync-base, repair, rebuild, and reset CLI subcommands plus ssh_jail.preflight RPC and host capability validation",
-    "Add /api/v1/accounts/{id}/ssh-jail/repair, rebuild, and reset endpoints, OpenAPI catalog entries, and Account Details UI isolation status and lifecycle actions",
-    "Filter exposed PHP runtime mounts and wrappers per account via BuildExposurePlanForAccount using allowed PHP versions"
-  ],
+  "expires_at": "2027-03-24T15:01:43Z",
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-agent-v1.28.2-linux-amd64",
-      "sha256": "c0152bf4a5786369a57431d29a1e8960f3d7846dbe7ef8c5dd706983cc19c6e6",
+      "filename": "epicpanel-agent-v1.28.3-linux-amd64",
+      "sha256": "ea6dcf05734aef692ce990579ebfa2310e798b43fefbbb8c8dc5d23f4982c09b",
       "size": 14586018,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.2/epicpanel-agent-v1.28.2-linux-amd64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.3/epicpanel-agent-v1.28.3-linux-amd64"
     },
     "linux-arm64": {
-      "filename": "epicpanel-agent-v1.28.2-linux-arm64",
-      "sha256": "d47912aeed4f20e2f99e67b86dbcdacb94ee4a1255544dc2a1a1cd4d25b99706",
+      "filename": "epicpanel-agent-v1.28.3-linux-arm64",
+      "sha256": "ab6e4b8c679e43fbec4934299b839497f3599ac1409791631651f4043e05c4a3",
       "size": 13303970,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.2/epicpanel-agent-v1.28.2-linux-arm64"
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.3/epicpanel-agent-v1.28.3-linux-arm64"
     }
   },
   "product": "epicpanel-agent",
   "provider": "github-releases",
-  "published_at": "2026-12-24T14:18:12Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.28.2",
-  "revision": 1798121892,
+  "published_at": "2026-12-24T15:01:43Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.28.3",
+  "revision": 1798124503,
   "schema_version": 1,
-  "security_fixes": [
-    "Enforce ForceCommand epicpanel-shell in OpenSSH jailed SSH configuration with AllowStreamLocalForwarding no, PermitUserEnvironment no, and PermitUserRC no across jailed and suspended groups",
-    "Block privilege-escalation, mount, namespace-creation, ptrace, keyring, io_uring, and module-loading syscalls inside jailed customer SSH sessions via seccomp-bpf and PR_SET_NO_NEW_PRIVS",
-    "Configure fs.protected_symlinks=1 and fs.protected_hardlinks=1 in /etc/sysctl.d/99-epicpanel-jail.conf and validate host jailed SSH capabilities during panel and agent installation"
-  ],
   "severity": "recommended",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-24T14:18:12Z",
-    "value": "VXfT4ukyN8Yglzx7j7U+6oVosAijT2/MezX+3s16SqaUw96ctBfRX8CanjFmVSChAaSGyxv+2sbM0k+wd8esAw=="
+    "signed_at": "2026-12-24T15:01:43Z",
+    "value": "mDbuptMDuqMteIlMrfyXBk5pE3TF9FcjlB+Pq8ncyWfmU7Xu6q9C+WjAc/6KzSitFdLFra48jZOuErhzE6p0CQ=="
   },
-  "summary": "Introduce the hardened epicpanel-shell chroot ForceCommand launcher with PR_SET_NO_NEW_PRIVS and seccomp-bpf syscall filtering, add host preflight validation and per-account jailed SSH repair/rebuild/reset controls, filter exposed PHP series per account, and enforce kernel symlink/hardlink protections in installers.",
-  "version": "1.28.2"
+  "summary": "Fix jailed SSH epicpanel-shell binary resolution during upgrades and allow SSH jail drop-in setup when /etc/ssh/sshd_config is read-only under systemd.",
+  "version": "1.28.3"
 }
