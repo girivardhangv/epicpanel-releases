@@ -1,67 +1,56 @@
 {
   "bug_fixes": [
-    "Correct operating-system family and version detection for Oracle Linux, CloudLinux, CentOS Stream, Fedora, Kali, Linux Mint, and other RHEL or Debian derivatives across installers, agents, and managed apps",
-    "Handle EPEL repository availability and PostgreSQL module streams cleanly on RHEL, Oracle Linux, Fedora, and Amazon Linux during installer setup",
-    "Omit HSTS from self-signed panel TLS configurations so browsers do not lock users out of the setup screen, while preserving HSTS for trusted certificates and validating public DNS names before offering Let's Encrypt",
-    "Remove default hard memory and swap caps from control-plane and infrastructure slices while keeping hosting workloads bounded, and raise the minimum control-plane reserve to 320 MB to prevent cgroup OOM kills on small VPS hosts",
-    "Support RPM virtual provides and dpkg install-state checks when validating runtime dependencies on EL10 and other distributions",
-    "Run scheduled account cron jobs and manual cron executions with the account HOME, managed runtime PATH, GOROOT, COMPOSER_HOME, and TMPDIR inside the authoritative account cgroup",
-    "Resync jailed SSH runtime mounts and wrappers when PHP, Node.js, Python, Go, or software runtimes are installed, updated, rolled back, or uninstalled",
-    "Extend the agent systemd unit with write access to /etc/ssh/sshd_config.d during installer setup and automatic updater compatibility migrations",
-    "Fix fixed-position page animations and Software Manager modals by using opacity-only transitions and body-level portals, and close modals when navigating to in-app pages",
-    "Add confirmation prompts before deleting plans, DNS zones and records, firewall rules, database users, alert rules, and PHP runtimes",
-    "Support optional release_tag_suffix inputs in runtime and tool release workflows and preserve the PHP catalog during workflow runs"
+    "Execute jailed SSH bind mounts, proc mounts, and mountinfo checks inside the host mount namespace (/proc/1/ns/mnt) when the agent runs under a child mount namespace, and heal restrictive umask permissions across jail-base and intermediate jail directories with /bin/rbash symlinks",
+    "Retain shared TLS certificate files when active Nginx, Apache, or OpenLiteSpeed vhosts still reference them, prefer non-self-signed certificates per website, and extend write deadlines to 120s for ACME certificate issuance and renewal",
+    "Disable HTTP write deadlines on long-lived metrics and cgroup resource SSE streams, lower keepalive interval to 15s, configure dedicated unbuffered Nginx SSE proxy locations, and increase default API/Nginx read and write timeouts",
+    "Apply and immediately sample per-application cgroup v2 resource policies during deployment and inspection without pruning existing collector snapshots",
+    "Resolve website PHP runtime root from configuration, support dot-preserving domain log filenames and isolated FPM master logs, and reload isolated website PHP-FPM units after PHP updates, rollbacks, or extension changes",
+    "Preserve bundled PHP extension .so files during extension uninstall, set RuntimeDirectoryPreserve=yes on PHP-FPM units, propagate root PHP-FPM restart failures on install, and default pdo_pgsql to disabled in the fallback PHP catalog",
+    "Terminate active sessions, revoke default privileges across databases, and reassign/drop owned objects before dropping PostgreSQL roles",
+    "Resolve firewall binaries across standard system sbin/bin directories, return 'none' instead of assuming ufw when absent, and handle uninitialized nftables filter tables gracefully",
+    "Update WordPress plugins and themes using available-update discovery with tolerance for benign WP-CLI version warnings, mark installed phpMyAdmin/Adminer tools enabled, and treat OpenLiteSpeed/Apache already-stopped states and SIGTERM/143 exits cleanly",
+    "Wait for delete_backup and delete_dns_zone agent confirmation before soft-deleting records, reject installing Nginx via the software install endpoint with 409 Conflict, enforce ValidateApplicationName on app creation, and widen webhooks.secret_hint via migration 019 with compatible hint slicing"
   ],
   "channel": "stable",
-  "expires_at": "2027-03-23T17:52:12Z",
+  "expires_at": "2027-03-24T12:23:07Z",
   "features": [
-    "Add supported platform coverage for RHEL 9/10, Oracle Linux 9/10, CloudLinux 9/10, CentOS Stream 9/10, Fedora Server 40+, and Kali Linux across the control plane and agent installers, managed application detection, Nginx platform mapping, runtime compatibility manifests, and documentation",
-    "Resolve Ubuntu, Debian, RHEL, and Fedora derivatives to ABI-compatible Ubuntu, Debian, and Rocky Linux runtime targets using distro codenames and base-version metadata, and extend PHP, Node.js, Python, and Go runtime catalogs with RHEL, Oracle, CloudLinux, CentOS, and Fedora compatibility entries",
-    "Update runtime CI builders to install dependencies, detect platforms, and package artifacts for additional RPM-based distributions including RHEL, Oracle Linux, CloudLinux, CentOS Stream, and Fedora",
-    "Add jailed SSH for hosting accounts with per-account chroot bind mounts, sshd drop-in configuration, persistent jail state, startup reconciliation, and new epicpanel-agent ssh-jail mount-all, unmount-all, sync-runtimes, and status commands",
-    "Add account and server SSH jail inspection and reconciliation endpoints, OpenAPI documentation, account-details jailed SSH status, runtime badges, and reconcile actions",
-    "Expose managed PHP, Node.js, Python, Go, and Composer runtimes inside jailed SSH and cron environments through generated wrappers, host runtime exposure, and a new epic CLI with epic php use and epic php list commands",
-    "Mirror account CPU, memory, and process limits onto user-<uid>.slice so interactive SSH and SFTP sessions cannot bypass account quotas",
-    "Support /bin/rbash as an approved jailed restricted shell and provision, suspend, and restore jailed SSH environments across account lifecycle jobs",
-    "Add interactive Let's Encrypt setup prompts, low-memory and swap warnings, VPS security group port reminders, and clearer self-signed versus trusted TLS guidance to the panel installer",
-    "Redesign Updates & Releases with a compact status summary, critical update alert, channel cards, available-update and history views, signed release highlights, and streamlined panel and agent fleet controls",
-    "Refresh Plans, account details, and Software Manager layouts with compact plan cards, a unified plan edit dialog, modal portals with scroll locking, and clearer runtime labels and destructive-action confirmations",
-    "Show human-readable server and account names in Backups, Databases, and Accounts views, use in-app navigation links, and remove internal identifiers and paths from the web console",
-    "Migrate the public marketing site to a Next.js static export with AVIF branding, curated how-to documentation, walkthrough images, and updated Amplify publishing configuration"
+    "Consolidate Nginx runtime management into Software Manager and redirect /admin/nginx to /admin/software",
+    "Support inspecting all installed PHP runtimes when calling php.health without a version parameter and pass optional version filters from the API",
+    "Refresh documentation screenshots for accounts, plans, websites, apps, databases, domains, backups, SSL, security, and users"
   ],
   "minimum_updater_version": "1.0.0",
   "platforms": {
     "linux-amd64": {
-      "filename": "epicpanel-v1.28.0-linux-amd64.tar.gz",
-      "sha256": "595363639aa46d5e0b7b05d9d5b06d655719d5881bbd5ab5650007014d394cbd",
-      "size": 29268872,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.0/epicpanel-v1.28.0-linux-amd64.tar.gz"
+      "filename": "epicpanel-v1.28.1-linux-amd64.tar.gz",
+      "sha256": "9d14eeb55fcc8d9653d477e1cb9990abfd2e5b24c16fcef5f7592c199a5a5242",
+      "size": 29299653,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.1/epicpanel-v1.28.1-linux-amd64.tar.gz"
     },
     "linux-arm64": {
-      "filename": "epicpanel-v1.28.0-linux-arm64.tar.gz",
-      "sha256": "fc2c517d8a2bcf2d4ba0174ae7a3a293978bb5119875911529e02d9852e2712f",
-      "size": 27485580,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.0/epicpanel-v1.28.0-linux-arm64.tar.gz"
+      "filename": "epicpanel-v1.28.1-linux-arm64.tar.gz",
+      "sha256": "1a302b1023a0bbb90f00d973954d1aa31e0ad72da0b38638c66593e64d12bc63",
+      "size": 27515222,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/v1.28.1/epicpanel-v1.28.1-linux-arm64.tar.gz"
     }
   },
   "product": "epicpanel",
   "provider": "github-releases",
-  "published_at": "2026-12-23T17:52:12Z",
-  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.28.0",
-  "revision": 1798048332,
+  "published_at": "2026-12-24T12:23:07Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/v1.28.1",
+  "revision": 1798114987,
   "schema_version": 1,
   "security_fixes": [
-    "Isolate interactive SSH accounts inside per-account jailed environments that expose only the account home directory, approved runtimes, and generated helper binaries",
-    "Apply account CPU, memory, and process quotas to interactive SSH and SFTP sessions by writing systemd user slice drop-ins and applying limits to user-<uid>.slice",
-    "Validate jailed SSH status RPC usernames against account naming rules and reserved system users, and restrict account shells to an explicit allowlist"
+    "Enable Redis aclfile (users.acl) with default user ACL credentials during managed Redis layout initialization and panel installation",
+    "Validate server ownership on alert rule updates and preserve server_id on partial alert rule updates",
+    "Verify active agent connectivity and safely promote replacement certificates or reconfigure websites and applications to HTTP-only before removing SSL certificate files"
   ],
   "severity": "recommended",
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-23T17:52:12Z",
-    "value": "IG1Nhi507HiD2MOdHO+IDaOW/55xN9V8WfDB4XKFNe3wYEEAU2B3yFmUd/5jfEJL/h1NjPcSp4ygxldFin+xDA=="
+    "signed_at": "2026-12-24T12:23:07Z",
+    "value": "UYlBQ07eNbIenp7GhZax5ucp4xqR/LYAFveWnV4YizjBBWRUfUUHkBme20VxHACbJgtvJJ8982u2WgmNyjsqAw=="
   },
-  "summary": "Introduce jailed SSH with per-account chroot isolation and managed runtime access, enforce quotas on interactive sessions, expand Linux distribution support to RHEL-family, Fedora, and Kali platforms, refresh the Updates, Plans, and Software interfaces, and migrate the public marketing site to Next.js with an expanded documentation library.",
-  "version": "1.28.0"
+  "summary": "Harden jailed SSH mounts across systemd mount namespaces and restrictive umasks, safeguard SSL certificate deletion and renewal deadlines, improve SSE streaming and API/Nginx timeouts, fix PostgreSQL role cleanup, firewall backend detection, PHP/OpenLiteSpeed/Redis/WordPress lifecycle edge cases, and consolidate Nginx management into Software Manager.",
+  "version": "1.28.1"
 }
